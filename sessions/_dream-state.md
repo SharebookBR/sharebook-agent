@@ -3,6 +3,26 @@
 Checkpoint oficial da consolidação de memória do projeto.
 
 ## Último dream
+- Data: `2026-11-29`
+- Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
+- Última memória absorvida: `sessions/2026-11-22-dream-semanal-governanca.md`
+- Total de memórias lidas: `1 memória episódica nova desde o checkpoint de 2026-11-20`.
+
+### Consolidação produzida em 2026-11-29
+
+- O repositório foi sincronizado com `git fetch origin` e `git pull --ff-only origin master` antes da leitura confiável do checkpoint. O caminho legado `skills/doctrine/harness-governance` continua inexistente; foram usados os scripts canônicos em `playbooks/doctrine/harness-governance`, sem executar mecanismos nativos de Dream do OpenClaw.
+- O relatório delimitou uma memória nova, de 2026-11-22. O Harness Doctor abriu e fechou limpo (`finding_count: 0`); não houve regressão, dívida histórica, artefato deliberado não indexado ou falso positivo para investigar.
+- Os candidatos da safra foram revalidados contra os playbooks: comunicação em escolhas concorridas, distinção entre saúde SMTP e inbox placement e confirmação de IDs em títulos duplicados já estão consolidados; a auditabilidade do checkbox antipirataria depende de implementação futura; e a fronteira do DonationCard continua correta sem nova abstração.
+- Não houve nova playbook, split, merge, arquivamento, poda, alteração de roteamento ou mudança em `SOUL.md`.
+- Permanecem como `open_loops` os pontos que dependem de decisão humana, implementação futura ou evidência externa: `memory_search` dinâmico/`invalid_jwt`; origem/licença de *O conhecimento da literatura*; decisão go/no-go da Lista de Desejos e autorização das pessoas selecionadas; compra/envio e prestação de contas; telemetria de inbox e eventual endurecimento de DMARC; e persistência auditável da versão/aceitação antipirataria.
+
+### Validação
+
+- `dream_report.py` e `harness_doctor.py` executados pelos caminhos canônicos; Doctor limpo na abertura e no fechamento.
+- Suíte da governança aprovada e `git diff --check` limpo.
+- A memória episódica deste ciclo é `sessions/2026-11-29-dream-semanal-governanca.md`.
+
+## Último dream
 - Data: `2026-11-22`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
 - Última memória absorvida: `sessions/2026-11-20-saude-e-reputacao-stalwart.md`
