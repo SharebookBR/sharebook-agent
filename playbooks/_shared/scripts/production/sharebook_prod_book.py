@@ -327,6 +327,16 @@ def _read_optional_bytes(path: str | None) -> bytes:
     return Path(path).read_bytes()
 
 
+def parse_max_requests(value: str) -> int:
+    try:
+        parsed = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("--max-requests deve ser um inteiro maior que zero.") from exc
+    if parsed < 1:
+        raise argparse.ArgumentTypeError("--max-requests deve ser um inteiro maior que zero.")
+    return parsed
+
+
 def create_book(args: argparse.Namespace, token: str) -> dict[str, Any]:
     title = args.title
     author = args.author
@@ -421,6 +431,11 @@ def update_book(args: argparse.Namespace, token: str) -> dict[str, Any]:
         "FreightOption": args.freight_option if args.freight_option is not None else current.get("freightOption"),
         "Type": book_type,
         "PdfBytes": base64.b64encode(pdf_bytes).decode("ascii") if pdf_bytes else [],
+        "MaxRequestsOverride": (
+            args.max_requests
+            if args.max_requests is not None
+            else current.get("maxRequestsOverride")
+        ),
     }
 
     update_response = request_json(
@@ -556,6 +571,11 @@ def build_parser() -> argparse.ArgumentParser:
     update_parser.add_argument(
         "--choose-date",
         help="Data de decisao no formato ISO 8601 (ex: 2026-07-16T03:00:00Z).",
+    )
+    update_parser.add_argument(
+        "--max-requests",
+        type=parse_max_requests,
+        help="Limite individual de pedidos para livro físico (inteiro maior que zero).",
     )
     update_parser.add_argument("--approve", action="store_true")
     update_parser.add_argument("--release-date", help=RELEASE_DATE_HELP + " Exige --approve.")
