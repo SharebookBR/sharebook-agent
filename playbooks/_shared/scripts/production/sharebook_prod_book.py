@@ -481,6 +481,37 @@ def update_book(args: argparse.Namespace, token: str) -> dict[str, Any]:
     return result
 
 
+def swap_book_slugs(args: argparse.Namespace, token: str) -> dict[str, Any]:
+    first_before = get_book_by_id(token, args.first_id)
+    second_before = get_book_by_id(token, args.second_id)
+    if not first_before or not second_before:
+        raise SystemExit("Um dos livros não foi encontrado para a troca de slug.")
+    if first_before.get("slug") == second_before.get("slug"):
+        raise SystemExit("Os dois livros já usam o mesmo slug.")
+
+    response = request_json(
+        f"{API_BASE}/Book/SwapSlugs",
+        method="POST",
+        body={"FirstBookId": args.first_id, "SecondBookId": args.second_id},
+        headers=auth_headers(token),
+    )
+
+    first_after = get_book_by_id(token, args.first_id)
+    second_after = get_book_by_id(token, args.second_id)
+    if not first_after or not second_after:
+        raise SystemExit("Um dos livros não foi encontrado após a troca de slug.")
+    if first_after.get("slug") != second_before.get("slug") or second_after.get("slug") != first_before.get("slug"):
+        raise SystemExit("A API respondeu, mas a troca de slugs não foi confirmada.")
+
+    return {
+        "swap_response": response,
+        "first_before": first_before,
+        "second_before": second_before,
+        "first_after": first_after,
+        "second_after": second_after,
+    }
+
+
 def find_many_books(token: str, pairs: list[dict[str, str]]) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     for pair in pairs:
@@ -613,6 +644,13 @@ def build_parser() -> argparse.ArgumentParser:
     update_parser.add_argument("--approve", action="store_true")
     update_parser.add_argument("--release-date", help=RELEASE_DATE_HELP + " Exige --approve.")
 
+    swap_slugs_parser = sub.add_parser(
+        "swap-slugs",
+        help="Trocar apenas os slugs de dois livros existentes.",
+    )
+    swap_slugs_parser.add_argument("--first-id", required=True)
+    swap_slugs_parser.add_argument("--second-id", required=True)
+
     return parser
 
 
@@ -664,6 +702,8 @@ def main() -> int:
             return create_book(args, token)
         if args.command == "update":
             return update_book(args, token)
+        if args.command == "swap-slugs":
+            return swap_book_slugs(args, token)
         raise SystemExit(f"Comando desconhecido: {args.command}")
 
     token = get_token(env_values, repo_root=repo_root)
