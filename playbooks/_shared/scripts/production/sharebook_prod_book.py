@@ -86,8 +86,25 @@ def get_books(token: str) -> list[dict[str, Any]]:
 
 
 def get_book_by_id(token: str, book_id: str) -> dict[str, Any] | None:
-    match = next((item for item in get_books(token) if item.get("id") == book_id), None)
-    return infer_image_url(match)
+    try:
+        return infer_image_url(
+            request_json(f"{API_BASE}/Book/{book_id}", headers=auth_headers(token))
+        )
+    except ApiHttpError as exc:
+        if exc.code == 404:
+            return None
+        raise
+
+
+def get_public_book_by_slug(slug: str | None) -> dict[str, Any] | None:
+    if not slug:
+        return None
+    try:
+        return request_json(f"{API_BASE}/Book/Slug/{quote(slug, safe='')}")
+    except ApiHttpError as exc:
+        if exc.code == 404:
+            return None
+        raise
 
 
 def normalize_match_text(value: str | None) -> str:
@@ -482,8 +499,8 @@ def update_book(args: argparse.Namespace, token: str) -> dict[str, Any]:
 
 
 def swap_book_slugs(args: argparse.Namespace, token: str) -> dict[str, Any]:
-    first_before = get_book_by_id(token, args.first_id)
-    second_before = get_book_by_id(token, args.second_id)
+    first_before = get_book_by_id(token, args.first_id) or get_public_book_by_slug(args.first_slug)
+    second_before = get_book_by_id(token, args.second_id) or get_public_book_by_slug(args.second_slug)
     if not first_before or not second_before:
         raise SystemExit("Um dos livros não foi encontrado para a troca de slug.")
     if first_before.get("slug") == second_before.get("slug"):
@@ -492,23 +509,36 @@ def swap_book_slugs(args: argparse.Namespace, token: str) -> dict[str, Any]:
     response = request_json(
         f"{API_BASE}/Book/SwapSlugs",
         method="POST",
-        body={"FirstBookId": args.first_id, "SecondBookId": args.second_id},
+        body={
+            "FirstBookId": args.first_id,
+            "SecondBookId": args.second_id,
+            "FirstSlug": args.first_slug,
+            "SecondSlug": args.second_slug,
+        },
         headers=auth_headers(token),
     )
 
-    first_after = get_book_by_id(token, args.first_id)
-    second_after = get_book_by_id(token, args.second_id)
+    first_after = get_book_by_id(token, args.first_id) or get_public_book_by_slug(second_before.get("slug"))
+    second_after = get_book_by_id(token, args.second_id) or get_public_book_by_slug(first_before.get("slug"))
     if not first_after or not second_after:
         raise SystemExit("Um dos livros não foi encontrado após a troca de slug.")
     if first_after.get("slug") != second_before.get("slug") or second_after.get("slug") != first_before.get("slug"):
         raise SystemExit("A API respondeu, mas a troca de slugs não foi confirmada.")
 
+    def summary(book: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "id": book.get("id"),
+            "title": book.get("title"),
+            "slug": book.get("slug"),
+            "status": book.get("status"),
+        }
+
     return {
         "swap_response": response,
-        "first_before": first_before,
-        "second_before": second_before,
-        "first_after": first_after,
-        "second_after": second_after,
+        "first_before": summary(first_before),
+        "second_before": summary(second_before),
+        "first_after": summary(first_after),
+        "second_after": summary(second_after),
     }
 
 
@@ -650,6 +680,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     swap_slugs_parser.add_argument("--first-id", required=True)
     swap_slugs_parser.add_argument("--second-id", required=True)
+    swap_slugs_parser.add_argument("--first-slug", help="Fallback para livro legado que não responde por ID.")
+    swap_slugs_parser.add_argument("--second-slug", help="Fallback para livro legado que não responde por ID.")
 
     return parser
 
