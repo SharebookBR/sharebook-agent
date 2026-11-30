@@ -243,10 +243,25 @@ def parse_release_date(value: str | None) -> str | None:
         raise SystemExit(f"--release-date invalida: {value!r}. Use YYYY-MM-DD (ex: 2026-11-15).")
 
 
-def approve_book(token: str, book_id: str, release_date: str | None = None) -> Any:
+def parse_choose_date(value: str | None) -> str | None:
+    """Converte a data de decisão no início do dia de São Paulo (03:00 UTC)."""
+    if not value:
+        return None
+    try:
+        return f"{datetime.strptime(value, '%Y-%m-%d').date().isoformat()}T03:00:00Z"
+    except ValueError:
+        raise SystemExit(f"--choose-date invalida: {value!r}. Use YYYY-MM-DD (ex: 2026-11-15).")
+
+
+def approve_book(
+    token: str,
+    book_id: str,
+    release_date: str | None = None,
+    choose_date: str | None = None,
+) -> Any:
     """Aprova o livro. Com release_date futura, o livro fica Scheduled ("Em breve") até a data;
     sem data (ou data de hoje/passada), vai direto para Available."""
-    body: dict[str, Any] = {"ChooseDate": None}
+    body: dict[str, Any] = {"ChooseDate": choose_date}
     if release_date:
         body["ReleaseDate"] = release_date
     return request_json(
@@ -392,7 +407,12 @@ def create_book(args: argparse.Namespace, token: str) -> dict[str, Any]:
 
     result: dict[str, Any] = {"create_response": create_response, "book": infer_image_url(created)}
     if args.approve:
-        result["approve_response"] = approve_book(token, created["id"], parse_release_date(args.release_date))
+        result["approve_response"] = approve_book(
+            token,
+            created["id"],
+            parse_release_date(args.release_date),
+            parse_choose_date(args.choose_date),
+        )
         result["book"] = get_book_by_id(token, created["id"])
     return result
 
@@ -451,7 +471,12 @@ def update_book(args: argparse.Namespace, token: str) -> dict[str, Any]:
 
     result: dict[str, Any] = {"update_response": update_response, "book": updated}
     if args.approve:
-        result["approve_response"] = approve_book(token, args.id, parse_release_date(args.release_date))
+        result["approve_response"] = approve_book(
+            token,
+            args.id,
+            parse_release_date(args.release_date),
+            parse_choose_date(args.choose_date),
+        )
         result["book"] = get_book_by_id(token, args.id)
     return result
 
@@ -508,6 +533,10 @@ def build_parser() -> argparse.ArgumentParser:
     approve_parser = sub.add_parser("approve", help="Aprovar livro por id.")
     approve_parser.add_argument("--id", required=True)
     approve_parser.add_argument("--release-date", help=RELEASE_DATE_HELP)
+    approve_parser.add_argument(
+        "--choose-date",
+        help="Data de decisão YYYY-MM-DD. Para físico, encerra a vitrine nessa data.",
+    )
 
     reject_parser = sub.add_parser("reject", help="Reprovar doação pendente por id.")
     reject_parser.add_argument("--id", required=True)
@@ -549,6 +578,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     create_parser.add_argument("--approve", action="store_true")
     create_parser.add_argument("--release-date", help=RELEASE_DATE_HELP + " Exige --approve.")
+    create_parser.add_argument(
+        "--choose-date",
+        help="Data de decisão YYYY-MM-DD. Só vale junto com --approve.",
+    )
     create_parser.add_argument("--delete-existing", action="store_true")
 
     update_parser = sub.add_parser("update", help="Atualizar livro existente por id.")
@@ -586,6 +619,8 @@ def build_parser() -> argparse.ArgumentParser:
 def require_approve_with_release_date(args: argparse.Namespace) -> None:
     if getattr(args, "release_date", None) and args.command in ("create", "update") and not args.approve:
         raise SystemExit("--release-date so vale junto com --approve (a data e definida na aprovacao).")
+    if getattr(args, "choose_date", None) and args.command == "create" and not args.approve:
+        raise SystemExit("--choose-date so vale junto com --approve no cadastro.")
 
 
 def main() -> int:
@@ -615,7 +650,12 @@ def main() -> int:
         if args.command == "add-admin-note":
             return add_admin_note(token, args.id, args.note)
         if args.command == "approve":
-            return approve_book(token, args.id, parse_release_date(args.release_date))
+            return approve_book(
+                token,
+                args.id,
+                parse_release_date(args.release_date),
+                parse_choose_date(args.choose_date),
+            )
         if args.command == "reject":
             return reject_book(token, args.id, args.reason)
         if args.command == "backfill-thumbnails":
