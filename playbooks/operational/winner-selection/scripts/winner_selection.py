@@ -57,6 +57,9 @@ INTRO_NAME_RE = re.compile(
     r"\btenho\b|\bestou\b|\bgostaria\b|\bquero\b|\bgosto\b|\bentrei\b|"
     r"\bsempre\b))"
 )
+INTRO_NAME_BROAD_RE = re.compile(
+    r"(?i)\b(?:o\s+)?meu nome (?:é|e)\s+[^,.!\n]{1,80}"
+)
 SOU_NAME_RE = re.compile(
     r"(?i)\bSou\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
     r"(?=\s*(?:,\s*(?:tenho|fui|estou|moro|gosto|amo|estudante)\b|"
@@ -69,6 +72,13 @@ SOU_ARTICLE_NAME_RE = re.compile(
 ME_CHAMA_NAME_RE = re.compile(
     r"(?i:\bme\s+chama[oo]\s+)[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
     r"(?=\s*(?:[,.;!?\n]|e\s+(?:tenho|sou|estou|gosto|amo)\b))"
+)
+CHAMO_NAME_RE = re.compile(
+    r"(?i)\b(?:e\s+)?chamo\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
+    r"(?=\s*(?:[,.;!?\n]|e\s+(?:tenho|sou|estou|gosto|amo)\b))"
+)
+SOU_LOWERCASE_NAME_RE = re.compile(
+    r"\b[Ss]ou\s+[a-zà-ÿ'’-]{2,}(?:\s+[a-zà-ÿ'’-]{2,}){0,2}(?=\s*,)"
 )
 CALLED_NAME_RE = re.compile(
     r"(?i:\b(?:chamad[oa]s?|se chama)\s+)"
@@ -101,6 +111,29 @@ INSTITUTION_ACRONYM_RE = re.compile(
 )
 INSTITUTION_CAMPUS_RE = re.compile(
     r"(?i)\b(?:if[a-z]{1,8}|instituto federal)\s+campus\s+[^,.()\n]{1,80}"
+)
+ACRONYM_CAMPUS_RE = re.compile(r"(?i)\b[A-Z]{2,}\s+campus\s+[^,.()\n]{1,80}")
+DATE_RE = re.compile(r"(?<!\d)\d{1,2}[./-]\d{1,2}[./-]\d{2,4}(?!\d)")
+NAMED_CITY_STATE_RE = re.compile(
+    r"(?i)\b(?:em|no|na)\s+"
+    r"[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,5}?\s+"
+    r"(?:AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b"
+)
+PARENTHESIZED_CITY_STATE_RE = re.compile(
+    r"(?i)\(\s*[^()\n]{1,80}?\s+"
+    r"(?:AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\s*\)"
+)
+PLACE_AFTER_PREPOSITION_RE = re.compile(
+    r"\b(?i:em|no|na|para|pra)\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*"
+    r"(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|d[aeos]|e)){0,6}"
+)
+NEIGHBORHOOD_RE = re.compile(r"(?i)\bbairro\s+(?:d[aeo]\s+)?[^,.()\n]{1,80}")
+PLACE_AFTER_REDACTED_NEIGHBORHOOD_RE = re.compile(
+    r"(bairro \[localidade removida\],\s*)[A-ZÀ-Ý][\wÀ-ÿ'’-]*"
+    r"(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|d[aeos]|e)){0,6}"
+)
+ARTISTIC_NAME_RE = re.compile(
+    r"(?i)\bnome art[íi]stico\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
 )
 BRAZILIAN_STATE_AFTER_REMOVED_LOCATION_RE = re.compile(
     r"(?i)(\[localidade removida\],\s*)"
@@ -159,21 +192,34 @@ def sanitize_request_text(text: str) -> str:
     sanitized = URL_RE.sub("[link removido]", sanitized)
     sanitized = CEP_RE.sub("[CEP removido]", sanitized)
     sanitized = PHONE_RE.sub("[telefone removido]", sanitized)
+    sanitized = DATE_RE.sub("[data removida]", sanitized)
     sanitized = ADDRESS_LINE_RE.sub("[endereço removido]", sanitized)
     sanitized = INTRO_NAME_RE.sub("meu nome é [identidade removida]", sanitized)
+    sanitized = INTRO_NAME_BROAD_RE.sub("meu nome é [identidade removida]", sanitized)
     sanitized = SOU_NAME_RE.sub("Sou [identidade removida]", sanitized)
     sanitized = SOU_ARTICLE_NAME_RE.sub("sou [identidade removida]", sanitized)
     sanitized = ME_CHAMA_NAME_RE.sub("me chamo [identidade removida]", sanitized)
+    sanitized = CHAMO_NAME_RE.sub("chamo [identidade removida]", sanitized)
+    sanitized = SOU_LOWERCASE_NAME_RE.sub("Sou [identidade removida]", sanitized)
+    sanitized = ARTISTIC_NAME_RE.sub("nome artístico [identidade removida]", sanitized)
     sanitized = CALLED_NAME_RE.sub("chamado [familiar removido]", sanitized)
     sanitized = FAMILY_DOTTED_NAME_RE.sub(r"\1 [familiar removido]", sanitized)
     sanitized = PARA_NAME_RE.sub("pra [identidade removida]", sanitized)
     sanitized = ODD_ME_NAME_RE.sub("me [identidade removida]", sanitized)
+    sanitized = INSTITUTION_ACRONYM_RE.sub("[instituição removida]", sanitized)
+    sanitized = INSTITUTION_CAMPUS_RE.sub("[instituição removida]", sanitized)
+    sanitized = ACRONYM_CAMPUS_RE.sub("[instituição removida]", sanitized)
     sanitized = INTERIOR_NAMED_LOCATION_RE.sub(
         "moro no interior de [localidade removida]", sanitized
     )
     sanitized = NAMED_LOCATION_RE.sub("moro em [localidade removida]", sanitized)
-    sanitized = INSTITUTION_ACRONYM_RE.sub("[instituição removida]", sanitized)
-    sanitized = INSTITUTION_CAMPUS_RE.sub("[instituição removida]", sanitized)
+    sanitized = NAMED_CITY_STATE_RE.sub("em [localidade removida]", sanitized)
+    sanitized = PARENTHESIZED_CITY_STATE_RE.sub("([localidade removida])", sanitized)
+    sanitized = PLACE_AFTER_PREPOSITION_RE.sub("em [localidade removida]", sanitized)
+    sanitized = NEIGHBORHOOD_RE.sub("bairro [localidade removida]", sanitized)
+    sanitized = PLACE_AFTER_REDACTED_NEIGHBORHOOD_RE.sub(
+        r"\1[localidade removida]", sanitized
+    )
     sanitized = BRAZILIAN_STATE_AFTER_REMOVED_LOCATION_RE.sub(r"\1[localidade removida]", sanitized)
     sanitized = SOU_UNSUPPORTED_NAME_RE.sub("sou [identidade removida]", sanitized)
     sanitized = CHILD_NAME_RE.sub("[familiar removido]", sanitized)
@@ -472,6 +518,34 @@ def self_test() -> int:
         (
             "Agradeço pela atenção.\nNome Exemplo Sobrenome",
             ["Nome Exemplo Sobrenome"],
+        ),
+        (
+            "Meu nome é Pessoa Exemplo e gosto de fantasia.",
+            ["Pessoa Exemplo"],
+        ),
+        (
+            "Estudo na UXYZ campus Cidade Exemplo e leio fantasia.",
+            ["UXYZ", "Cidade Exemplo"],
+        ),
+        (
+            "Estudo na UXYZ campus ABC (Cidade Exemplo RS) e leio fantasia.",
+            ["UXYZ", "ABC", "Cidade Exemplo", "RS"],
+        ),
+        (
+            "Moro em Cidade Exemplo RS e gosto de suspense desde 06.06.1998.",
+            ["Cidade Exemplo", "RS", "06.06.1998"],
+        ),
+        (
+            "E chamo NomeTeste, tenho 16 anos e gosto de fantasia.",
+            ["NomeTeste"],
+        ),
+        (
+            "Sou pessoa exemplo, adoro ler e escrever histórias.",
+            ["pessoa exemplo"],
+        ),
+        (
+            "Vou em Cidade Exemplo para doar no bairro da pessoa conhecida, Outro Lugar.",
+            ["Cidade Exemplo", "pessoa conhecida", "Outro Lugar"],
         ),
     ]
     for sample, forbidden in samples:
