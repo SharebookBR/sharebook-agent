@@ -27,6 +27,10 @@
 18. **[Pré-processamento: recomendações e páginas públicas](todo/pre-processamento-paginas-e-recomendacoes.md)** — direção decidida pelo Raffa em 2026-11-14: pré-processar, em vez de escalar a máquina para calcular sob demanda (mesclou pré-renderização, recomendações pré-processadas e o item de capacidade SSR). A forma ainda será discutida; prioridade baixa até o Raffa subir. Alto valor para SEO e estabilidade, esforço alto.
 19. **[E-mails de descoberta: pré-lançamento e afinidade por categoria](todo/pre-lancamento-ebooks-e-mails.md)** — usar interesse demonstrado (solicitação física **ou** download autenticado) para definir a audiência diária/semanal; decidir a presença de ebooks “Em breve” sem anunciar download antes da data e a sobreposição entre aviso de liberação e digest.
 
+### Discovery — prioridade a definir
+
+- **[Loja Sharebook — venda de livros via dropshipping](todo/loja-sharebook-dropshipping.md)** — catálogo inicial de 5 mil livros mais vendidos, sem logística própria; investigar parceiros, integração e viabilidade econômica, preservando doações e downloads gratuitos. Sem implementação autorizada.
+
 ### ✅ Concluídos
 
 Ver [done/index.md](done/index.md).
