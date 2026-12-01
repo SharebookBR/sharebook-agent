@@ -80,6 +80,29 @@ o pedido se destacou. Isso é contexto humano, não pontuação adicional: não
 transformar a justificativa em template obrigatório, ranking público ou métrica
 de sofrimento.
 
+### Mensagem da pessoa doadora à pessoa ganhadora
+
+Depois de a escolha estar confirmada, oferecer ao Raffa uma mensagem em sua
+voz: direta, pessoal e comemorativa. Usar o primeiro nome da pessoa somente
+nesta etapa pós-escolha, nunca durante a triagem.
+
+Modelo aprovado:
+
+> Bom dia, [Primeiro nome]!
+>
+> Aqui é o Raffaello do Sharebook.
+>
+> Trago uma boa notícia. Fiquei muito feliz com o seu pedido e escolhi você
+> para receber *[Título do livro]*. A forma como essa história já faz parte do
+> seu caminho — e como você quer fazê-la circular depois — me tocou muito. Vou
+> preparar o envio com carinho.
+>
+> Parabéns e boa leitura!
+
+Adaptar apenas a frase sobre o que destacou a solicitação, sem expor detalhes
+sensíveis. Não pedir resposta, endereço ou combinação de entrega: o Sharebook
+já fornece à pessoa doadora os dados necessários para o envio.
+
 ## Workflow
 
 1. Obter a URL, o slug exato ou o ID do livro. Se o pedido vier apenas pelo título — ou se houver títulos/edições duplicados — inventariar os registros candidatos e confirmar ID, data, status e total de solicitações antes de preparar a shortlist. Nunca inferir o slug a partir do título.
