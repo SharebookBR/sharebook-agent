@@ -23,37 +23,38 @@ encontrou o PDF.
 
 ## Seleção aprovada para investigação
 
-Há 22 títulos definidos e **uma vaga deliberadamente aberta**. A vaga só será
-preenchida por uma obra que pertença organicamente a Sociedade & Mundo; não será
-ocupada para compensar a saída de *O Príncipe*.
+Há 23 títulos definidos. A vaga deixada por *O Príncipe* foi preenchida por uma
+obra que pertence organicamente a Sociedade & Mundo, não por equivalência de
+autoridade ou conveniência.
 
-### Clássicos e traduções próprias/licenciadas (17)
+### Clássicos e traduções próprias/licenciadas (18)
 
 1. *Psicologia das Multidões* — Gustave Le Bon
 2. *Manifesto Comunista* — Karl Marx e Friedrich Engels
-3. *O Contrato Social* — Jean-Jacques Rousseau
-4. *Sobre a Liberdade* — John Stuart Mill
-5. *A Ética Protestante e o Espírito do Capitalismo* — Max Weber
-6. *A Teoria da Classe Ociosa* — Thorstein Veblen
-7. *A Ajuda Mútua* — Piotr Kropotkin
-8. *Reivindicação dos Direitos da Mulher* — Mary Wollstonecraft
-9. *A América Latina: Males de Origem* — Manoel Bomfim
-10. *Hind Swaraj* — Mahatma Gandhi
-11. *Nacionalismo* — Rabindranath Tagore
-12. *A Interessante Narrativa da Vida de Olaudah Equiano* — Olaudah Equiano
-13. *Nossa América* — José Martí
-14. *Um Teto Todo Seu* — Virginia Woolf
-15. *A História de Mary Prince* — Mary Prince
-16. *O Povo do Abismo* — Jack London
-17. *Os Direitos do Homem* — Thomas Paine
+3. *A Situação da Classe Trabalhadora na Inglaterra* — Friedrich Engels
+4. *O Contrato Social* — Jean-Jacques Rousseau
+5. *Sobre a Liberdade* — John Stuart Mill
+6. *A Ética Protestante e o Espírito do Capitalismo* — Max Weber
+7. *A Teoria da Classe Ociosa* — Thorstein Veblen
+8. *A Ajuda Mútua* — Piotr Kropotkin
+9. *Reivindicação dos Direitos da Mulher* — Mary Wollstonecraft
+10. *A América Latina: Males de Origem* — Manoel Bomfim
+11. *Hind Swaraj* — Mahatma Gandhi
+12. *Nacionalismo* — Rabindranath Tagore
+13. *A Interessante Narrativa da Vida de Olaudah Equiano* — Olaudah Equiano
+14. *Nossa América* — José Martí
+15. *Um Teto Todo Seu* — Virginia Woolf
+16. *A História de Mary Prince* — Mary Prince
+17. *O Povo do Abismo* — Jack London
+18. *Os Direitos do Homem* — Thomas Paine
 
 ### Sharebook Originals (5)
 
-18. *A Anatomia do Poder* — **Quem manda quando ninguém foi eleito?**
-19. *Nós Contra Eles* — **Por que precisamos tanto pertencer — e excluir.**
-20. *Quem Pensa por Você?* — **A batalha invisível por sua atenção e opinião.**
-21. *O Mundo Depois do Trabalho* — **Quando máquinas fazem mais e o emprego deixa de organizar a vida.**
-22. *O Planeta Não É de Todos* — **Quem paga pela crise que não criou.**
+19. *A Anatomia do Poder* — **Quem manda quando ninguém foi eleito?**
+20. *Nós Contra Eles* — **Por que precisamos tanto pertencer — e excluir.**
+21. *Quem Pensa por Você?* — **A batalha invisível por sua atenção e opinião.**
+22. *O Mundo Depois do Trabalho* — **Quando máquinas fazem mais e o emprego deixa de organizar a vida.**
+23. *O Planeta Não É de Todos* — **Quem paga pela crise que não criou.**
 
 ## Decisões editoriais que não podem se perder
 
@@ -92,14 +93,14 @@ silenciosamente: a substituição volta para decisão editorial.
 ## Dossiê inicial de viabilidade — 2026-12-03
 
 Esta é a primeira porta de pesquisa, não uma aprovação de produção. Ela cobre os
-17 clássicos/traduções; os cinco Originals seguem para briefing e produção próprios
+18 clássicos/traduções; os cinco Originals seguem para briefing e produção próprios
 quando esta frente tiver capacidade editorial. Nenhuma edição existente, tradução,
 prefácio, nota, capa ou diagramação de terceiro está liberada por esta tabela.
 
 ### Source de campanha
 
 A source `sociedade_mundo_2026` é o quadro operacional desta frente. Ela começa
-com os 22 títulos cadastrados em `waiting_editorial`, que nesta frente significa
+com os 23 títulos cadastrados em `waiting_editorial`, que nesta frente significa
 **triagem manual pendente** — não preparo editorial liberado. As URLs iniciais
 são pistas de pesquisa, não fontes aprovadas nem autorização de download. A fila
 versionada fica em
@@ -120,21 +121,22 @@ com licença inequívoca para essa finalidade.
 | --- | --- | --- | --- | --- | --- |
 | 1 | *Psicologia das Multidões* — Le Bon (1931) | DP desde 2002 | Edição francesa em [Gallica/BnF](https://gallica.bnf.fr/) | Tradução própria do francês; gancho contemporâneo forte, mas exige sinopse que não venda pseudociência como consenso | Confirmar exemplar e aparato |
 | 2 | *Manifesto Comunista* — Marx (1883) e Engels (1895) | DP desde 1954 / 1966 | [Original alemão no Marxists Internet Archive](https://www.marxists.org/deutsch/archiv/marx-engels/1848/manifest/) | Tradução própria do alemão; leitura curta, reconhecível e inevitavelmente disputada — a PDP precisa situar, não caricaturar | Confirmar completude e proveniência |
-| 3 | *O Contrato Social* — Rousseau (1778) | DP desde 1849 | [Edição francesa de 1762 em Wikisource](https://fr.wikisource.org/wiki/Du_contrat_social/%C3%89dition_1762/Texte_entier) | Tradução própria do francês; entrada natural para política e cidadania | Confirmar texto contra scan BnF |
-| 4 | *Sobre a Liberdade* — Mill (1873) | DP desde 1944 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | Tradução própria do inglês; conversa diretamente com censura, opinião e autonomia | Validar edição-fonte |
-| 5 | *A Ética Protestante e o Espírito do Capitalismo* — Weber (1920) | DP desde 1991 | Buscar scan alemão de *Archiv für Sozialwissenschaft*; [scan inglês é apenas referência](https://archive.org/details/protestantethics00webe) | Tradução própria do alemão; obra desejável, mas extensa e conceitualmente exigente | **Lacuna: recuperar original alemão íntegro** |
-| 6 | *A Teoria da Classe Ociosa* — Veblen (1929) | DP desde 2000 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/833) | Tradução própria do inglês; luxo, ostentação e status dão uma ótima porta de entrada | Validar edição-fonte |
-| 7 | *A Ajuda Mútua* — Kropotkin (1921) | DP desde 1992 | [Scan no Internet Archive](https://archive.org/details/mutualaidfactorof00krop) | Tradução própria do inglês; contraponto vivo a explicações simplistas sobre competição | Confirmar edição integral |
-| 8 | *Reivindicação dos Direitos da Mulher* — Wollstonecraft (1797) | DP desde 1868 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/3420) | Tradução própria do inglês; força histórica e contemporânea óbvia | Validar edição-fonte |
-| 9 | *A América Latina: Males de Origem* — Manoel Bomfim (1918) | DP desde 1989 | Buscar exemplar em [Biblioteca Brasiliana USP](https://digital.bbm.usp.br/) | Original em português; edição nova depende de fonte integral segura e revisão ortográfica editorial, não de “tradução” | **Lacuna: localizar scan íntegro** |
-| 10 | *Hind Swaraj* — Gandhi (1948) | DP desde 2019 | Buscar original gujarati e versão inglesa do próprio Gandhi no [Gandhi Heritage Portal](https://www.gandhiheritageportal.org/) | Traduzir do gujarati com profissional adequado; inglês do próprio autor pode ajudar na conferência, não substituir competência linguística | **Lacuna: fonte gujarati + rota profissional** |
-| 11 | *Nacionalismo* — Tagore (1941) | DP desde 2012 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/40766) | Tradução própria do inglês; curto, internacionalista e uma boa ponte para a lacuna não europeia | Validar edição-fonte |
-| 12 | *A Interessante Narrativa da Vida de Olaudah Equiano* — Equiano (1797) | DP desde 1868 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/28756) | Tradução própria do inglês; autobiografia com força narrativa, não apenas documento histórico | Validar edição-fonte e notas históricas |
-| 13 | *Nossa América* — José Martí (1895) | DP desde 1966 | [Original espanhol em Wikisource](https://es.wikisource.org/wiki/Nuestra_Am%C3%A9rica) | Tradução própria do espanhol; ensaio curto, latino-americano e central para a estante | Confirmar versão de 1891 contra fonte cubana |
-| 14 | *Um Teto Todo Seu* — Virginia Woolf (1941) | DP desde 2012 | Recuperar scan da primeira edição inglesa em acervo confiável (Internet Archive/HathiTrust) | Tradução própria do inglês; desejo de leitura muito alto, mas a fonte não pode ser uma edição digital contemporânea | **Lacuna: scan de primeira edição ou equivalente** |
-| 15 | *A História de Mary Prince* — Mary Prince (1833) | DP desde 1904 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/17851) | Tradução própria do inglês; testemunho direto, requer notas precisas e edição cuidadosa | Validar edição-fonte |
-| 16 | *O Povo do Abismo* — Jack London (1916) | DP desde 1987 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/1688) | Tradução própria do inglês; reportagem narrativa com leitura fluida e capa poderosa | Validar edição-fonte |
-| 17 | *Os Direitos do Homem* — Thomas Paine (1809) | DP desde 1880 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/3742) | Tradução própria do inglês; diálogo direto com revolução, cidadania e direitos | Validar edição-fonte |
+| 3 | *A Situação da Classe Trabalhadora na Inglaterra* — Engels (1895) | DP desde 1966 | [Edição inglesa no Marxists Internet Archive](https://www.marxists.org/archive/marx/works/1845/condition-working-class/) | Traduzir do alemão; a edição inglesa é só referência. Trabalho, moradia, saúde pública e urbanização fazem dele uma peça central da categoria | **Lacuna: recuperar original alemão íntegro** |
+| 4 | *O Contrato Social* — Rousseau (1778) | DP desde 1849 | [Edição francesa de 1762 em Wikisource](https://fr.wikisource.org/wiki/Du_contrat_social/%C3%89dition_1762/Texte_entier) | Tradução própria do francês; entrada natural para política e cidadania | Confirmar texto contra scan BnF |
+| 5 | *Sobre a Liberdade* — Mill (1873) | DP desde 1944 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | Tradução própria do inglês; conversa diretamente com censura, opinião e autonomia | Validar edição-fonte |
+| 6 | *A Ética Protestante e o Espírito do Capitalismo* — Weber (1920) | DP desde 1991 | Buscar scan alemão de *Archiv für Sozialwissenschaft*; [scan inglês é apenas referência](https://archive.org/details/protestantethics00webe) | Tradução própria do alemão; obra desejável, mas extensa e conceitualmente exigente | **Lacuna: recuperar original alemão íntegro** |
+| 7 | *A Teoria da Classe Ociosa* — Veblen (1929) | DP desde 2000 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/833) | Tradução própria do inglês; luxo, ostentação e status dão uma ótima porta de entrada | Validar edição-fonte |
+| 8 | *A Ajuda Mútua* — Kropotkin (1921) | DP desde 1992 | [Scan no Internet Archive](https://archive.org/details/mutualaidfactorof00krop) | Tradução própria do inglês; contraponto vivo a explicações simplistas sobre competição | Confirmar edição integral |
+| 9 | *Reivindicação dos Direitos da Mulher* — Wollstonecraft (1797) | DP desde 1868 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/3420) | Tradução própria do inglês; força histórica e contemporânea óbvia | Validar edição-fonte |
+| 10 | *A América Latina: Males de Origem* — Manoel Bomfim (1918) | DP desde 1989 | Buscar exemplar em [Biblioteca Brasiliana USP](https://digital.bbm.usp.br/) | Original em português; edição nova depende de fonte integral segura e revisão ortográfica editorial, não de “tradução” | **Lacuna: localizar scan íntegro** |
+| 11 | *Hind Swaraj* — Gandhi (1948) | DP desde 2019 | Buscar original gujarati e versão inglesa do próprio Gandhi no [Gandhi Heritage Portal](https://www.gandhiheritageportal.org/) | Traduzir do gujarati com profissional adequado; inglês do próprio autor pode ajudar na conferência, não substituir competência linguística | **Lacuna: fonte gujarati + rota profissional** |
+| 12 | *Nacionalismo* — Tagore (1941) | DP desde 2012 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/40766) | Tradução própria do inglês; curto, internacionalista e uma boa ponte para a lacuna não europeia | Validar edição-fonte |
+| 13 | *A Interessante Narrativa da Vida de Olaudah Equiano* — Equiano (1797) | DP desde 1868 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/28756) | Tradução própria do inglês; autobiografia com força narrativa, não apenas documento histórico | Validar edição-fonte e notas históricas |
+| 14 | *Nossa América* — José Martí (1895) | DP desde 1966 | [Original espanhol em Wikisource](https://es.wikisource.org/wiki/Nuestra_Am%C3%A9rica) | Tradução própria do espanhol; ensaio curto, latino-americano e central para a estante | Confirmar versão de 1891 contra fonte cubana |
+| 15 | *Um Teto Todo Seu* — Virginia Woolf (1941) | DP desde 2012 | Recuperar scan da primeira edição inglesa em acervo confiável (Internet Archive/HathiTrust) | Tradução própria do inglês; desejo de leitura muito alto, mas a fonte não pode ser uma edição digital contemporânea | **Lacuna: scan de primeira edição ou equivalente** |
+| 16 | *A História de Mary Prince* — Mary Prince (1833) | DP desde 1904 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/17851) | Tradução própria do inglês; testemunho direto, requer notas precisas e edição cuidadosa | Validar edição-fonte |
+| 17 | *O Povo do Abismo* — Jack London (1916) | DP desde 1987 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/1688) | Tradução própria do inglês; reportagem narrativa com leitura fluida e capa poderosa | Validar edição-fonte |
+| 18 | *Os Direitos do Homem* — Thomas Paine (1809) | DP desde 1880 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/3742) | Tradução própria do inglês; diálogo direto com revolução, cidadania e direitos | Validar edição-fonte |
 
 ### Primeira leva recomendada para validação profunda
 
