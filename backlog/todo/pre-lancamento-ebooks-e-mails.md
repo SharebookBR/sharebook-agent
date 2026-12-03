@@ -1,6 +1,6 @@
 # E-mails de descoberta: pré-lançamento e afinidade por categoria
 
-## Estado: pendente de desenho de cadência
+## Estado: implementação local validada; aguardando publicação
 
 O pré-lançamento de ebook entrou no produto em 2026-11-25: um ebook pode ficar `Scheduled`, exibir data, receber pedidos de aviso e abrir automaticamente no dia definido.
 
@@ -21,9 +21,9 @@ Falta decidir e implementar duas evoluções complementares:
 
 - **Pré-lançamento:** apresentar de forma honesta os títulos que ainda não podem ser baixados:
 
-- **Mailing semanal de ebooks:** incluir uma seção curta de “Em breve”, com capa, data e CTA para pedir aviso, sem misturar esses títulos aos já disponíveis para leitura.
+- **Mailing semanal de ebooks:** incluir uma seção curta de “Em breve”, com capa, data e CTA para pedir aviso, sem misturar esses títulos aos já disponíveis para leitura. A seção é complementar: o job continua exigindo pelo menos um ebook disponível e mostra os **dois agendados mais próximos**, sem horizonte máximo.
 - **E-mail diário de novos livros:** manter o anúncio de físico no dia em que fica disponível e avaliar uma menção separada a lançamentos próximos; não anunciar ebook por esse job enquanto ele não estiver disponível.
-- **Deduplicação:** quem pediu o aviso de um ebook pode receber o aviso de liberação e o digest diário no mesmo dia. Decidir se essa duplicidade é desejada, aceitável ou se uma das mensagens deve ser suprimida.
+- **Deduplicação:** quem pediu o aviso de um ebook pode receber o aviso de liberação e o digest semanal no mesmo dia. A duplicidade é aceita: o aviso cumpre a promessa daquele título; o digest traz o panorama da categoria.
 
 ## Critérios de aceite
 
