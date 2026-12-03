@@ -87,6 +87,19 @@ Para cada clássico/tradução, documentar e aprovar:
    ou edição já autorizada para a finalidade pretendida.
 5. Parecer de desejo de leitura, recorte de categoria e potencial de capa/PDP.
 
+### Ordem de rota editorial
+
+**Primeiro, procurar um PDF em português íntegro.** Se a edição estiver disponível
+publicamente e não trouxer proibição explícita de redistribuição aplicável a ela,
+o Sharebook a preserva e publica sem alterar miolo, tradução, notas, capa ou
+diagramação. É a rota mais fiel ao documento encontrado e a que evita gastar
+tokens e tempo numa tradução desnecessária.
+
+Somente se não houver edição portuguesa aproveitável, investigar tradução própria
+a partir do original. Uma edição portuguesa existente com proibição inequívoca não
+é atalho: documentar a restrição e voltar ao original. Esta ordem vence qualquer
+atalho de “tradução própria” nas linhas individuais do dossiê.
+
 Nenhum candidato que falhar em licença, fonte ou qualidade será trocado
 silenciosamente: a substituição volta para decisão editorial.
 
@@ -113,15 +126,16 @@ Pela [Lei 9.610/1998, art. 41](https://www.planalto.gov.br/ccivil_03/leis/l9610.
 os direitos patrimoniais do autor duram a vida mais 70 anos, contados de 1º de
 janeiro do ano seguinte ao falecimento. Todos os autores abaixo morreram até
 1948; portanto, **a obra original de cada um já está em domínio público no
-Brasil**. Isso resolve somente o original. A rota padrão é uma tradução PT-BR
-própria, integral e rastreável ao original; uma tradução já existente só entra
-com licença inequívoca para essa finalidade.
+Brasil**. Isso resolve somente o original. A primeira rota é localizar uma edição
+PT-BR íntegra já disponibilizada publicamente e checar se há proibição explícita
+de redistribuição. Não havendo vedação concreta, ela entra intacta. A tradução
+própria, integral e rastreável ao original é a segunda rota, não o padrão caro.
 
 | # | Obra / autor (morte) | Original no Brasil | Fonte primária candidata | Rota editorial e parecer de desejo | Estado |
 | --- | --- | --- | --- | --- | --- |
 | 1 | *Psicologia das Multidões* — Le Bon (1931) | DP desde 2002 | Edição francesa em [Gallica/BnF](https://gallica.bnf.fr/) | Tradução própria do francês; gancho contemporâneo forte, mas exige sinopse que não venda pseudociência como consenso | Confirmar exemplar e aparato |
 | 2 | *Manifesto Comunista* — Marx (1883) e Engels (1895) | DP desde 1954 / 1966 | [Original alemão no Marxists Internet Archive](https://www.marxists.org/deutsch/archiv/marx-engels/1848/manifest/) | Tradução própria do alemão; leitura curta, reconhecível e inevitavelmente disputada — a PDP precisa situar, não caricaturar | Confirmar completude e proveniência |
-| 3 | *A Situação da Classe Trabalhadora na Inglaterra* — Engels (1895) | DP desde 1966 | [Edição inglesa no Marxists Internet Archive](https://www.marxists.org/archive/marx/works/1845/condition-working-class/) | Traduzir do alemão; a edição inglesa é só referência. Trabalho, moradia, saúde pública e urbanização fazem dele uma peça central da categoria | **Lacuna: recuperar original alemão íntegro** |
+| 3 | *A Situação da Classe Trabalhadora na Inglaterra* — Engels (1895) | DP desde 1966 | [Edição inglesa no Marxists Internet Archive](https://www.marxists.org/archive/marx/works/1845/condition-working-class/) | **Primeiro localizar PDF PT-BR íntegro**; se não houver edição publicável, recuperar o original alemão. Trabalho, moradia, saúde pública e urbanização fazem dele uma peça central da categoria | **Prioridade: PDF PT-BR** |
 | 4 | *O Contrato Social* — Rousseau (1778) | DP desde 1849 | [Edição francesa de 1762 em Wikisource](https://fr.wikisource.org/wiki/Du_contrat_social/%C3%89dition_1762/Texte_entier) | Tradução própria do francês; entrada natural para política e cidadania | Confirmar texto contra scan BnF |
 | 5 | *Sobre a Liberdade* — Mill (1873) | DP desde 1944 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | Tradução própria do inglês; conversa diretamente com censura, opinião e autonomia | Validar edição-fonte |
 | 6 | *A Ética Protestante e o Espírito do Capitalismo* — Weber (1920) | DP desde 1991 | Buscar scan alemão de *Archiv für Sozialwissenschaft*; [scan inglês é apenas referência](https://archive.org/details/protestantethics00webe) | Tradução própria do alemão; obra desejável, mas extensa e conceitualmente exigente | **Lacuna: recuperar original alemão íntegro** |
