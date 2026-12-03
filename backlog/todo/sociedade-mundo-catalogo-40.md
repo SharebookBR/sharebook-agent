@@ -79,6 +79,56 @@ Para cada clássico/tradução, documentar e aprovar:
 Nenhum candidato que falhar em licença, fonte ou qualidade será trocado
 silenciosamente: a substituição volta para decisão editorial.
 
+## Dossiê inicial de viabilidade — 2026-12-03
+
+Esta é a primeira porta de pesquisa, não uma aprovação de produção. Ela cobre os
+18 clássicos/traduções; os cinco Originals seguem para briefing e produção próprios
+quando esta frente tiver capacidade editorial. Nenhuma edição existente, tradução,
+prefácio, nota, capa ou diagramação de terceiro está liberada por esta tabela.
+
+### Régua jurídica comum
+
+Pela [Lei 9.610/1998, art. 41](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm),
+os direitos patrimoniais do autor duram a vida mais 70 anos, contados de 1º de
+janeiro do ano seguinte ao falecimento. Todos os autores abaixo morreram até
+1948; portanto, **a obra original de cada um já está em domínio público no
+Brasil**. Isso resolve somente o original. A rota padrão é uma tradução PT-BR
+própria, integral e rastreável ao original; uma tradução já existente só entra
+com licença inequívoca para essa finalidade.
+
+| # | Obra / autor (morte) | Original no Brasil | Fonte primária candidata | Rota editorial e parecer de desejo | Estado |
+| --- | --- | --- | --- | --- | --- |
+| 1 | *O Príncipe* — Maquiavel (1527) | DP desde 1598 | Edição italiana em [Biblioteca Italiana](https://www.bibliotecaitaliana.it/) | Tradução própria do italiano; título-ímã e excelente PDP | Confirmar edição integral |
+| 2 | *Psicologia das Multidões* — Le Bon (1931) | DP desde 2002 | Edição francesa em [Gallica/BnF](https://gallica.bnf.fr/) | Tradução própria do francês; gancho contemporâneo forte, mas exige sinopse que não venda pseudociência como consenso | Confirmar exemplar e aparato |
+| 3 | *Manifesto Comunista* — Marx (1883) e Engels (1895) | DP desde 1954 / 1966 | [Original alemão no Marxists Internet Archive](https://www.marxists.org/deutsch/archiv/marx-engels/1848/manifest/) | Tradução própria do alemão; leitura curta, reconhecível e inevitavelmente disputada — a PDP precisa situar, não caricaturar | Confirmar completude e proveniência |
+| 4 | *O Contrato Social* — Rousseau (1778) | DP desde 1849 | [Edição francesa de 1762 em Wikisource](https://fr.wikisource.org/wiki/Du_contrat_social/%C3%89dition_1762/Texte_entier) | Tradução própria do francês; entrada natural para política e cidadania | Confirmar texto contra scan BnF |
+| 5 | *Sobre a Liberdade* — Mill (1873) | DP desde 1944 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/34901) | Tradução própria do inglês; conversa diretamente com censura, opinião e autonomia | Validar edição-fonte |
+| 6 | *A Ética Protestante e o Espírito do Capitalismo* — Weber (1920) | DP desde 1991 | Buscar scan alemão de *Archiv für Sozialwissenschaft*; [scan inglês é apenas referência](https://archive.org/details/protestantethics00webe) | Tradução própria do alemão; obra desejável, mas extensa e conceitualmente exigente | **Lacuna: recuperar original alemão íntegro** |
+| 7 | *A Teoria da Classe Ociosa* — Veblen (1929) | DP desde 2000 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/833) | Tradução própria do inglês; luxo, ostentação e status dão uma ótima porta de entrada | Validar edição-fonte |
+| 8 | *A Ajuda Mútua* — Kropotkin (1921) | DP desde 1992 | [Scan no Internet Archive](https://archive.org/details/mutualaidfactorof00krop) | Tradução própria do inglês; contraponto vivo a explicações simplistas sobre competição | Confirmar edição integral |
+| 9 | *Reivindicação dos Direitos da Mulher* — Wollstonecraft (1797) | DP desde 1868 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/3420) | Tradução própria do inglês; força histórica e contemporânea óbvia | Validar edição-fonte |
+| 10 | *A América Latina: Males de Origem* — Manoel Bomfim (1918) | DP desde 1989 | Buscar exemplar em [Biblioteca Brasiliana USP](https://digital.bbm.usp.br/) | Original em português; edição nova depende de fonte integral segura e revisão ortográfica editorial, não de “tradução” | **Lacuna: localizar scan íntegro** |
+| 11 | *Hind Swaraj* — Gandhi (1948) | DP desde 2019 | Buscar original gujarati e versão inglesa do próprio Gandhi no [Gandhi Heritage Portal](https://www.gandhiheritageportal.org/) | Traduzir do gujarati com profissional adequado; inglês do próprio autor pode ajudar na conferência, não substituir competência linguística | **Lacuna: fonte gujarati + rota profissional** |
+| 12 | *Nacionalismo* — Tagore (1941) | DP desde 2012 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/40766) | Tradução própria do inglês; curto, internacionalista e uma boa ponte para a lacuna não europeia | Validar edição-fonte |
+| 13 | *A Interessante Narrativa da Vida de Olaudah Equiano* — Equiano (1797) | DP desde 1868 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/28756) | Tradução própria do inglês; autobiografia com força narrativa, não apenas documento histórico | Validar edição-fonte e notas históricas |
+| 14 | *Nossa América* — José Martí (1895) | DP desde 1966 | [Original espanhol em Wikisource](https://es.wikisource.org/wiki/Nuestra_Am%C3%A9rica) | Tradução própria do espanhol; ensaio curto, latino-americano e central para a estante | Confirmar versão de 1891 contra fonte cubana |
+| 15 | *Um Teto Todo Seu* — Virginia Woolf (1941) | DP desde 2012 | Recuperar scan da primeira edição inglesa em acervo confiável (Internet Archive/HathiTrust) | Tradução própria do inglês; desejo de leitura muito alto, mas a fonte não pode ser uma edição digital contemporânea | **Lacuna: scan de primeira edição ou equivalente** |
+| 16 | *A História de Mary Prince* — Mary Prince (1833) | DP desde 1904 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/17851) | Tradução própria do inglês; testemunho direto, requer notas precisas e edição cuidadosa | Validar edição-fonte |
+| 17 | *O Povo do Abismo* — Jack London (1916) | DP desde 1987 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/1688) | Tradução própria do inglês; reportagem narrativa com leitura fluida e capa poderosa | Validar edição-fonte |
+| 18 | *Os Direitos do Homem* — Thomas Paine (1809) | DP desde 1880 | [Texto inglês no Project Gutenberg](https://www.gutenberg.org/ebooks/3742) | Tradução própria do inglês; diálogo direto com revolução, cidadania e direitos | Validar edição-fonte |
+
+### Primeira leva recomendada para validação profunda
+
+1. *O Príncipe* — alto desejo e a ressalva operacional já conhecida do slug/legados físicos.
+2. *Sobre a Liberdade* — fonte mapeada, texto manejável e relevância imediata.
+3. *Reivindicação dos Direitos da Mulher* — fonte mapeada e excelente poder de descoberta.
+4. *O Povo do Abismo* — leitura narrativa, fonte mapeada e potencial visual alto.
+
+Essa ordem é uma hipótese de execução, não troca os demais candidatos nem autoriza
+criar itens no importer. Para cada um, a próxima ação é abrir a fonte, conferir
+integridade contra edição bibliográfica, registrar a proveniência exata e fechar a
+rota de tradução antes de qualquer trabalho de manuscrito ou capa.
+
 ## Entrega e validação futuras
 
 - Cada obra aprovada nasce em Sociedade & Mundo como ebook disponível, com
