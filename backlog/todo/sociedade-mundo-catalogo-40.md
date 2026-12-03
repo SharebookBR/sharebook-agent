@@ -86,6 +86,14 @@ Esta é a primeira porta de pesquisa, não uma aprovação de produção. Ela co
 quando esta frente tiver capacidade editorial. Nenhuma edição existente, tradução,
 prefácio, nota, capa ou diagramação de terceiro está liberada por esta tabela.
 
+### Source de campanha
+
+A source `sociedade_mundo_2026` é o quadro operacional desta frente. Ela começa
+intencionalmente sem itens: um candidato só entra na fila depois de fechar sua
+fonte primária e rota editorial. A fila versionada fica em
+`sharebook-ebook-importer/sources/sociedade_mundo_2026/queue.md`; ela não deve
+ser preenchida com URLs provisórias nem usada para disparar triagem em lote.
+
 ### Régua jurídica comum
 
 Pela [Lei 9.610/1998, art. 41](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm),
