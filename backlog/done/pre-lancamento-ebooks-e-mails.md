@@ -1,6 +1,8 @@
 # E-mails de descoberta: pré-lançamento e afinidade por categoria
 
-## Estado: implementação local validada; aguardando publicação
+## Estado: concluído em 2026-12-03
+
+Publicado em produção no backend `fb9406f`. O weekly digest mantém o seu contrato — só sai quando há ebook disponível — e ganha os dois ebooks agendados mais próximos, sem horizonte máximo. A audiência de categoria passou a unir solicitação física e download autenticado, sem duplicar pessoas e respeitando descadastro. O aviso individual de liberação permanece prioritário; recebê-lo no mesmo dia do digest semanal é deliberado, pois os dois e-mails respondem a intenções diferentes.
 
 O pré-lançamento de ebook entrou no produto em 2026-11-25: um ebook pode ficar `Scheduled`, exibir data, receber pedidos de aviso e abrir automaticamente no dia definido.
 
