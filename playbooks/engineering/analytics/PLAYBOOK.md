@@ -169,6 +169,8 @@ Todos usam `GoogleAnalyticsService.sendEvent` em `src/app/core/services/analytic
 | `book_request_error` | pedido falhou | `request.component.ts` | `book_id`, `book_title` | ✅ |
 | `release_interest_click` | clique em “Quero ser avisado” na PDP de um pré-lançamento | `details.component.ts` | `book_title`, `book_slug`, `auth_state` | ✅ funil |
 | `release_interest_subscribe` | aviso de lançamento ativado com sucesso | `details.component.ts` | `book_title`, `book_slug` | ✅ funil |
+| `physical_shelf_book_impression` | pelo menos 50% do card de um físico fica visível na Home | `home.component.ts` via `book-shelf.component.ts` | `book_title`, `book_slug` | ✅ ranking da vitrine |
+| `physical_shelf_book_click` | clique em um físico na vitrine da Home, rumo à PDP | `home.component.ts` | `book_title`, `book_slug` | ✅ ranking da vitrine |
 
 **Botões sem evento GA4** (intencional): "Denunciar direitos autorais" e "Editar livro".
 
@@ -192,8 +194,8 @@ Parâmetros só ficam disponíveis na Data API após registro em **GA4 Admin →
 | Dimensão (API) | Parâmetro | Eventos que enviam | Registrada em |
 |---|---|---|---|
 | `customEvent:search_term` | `search_term` | `search` | 04/06/2026 |
-| `customEvent:book_title` | `book_title` | `amazon_click`, `ebook_download`, `share_modal_open`, `social_share`, `book_request_*`, `release_interest_*` | 04/06/2026 |
-| `customEvent:book_slug` | `book_slug` | `amazon_click`, `ebook_download`, `share_modal_open`, `social_share`, `release_interest_*` | 04/06/2026 |
+| `customEvent:book_title` | `book_title` | `amazon_click`, `ebook_download`, `share_modal_open`, `social_share`, `book_request_*`, `release_interest_*`, `physical_shelf_book_*` | 04/06/2026 |
+| `customEvent:book_slug` | `book_slug` | `amazon_click`, `ebook_download`, `share_modal_open`, `social_share`, `release_interest_*`, `physical_shelf_book_*` | 04/06/2026 |
 
 **Parâmetros enviados mas NÃO registrados:** `method` (canal do `social_share`), `book_id` (eventos de pedido) e `auth_state` (`release_interest_click`) como custom dimensions; `results_count` (evento `search`) como custom metric; `source_book_slug`, `first_recommended_book_slug`, `recommended_book_slug`, `recommended_book_type` e `position` (eventos de recomendação) como custom dimensions; `recommendation_count` como custom metric.
 
@@ -220,6 +222,7 @@ Endpoint: `GET /api/analytics/dashboard` — cache 24h no backend (`IMemoryCache
 - `topBooksByViewsPerWeek`, `topBooksByDownloadsPerWeek` — top 10 por semana
 - `eventSummary` — contagem de todos os eventos rastreados (período completo)
 - `eventSummaryPerWeek` — contagem por semana (filtro de semana client-side)
+- `physicalShelfBooks`, `physicalShelfBooksPerWeek` — ranking da vitrine de físicos por livro, com impressões reais, cliques e CTR
 - `prelaunchInterestFunnel` — cliques e ativações do aviso na mesma janela fixa, iniciada em `2026-10-20`, para não misturar ativações antigas com o evento novo de clique
 - `searchAnalytics` — recorte fixo dos últimos 30 dias (`29daysAgo` até hoje, datas inclusivas): total de buscas, usuários, termos distintos, top 10 termos e divisão por dispositivo
 - `searchConsole` — disponibilidade, datas, KPIs do período atual e anterior, série diária e até cinco oportunidades por query + landing page
@@ -228,6 +231,8 @@ Endpoint: `GET /api/analytics/dashboard` — cache 24h no backend (`IMemoryCache
 **Select de semana:** ISO week internamente, display `YYYY-MM-Wn`. Semana corrente com highlight laranja.
 
 **Funil de pré-lançamento:** `release_interest_click → release_interest_subscribe`. A linha explicita a data inicial e não acompanha o select semanal, pois sua janela precisa permanecer idêntica nos dois lados. O ranking de visualizações recebe metadados atuais do catálogo em lote e mostra badges coexistentes de tipo (`Físico`/`Digital`) e estado (`Pré-lançamento`); o ranking de downloads não mostra badges.
+
+**Vitrine de físicos:** `physical_shelf_book_impression → physical_shelf_book_click`. Uma impressão exige ao menos 50% do card visível no viewport; carregar a lista não conta. O clique identifica especificamente a transição da Home para a PDP, coisa que `page_view` sozinho não distingue de Google, busca ou link direto. O CTR serve para decidir quais capas/títulos merecem prioridade; ele não atribui um pedido concluído à vitrine, pois esse pedido pode ter começado em outra origem.
 
 **Seção de busca:** é fixa em 30 dias e deliberadamente independente do select semanal. `DistinctTerms` usa os termos exatamente como foram digitados; diferenças de caixa, acento e typo permanecem separadas para expor o comportamento real da busca.
 
