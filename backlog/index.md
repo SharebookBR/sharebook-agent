@@ -27,6 +27,8 @@
 18. **[Pré-processamento: recomendações e páginas públicas](todo/pre-processamento-paginas-e-recomendacoes.md)** — direção decidida pelo Raffa em 2026-11-14: pré-processar, em vez de escalar a máquina para calcular sob demanda (mesclou pré-renderização, recomendações pré-processadas e o item de capacidade SSR). A forma ainda será discutida; prioridade baixa até o Raffa subir. Alto valor para SEO e estabilidade, esforço alto.
 ### Discovery — prioridade a definir
 
+- **[Realize um desejo — doação individual via Pix](todo/realize-um-desejo.md)** — nova modalidade complementar à doação tradicional; até três livros desejados, histórias anônimas, financiamento individual e celebração das conquistas. Depende da validação operacional Magalu Empresas e alinhamento com Josué (Lista de Desejos v1). Sem implementação autorizada.
+
 - **[Loja Sharebook — venda de livros via dropshipping](todo/loja-sharebook-dropshipping.md)** — catálogo inicial de 5 mil livros mais vendidos, sem logística própria; investigar parceiros, integração e viabilidade econômica, preservando doações e downloads gratuitos. Sem implementação autorizada.
 
 ### ✅ Concluídos
