@@ -8,6 +8,8 @@
 
 **Em execução operacional desde 2026-12-05.** A seleção foi fechada: uma pessoa ganhadora original já atendida, 11 pessoas da vaquinha e uma pessoa adicional na entrega especial, totalizando 13 pessoas ganhadoras. Os 11 e-mails de confirmação da vaquinha foram enviados; agora o trabalho é cumprir a promessa com compra e envio dos **12 novos exemplares**.
 
+**Campanha de celebração publicada em 2026-12-05.** A Home agora celebra a conquista e aponta para a página institucional permanente [Um livro virou treze](https://www.sharebook.com.br/historia/um-livro-virou-treze). A narrativa registra a mobilização de 122 pessoas interessadas, 1 exemplar original e 13 pessoas beneficiadas ao final da operação. Ela celebra o financiamento já comprovado, preserva a privacidade e afirma com clareza que compra e envio dos 12 exemplares adicionais ainda estão em andamento — não há mais chamada para contribuir nesta campanha encerrada.
+
 O experimento provou a hipótese de mobilização comunitária para uma solicitação concreta de livro físico. É a prova de conceito do [Realize um desejo](realize-um-desejo.md), épico unificado em 2026-12-05; as entregas agora medem a operação real e geram prestação de contas.
 
 ## Hipótese
@@ -33,7 +35,7 @@ A campanha usa meta de R$ 150. O valor líquido, depois das taxas da plataforma,
 - Usar a página, o checkout PIX, a barra de progresso e a confirmação de pagamento nativos da plataforma.
 - Não integrar API de pagamentos, webhook, banco de contribuições nem a barra de progresso financeira da Vakinha na Home do Sharebook.
 - O Sharebook apenas aponta para a campanha e publica atualizações de compra e envio depois dos blocos fechados.
-- A Home exibe a campanha no primeiro slide do hero, com CTA externo e UTM próprio (`sharebook / hero / livros-em-movimento`), para medir esse canal sem confundi-lo com WhatsApp e mídias sociais.
+- Depois do encerramento, a Home exibe um banner comemorativo com CTA interno para a história permanente da conquista. O banner registra impressão e clique sem reabrir a arrecadação nem direcionar a uma contribuição encerrada.
 - Guardar acessos à conta da campanha fora do browser público, Git ou Telegram.
 
 ### Distribuição: WhatsApp e mídias sociais
