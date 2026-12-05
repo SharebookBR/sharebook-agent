@@ -2,7 +2,7 @@
 
 ## Estado — 2026-12-05
 
-Discovery, prioridade a definir; sem implementação autorizada. Nova modalidade de doação, complementar à doação tradicional e à Lista de Desejos v1 (sob responsabilidade do Josué). Não duplicar nem alterar o trabalho dele sem alinhamento.
+Épico unificado, substitui a antiga Lista de Desejos por decisão do Raffa em 2026-12-05. A Lista de Desejos é parte do Realize um desejo, não um produto ou fase independente. Discovery operacional; implementação ainda não autorizada. Aproveitar trabalho existente quando útil, sem compromisso com o desenho antigo.
 
 ## Origem e hipótese
 
@@ -11,11 +11,19 @@ A [vaquinha de O Código Da Vinci](piloto-pix-livros-em-movimento.md) demonstrou
 ## Decisões de produto
 
 - **Doe um livro:** fluxo tradicional preservado; usuário pode solicitar N livros físicos sem limite.
-- **Realize um desejo:** nova modalidade; até três livros físicos na Lista de Desejos por usuário, com priorização pessoal. Reutilizar a base da v1, sem criar uma lista concorrente.
+- **Realize um desejo:** nova modalidade; até três livros físicos na Lista de Desejos por usuário, com priorização pessoal. Uma única lista, integrada ao financiamento.
 - Página do livro: seção de pessoas que desejam muito o exemplar, histórias individuais autorizadas e anonimizadas, CTA para financiar livro + frete via Pix.
 - Seção de pessoas beneficiadas, histórias e curtidas para celebrar conquistas. Diferenciar financiamento confirmado, compra, envio e recebimento efetivo.
 - O doador escolhe um desejo específico; confirmação do Pix garante o financiamento, não equivale à entrega.
 - O Sharebook coordena compra e entrega direta, sem expor endereço ao doador e sem estoque ou expedição próprios.
+
+## Lista de Desejos — requisitos reaproveitados
+
+- Login para cadastrar desejos; título, autor quando conhecido, motivação, data e status.
+- Permitir desejar livros físicos ainda ausentes do catálogo; revisão e normalização antes de publicar, vinculando a referência de catálogo sem criar uma doação física disponível fictícia.
+- Várias pessoas podem desejar a mesma obra; cada desejo individual só pode ser atendido uma vez.
+- Exibir demanda e conquistas agregadas por livro. E-books ficam fora deste fluxo.
+- Cadastro gratuito, sem Karma ou economia de pontos no MVP.
 
 ## Proteções e propostas a validar
 
@@ -29,7 +37,7 @@ A [vaquinha de O Código Da Vinci](piloto-pix-livros-em-movimento.md) demonstrou
 
 1. Concluir entrega e prestação de contas do piloto atual.
 2. Validar [Magalu Empresas / Estante Virtual](loja-sharebook-dropshipping.md) com os 12 exemplares, manualmente via Postman, se houver acesso e viabilidade; não atrasar a campanha indefinidamente. Credenciais, catálogo, condições comerciais e checkout real ainda não comprovados.
-3. Alinhar evolução com Josué e Raffa; preservar a v1 conectiva sem pagamento.
+3. Inspecionar o trabalho existente e reaproveitar componentes compatíveis com a visão unificada; não exigir uma v1 sem pagamento.
 4. Após validação, desenhar MVP de financiamento individual e fluxo de compra/entrega, com automação progressiva. Nenhum desenvolvimento da integração antes da prova operacional.
 
 ## Métricas propostas
@@ -38,4 +46,4 @@ Conversão de visualização de história em Pix confirmado, desejos financiados
 
 ## Critério de avanço
 
-Evidência de compra e entrega direta, viabilidade econômica e comercial, desenho de privacidade e pagamentos, alinhamento com Lista de Desejos v1 e aprovação humana do escopo. A venda de livros via dropshipping é iniciativa relacionada, mas distinta: aqui o produto é realizar um desejo, não vender ao leitor.
+Evidência de compra e entrega direta, viabilidade econômica e comercial, desenho de privacidade e pagamentos, validação do desenho unificado e aprovação humana do escopo. A venda de livros via dropshipping é iniciativa relacionada, mas distinta: aqui o produto é realizar um desejo, não vender ao leitor.
