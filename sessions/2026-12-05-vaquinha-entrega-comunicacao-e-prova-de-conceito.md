@@ -76,3 +76,9 @@ Depois de uma pessoa da vaquinha receber por engano o rastreio e o status histó
 A única ação para uma pessoa em `DonatedExtra` é “Falar com a administração”, que abre o Fale Conosco com a mensagem contextualizada. No domínio, `Donated` e `DonatedExtra` contam igualmente como pessoas ganhadoras; a logística singular continua restrita ao `Donated` original. A proteção é aplicada na API e no frontend, para que esconder o componente não seja a única barreira de privacidade.
 
 Foram migrados os vínculos comunitários já existentes para `DonatedExtra` e criado um vínculo extra temporário para a própria pessoa que pediu a validação visual. Esse vínculo está identificado por nota de auditoria e deve ser removido após a verificação manual. Produção foi validada: a resposta de `MyRequests` desse vínculo retorna `status = DonatedExtra`, `bookStatus` vazio e `trackingNumber` nulo. Evidências de código: backend `bb268fa`, frontend `45b3ae7`.
+
+## Checkpoint — voz de celebração pública
+
+Raffa forneceu um texto próprio como referência explícita de sua voz. Para celebrações do Sharebook, a estrutura é: abrir com energia sem pedir desculpa; celebrar um resultado concreto; mostrar como ele amplia o movimento coletivo; declarar a ambição do Sharebook sem se encolher; agradecer com calor. A voz é vibrante, humana e otimista — não institucional, sóbria ou "correta e morta".
+
+O teste de 5 mil seguidores no LinkedIn foi aprovado por Raffa como texto que soa como ele. A calibragem prática é: explosão inicial, marco concreto, princípio simples da marca, significado comunitário, "é só o começo", ambição nacional, agradecimento de coração e convite a seguir em movimento. Isso deve orientar o ritmo e a intenção, não virar um molde literal ou repetição automática de frases e exclamações.
