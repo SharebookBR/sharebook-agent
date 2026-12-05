@@ -8,7 +8,7 @@
 
 **Em execução operacional desde 2026-12-05.** A seleção foi fechada: uma pessoa ganhadora original já atendida, 11 pessoas da vaquinha e uma pessoa adicional na entrega especial, totalizando 13 pessoas ganhadoras. Os 11 e-mails de confirmação da vaquinha foram enviados; agora o trabalho é cumprir a promessa com compra e envio dos **12 novos exemplares**.
 
-O experimento provou a hipótese de mobilização comunitária para uma solicitação concreta de livro físico. Não substitui nem antecipa a Lista de Desejos v1, que continua sob responsabilidade do Josué; as entregas agora medem a operação real e geram prestação de contas.
+O experimento provou a hipótese de mobilização comunitária para uma solicitação concreta de livro físico. É a prova de conceito do [Realize um desejo](realize-um-desejo.md), épico unificado em 2026-12-05; as entregas agora medem a operação real e geram prestação de contas.
 
 ## Hipótese
 
@@ -51,7 +51,7 @@ Isto é parte do experimento, não divulgação posterior.
 
 ## Fora de escopo
 
-- Implementar a Lista de Desejos v1.
+- Implementar o Realize um desejo (incluindo a Lista de Desejos).
 - Integração própria de pagamentos, webhook, conciliação automatizada ou barra financeira de campanha na Home.
 - Compra, repasse ou marketplace automáticos.
 - Disparo pela base de e-mail enquanto a fila de onboarding é drenada.
@@ -69,7 +69,7 @@ Isto é parte do experimento, não divulgação posterior.
 
 - O primeiro bloco de R$ 30 é confirmado por contribuições da comunidade.
 - Há clareza sobre quais canais e qual história geraram participação.
-- O resultado permite uma conversa concreta com Josué sobre demanda conectável, custo operacional e formato da Lista de Desejos.
+- O resultado permite uma decisão concreta sobre custo operacional e formato do Realize um desejo.
 
 ## Riscos e proteções
 
@@ -92,4 +92,4 @@ O checkpoint de decisão foi ultrapassado: a comunidade já viabilizou a entrega
 3. Preparar e postar os 12 envios, vinculando cada comprovante ao atendimento privado correto — sem inventar livros duplicados no catálogo nem expor dados pessoais.
 4. Acompanhar exceções de entrega por WhatsApp com o Raffa; o canal direto é parte desta entrega especial.
 5. Ao concluir os envios, publicar uma prestação de contas agregada: livros comprados e encaminhados, sem nomes, endereços ou valores individuais. Fotos voluntárias de pessoas segurando o livro podem ser republicadas somente com autorização.
-6. Depois das entregas, consolidar custo, prazo, atrito operacional e retorno da comunidade para desenhar os próximos passos da Lista de Desejos. Isso refina o produto; não reabre a prova do conceito. A Lista continua sob responsabilidade do Josué e não entra em implementação por este piloto.
+6. Depois das entregas, consolidar custo, prazo, atrito operacional e retorno da comunidade para desenhar os próximos passos da Lista de Desejos. Isso refina o produto; não reabre a prova do conceito. A Lista de Desejos integra o Realize um desejo; este piloto não autoriza implementação.
