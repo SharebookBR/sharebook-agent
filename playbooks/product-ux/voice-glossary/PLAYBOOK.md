@@ -1,6 +1,6 @@
 ---
 name: voice-glossary
-description: Use quando a tarefa envolver copy, nomenclatura, microcopy, emails, labels, mensagens, UX writing, revisão semântica ou dúvidas sobre termos oficiais do Sharebook. Também usar quando houver suspeita de inconsistência entre livro físico e livro digital, ou ao decidir se termos como doação, solicitação, pessoa doadora, pessoa ganhadora, livro digital, vitrine e data de escolha devem aparecer em frontend, backend, templates ou textos operacionais.
+description: Use quando a tarefa envolver copy, nomenclatura, microcopy, emails, labels, mensagens, posts comemorativos, campanhas, UX writing, revisão semântica ou dúvidas sobre termos oficiais e voz do Sharebook. Também usar quando houver suspeita de inconsistência entre livro físico e livro digital, ou ao decidir se termos como doação, solicitação, pessoa doadora, pessoa ganhadora, livro digital, vitrine e data de escolha devem aparecer em frontend, backend, templates ou textos operacionais.
 ---
 
 # Sharebook Voice & Glossary
@@ -19,6 +19,7 @@ Exemplos típicos:
 - revisar CTA, label, título de tela, estado vazio ou mensagem de erro
 - auditar inconsistência semântica entre backend, frontend e operação
 - responder dúvida sobre voz oficial do Sharebook
+- escrever post comemorativo, de comunidade ou de marco público do Sharebook
 
 ## Fonte da verdade
 
@@ -26,6 +27,8 @@ A fonte primária atual é:
 - `references/ux-writing-guide.md`
 
 Leia esse arquivo antes de decidir terminologia quando houver dúvida real.
+
+Para posts comemorativos, leia também a seção **Posts comemorativos** no guia: ela é a referência operacional para a voz pública de Raffa e do Sharebook.
 
 ## Regras de Sinopse
 

@@ -55,6 +55,35 @@ Exemplos de erro:
 - sugerir espera por decisão manual quando o fluxo digital é imediato
 - induzir comportamento de livro físico em etapa digital sem motivo real
 
+## Posts comemorativos
+
+Posts de celebração do Sharebook não são relatórios de métricas. O acontecimento precisa aparecer como uma vitória concreta da comunidade — com energia, afeto e ambição.
+
+### Estrutura que funciona
+
+1. **Abrir celebrando sem timidez.** Uma explosão de alegria é bem-vinda quando o marco é real: “UHUUUU, A VAQUINHA DEU CERTO!!! 🎉”.
+2. **Dizer o feito concreto.** Número, livro, pessoas atendidas ou marco alcançado logo no começo.
+3. **Dar significado humano ao feito.** Mostrar o que mudou na prática e por que a comunidade tornou isso possível; frases-imagem simples ajudam (ex.: “Um livro virou treze! ❤️”).
+4. **Ampliar para a visão.** Declarar a ambição do Sharebook sem se encolher: o marco é só o começo de uma circulação de livros maior e mais colaborativa.
+5. **Agradecer de verdade.** Nomear quem acreditou, participou, contribuiu ou torceu e fechar com calor.
+
+### Tom
+
+- Vibrante, próximo, otimista e humano — não institucional, sóbrio ou “correto e morto”.
+- Parágrafos curtos; exclamações e emojis pontuais quando carregarem a alegria real do acontecimento.
+- Comunidade no centro, mas sem apagar o resultado concreto.
+- Ambição declarada com confiança: o Sharebook quer ser o maior portal de doações de livros do Brasil.
+
+### Evitar
+
+- Abrir com contexto burocrático ou métricas frias.
+- Tratar uma conquista coletiva como release de produto.
+- Copiar mecanicamente o mesmo bordão, emoji ou caixa alta em todos os posts. Reproduzir o ritmo e a intenção, não uma fórmula literal.
+
+### Exemplo de calibragem aprovado
+
+O post comemorando 5 mil seguidores no LinkedIn foi aprovado por Raffa como fiel à sua voz. Seu ritmo foi: explosão inicial; marco concreto; princípio simples da marca; significado coletivo; “É só o começo, galera!”; ambição nacional; agradecimento de coração; convite a seguir em movimento.
+
 ## Templates reutilizáveis (emails, mensagens operacionais)
 
 Templates são genéricos por definição — nunca devem conter dados reais de uma doação/pessoa específica (nome, endereço, e-mail, título de livro real de um caso concreto). Ao editar um template:
