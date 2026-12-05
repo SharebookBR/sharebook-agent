@@ -8,7 +8,7 @@
 
 **Em execução operacional desde 2026-12-05.** A seleção foi fechada: uma pessoa ganhadora original já atendida, 11 pessoas da vaquinha e uma pessoa adicional na entrega especial, totalizando 13 pessoas ganhadoras. Os 11 e-mails de confirmação da vaquinha foram enviados; agora o trabalho é cumprir a promessa com compra e envio dos **12 novos exemplares**.
 
-Primeiro experimento de mobilização comunitária para uma solicitação concreta de livro físico. Não substitui nem antecipa a Lista de Desejos v1, que continua sob responsabilidade do Josué; produz a evidência para decidir como ela deve evoluir.
+O experimento provou a hipótese de mobilização comunitária para uma solicitação concreta de livro físico. Não substitui nem antecipa a Lista de Desejos v1, que continua sob responsabilidade do Josué; as entregas agora medem a operação real e geram prestação de contas.
 
 ## Hipótese
 
@@ -90,4 +90,4 @@ O checkpoint de decisão foi ultrapassado: a comunidade já viabilizou a entrega
 3. Preparar e postar os 12 envios, vinculando cada comprovante ao atendimento privado correto — sem inventar livros duplicados no catálogo nem expor dados pessoais.
 4. Acompanhar exceções de entrega por WhatsApp com o Raffa; o canal direto é parte desta entrega especial.
 5. Ao concluir os envios, publicar uma prestação de contas agregada: livros comprados e encaminhados, sem nomes, endereços ou valores individuais. Fotos voluntárias de pessoas segurando o livro podem ser republicadas somente com autorização.
-6. Só depois das entregas, consolidar custo, prazo, atrito operacional e retorno da comunidade para a conversa de **go/no-go da Lista de Desejos**. A Lista continua sob responsabilidade do Josué e não entra em implementação por este piloto.
+6. Depois das entregas, consolidar custo, prazo, atrito operacional e retorno da comunidade para desenhar os próximos passos da Lista de Desejos. Isso refina o produto; não reabre a prova do conceito. A Lista continua sob responsabilidade do Josué e não entra em implementação por este piloto.
