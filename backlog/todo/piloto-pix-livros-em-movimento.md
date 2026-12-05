@@ -6,6 +6,8 @@
 
 **Lançado em 2026-11-19.** A campanha pública está em [Vakinha — Doe um livro](https://www.vakinha.com.br/vaquinha/doe-um-livro), com capa aprovada e divulgação inicial feita por WhatsApp. A Home também divulga a campanha como canal próprio mensurável; não há integração de pagamentos nem mudança do checkout antes da leitura dos dados.
 
+**Em execução operacional desde 2026-12-05.** A seleção foi fechada: uma pessoa ganhadora original já atendida, 11 pessoas da vaquinha e uma pessoa adicional na entrega especial, totalizando 13 pessoas ganhadoras. Os 11 e-mails de confirmação da vaquinha foram enviados; agora o trabalho é cumprir a promessa com compra e envio dos **12 novos exemplares**.
+
 Primeiro experimento de mobilização comunitária para uma solicitação concreta de livro físico. Não substitui nem antecipa a Lista de Desejos v1, que continua sob responsabilidade do Josué; produz a evidência para decidir como ela deve evoluir.
 
 ## Hipótese
@@ -79,13 +81,13 @@ Isto é parte do experimento, não divulgação posterior.
 | Exposição de pessoas | Progresso agregado; dados individuais ficam no fluxo privado necessário. |
 | Saldo sem propósito | Destino do excedente e do bloco incompleto definido antes de publicar. |
 
-## Próximo passo: decisão go/no-go
+## Próxima fase: comprar e enviar
 
-Em **2026-12-05 às 00:51 UTC** (2026-12-04 às 21:51 em Brasília), avaliar o piloto com Raffa e decidir **go/no-go da Lista de Desejos**. Levar para a conversa:
+O checkpoint de decisão foi ultrapassado: a comunidade já viabilizou a entrega e as pessoas foram comunicadas. A prioridade é operação, não nova funcionalidade.
 
-- valor bruto e líquido arrecadado, quantidade de contribuições e blocos de R$ 30 efetivamente viabilizados;
-- cliques, canais e peças que trouxeram participação, dentro do que a Vakinha e os links permitirem medir;
-- esforço real de compra, envio e prestação de contas;
-- se a resposta valida mobilização comunitária suficiente para justificar uma Lista de Desejos — ou se indica que a hipótese precisa de outro corte.
-
-Até essa decisão, a Lista de Desejos continua pertencendo ao Josué e não entra em implementação por este piloto.
+1. Confirmar, por atendimento direto quando necessário, endereço e interesse atual das 12 pessoas que receberão novos exemplares.
+2. Comprar 12 exemplares de *O Código Da Vinci*, guardando comprovantes e valor final por compra/frete para a prestação de contas agregada.
+3. Preparar e postar os 12 envios, vinculando cada comprovante ao atendimento privado correto — sem inventar livros duplicados no catálogo nem expor dados pessoais.
+4. Acompanhar exceções de entrega por WhatsApp com o Raffa; o canal direto é parte desta entrega especial.
+5. Ao concluir os envios, publicar uma prestação de contas agregada: livros comprados e encaminhados, sem nomes, endereços ou valores individuais. Fotos voluntárias de pessoas segurando o livro podem ser republicadas somente com autorização.
+6. Só depois das entregas, consolidar custo, prazo, atrito operacional e retorno da comunidade para a conversa de **go/no-go da Lista de Desejos**. A Lista continua sob responsabilidade do Josué e não entra em implementação por este piloto.
