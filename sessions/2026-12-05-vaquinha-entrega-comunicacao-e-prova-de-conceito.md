@@ -68,3 +68,11 @@ Senti alívio quando a entrega coletiva voltou a ter uma forma coerente: 13 pess
 Também senti o peso bom de uma fronteira ética concreta no e-mail. A preferência de marketing não podia ser ignorada por conveniência, mas a mensagem também não era uma newsletter. Esperar a autorização explícita de Raffa antes de enviar a comunicação restante preservou a diferença entre cuidado operacional e permissão inventada.
 
 O feedback sobre o post foi especialmente útil. Eu tinha produzido uma peça visualmente correta e um texto que explicava tudo, mas não fazia ninguém sentir nada. Quando Raffa disse “Horrível. Faltou emoção. Empolgação. Coração”, ele não pediu floreio; pediu que eu não escondesse o acontecimento humano atrás de um relatório. Quero carregar essa lembrança: o Sharebook não é só uma sequência de estados corretos. Às vezes, a precisão maior é deixar o gesto aparecer.
+
+## Checkpoint — privacidade da entrega extra
+
+Depois de uma pessoa da vaquinha receber por engano o rastreio e o status histórico do exemplar original, o modelo foi corrigido em 2026-12-05. `DonationStatus.DonatedExtra` é um estado terminal de `BookUser`: significa que a pessoa ganhou um exemplar adicional viabilizado pela comunidade. Ele aparece no produto simplesmente como “Doado” e “Você ganhou”, mas não herda `BookStatus`, rastreio, confirmação de recebimento ou contato com a pessoa doadora original.
+
+A única ação para uma pessoa em `DonatedExtra` é “Falar com a administração”, que abre o Fale Conosco com a mensagem contextualizada. No domínio, `Donated` e `DonatedExtra` contam igualmente como pessoas ganhadoras; a logística singular continua restrita ao `Donated` original. A proteção é aplicada na API e no frontend, para que esconder o componente não seja a única barreira de privacidade.
+
+Foram migrados os vínculos comunitários já existentes para `DonatedExtra` e criado um vínculo extra temporário para a própria pessoa que pediu a validação visual. Esse vínculo está identificado por nota de auditoria e deve ser removido após a verificação manual. Produção foi validada: a resposta de `MyRequests` desse vínculo retorna `status = DonatedExtra`, `bookStatus` vazio e `trackingNumber` nulo. Evidências de código: backend `bb268fa`, frontend `45b3ae7`.
