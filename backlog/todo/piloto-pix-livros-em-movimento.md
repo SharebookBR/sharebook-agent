@@ -85,6 +85,8 @@ Isto é parte do experimento, não divulgação posterior.
 
 O checkpoint de decisão foi ultrapassado: a comunidade já viabilizou a entrega e as pessoas foram comunicadas. A prioridade é operação, não nova funcionalidade.
 
+**Checkpoint 2026-12-05:** Raffa contatou Magalu Empresas para avaliar a compra dos 12 exemplares via API B2B, manualmente pelo Postman, com entrega direta aos beneficiários. Acesso, catálogo Estante Virtual e pagamento centralizado ainda não confirmados. Ver [discovery da Loja Sharebook](loja-sharebook-dropshipping.md) para documentação e próximos passos. Se viável, a entrega direta substitui a postagem própria; não condicionar indefinidamente o cumprimento da campanha à integração. Nenhuma implementação ou compra automática autorizada.
+
 1. Confirmar, por atendimento direto quando necessário, endereço e interesse atual das 12 pessoas que receberão novos exemplares.
 2. Comprar 12 exemplares de *O Código Da Vinci*, guardando comprovantes e valor final por compra/frete para a prestação de contas agregada.
 3. Preparar e postar os 12 envios, vinculando cada comprovante ao atendimento privado correto — sem inventar livros duplicados no catálogo nem expor dados pessoais.
