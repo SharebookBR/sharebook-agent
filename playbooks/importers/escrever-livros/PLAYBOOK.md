@@ -286,6 +286,7 @@ Referência de projeto pronto: `originals/cansado-de-estar-cansado/` (vol. 01, p
 
 - **Sete pranchas, uma de cada vez:** o agente propõe a ideia da prancha e o prompt, o Raffa gera numa IA de imagem, devolve a imagem e o agente valida e salva antes de planejar a próxima. Plano e estado em `assets/plates.md`; arquivos `ilus-NN-<tema>.png`, commit a cada prancha aprovada.
 - **Personagens com nome** antes da prancha 1 (ficha em `plates.md`: idade, cabelo, roupa, expressão padrão). Os prompts passam a citar os nomes e anexam a capa e as pranchas anteriores como referência. Isso resolveu a consistência.
+- **Personagem recorrente nomeado e função visual estável:** quando o livro é construído em torno de conflito ou contraste, escolher um personagem recorrente (por exemplo, o árbitro) e ligar cada cena à ideia central do capítulo. Isso dá continuidade às pranchas sem transformar a ilustração em repetição.
 - **Sem texto dentro da imagem** (a IA erra palavra pequena): só ícones e símbolos. Se vier texto errado, regenerar sem texto.
 - **Uma ideia por capítulo, composições diferentes** (reunião, cama, close de mesa, sofá, colina, cozinha, porta de casa); o motivo recorrente (a nuvem de pensamentos) é o selo da série, não a composição.
 - **Arco de tom:** a curva sobe até o pico no meio do livro e as últimas pranchas são positivas, com final feliz (pedido do Raffa).
@@ -394,10 +395,12 @@ Cada livro ganha a sua **voz própria**, para as obras não soarem iguais. A voz
 - **Frase-ponte:** a última frase de cada capítulo passa a vez para a prancha seguinte; o agente propõe e aplica a linha ao aprovar o plano.
 - **Marca real em imagem é aviso.** A revista "NOVA" na capa do vol. 06 foi apontada ao Raffa; nas pranchas, revista sem letra nenhuma.
 - **Mapeamento das pranchas no build:** `PLATES` usa o **número do arquivo** do capítulo (a prancha entra antes da abertura dele). Um fechamento deslocado muda o mapeamento: conferir a ordem das páginas no PDF antes de entregar.
+- **Expansão por âncora exige releitura integral:** inserções ou patches localizados podem duplicar parágrafos e deslocar blocos. Depois de cada rodada de expansão, reler o capítulo inteiro e conferir a ordem, não apenas a âncora editada.
 - **Estilos já usados:** aquarela (01 e 02), cartum (03), graphic novel quente (04), lápis de cor azul-noite (05), cartaz de salão dos anos 80 em guache e colagem (06). O próximo precisa ser outro.
 
 **Publicação**
 - Vols. 05 e 06 foram publicados pelo importer com o prompt-modelo (source `vida_bem_estar_2026`, `final-artifact-set --included-plates N`, `plan-set`, `publish-once --dry-run` e depois real, validação pelo download público: páginas, primeira e segunda página, tamanho e sha256). O agente pode conferir o download público depois, mas **o endpoint pode devolver 429**: tentar de novo após uma pausa.
+- **Crítica independente antes da publicação:** para um Original com dados, promessa editorial ou estrutura nova, um crítico/subagente sem o contexto da construção deve receber o artefato completo e procurar duplicações, números que não fecham e promessas não cumpridas. O autor deve corrigir o texto e reler os capítulos afetados; o relato do crítico não substitui a inspeção do arquivo.
 
 ### Checklist de revisão final (antes de commitar)
 

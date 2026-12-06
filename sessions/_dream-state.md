@@ -3,6 +3,34 @@
 Checkpoint oficial da consolidação de memória do projeto.
 
 ## Último dream
+- Data: `2026-12-06`
+- Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
+- Última memória absorvida: `sessions/2026-12-06-nos-contra-eles-publicado.md`
+- Total de memórias lidas: `17 memórias episódicas novas desde o checkpoint de 2026-11-22`.
+
+### Consolidação produzida em 2026-12-06
+
+- O repositório foi sincronizado com `git fetch origin` e `git pull --ff-only origin master` antes da leitura confiável do checkpoint. O caminho legado `skills/doctrine/harness-governance` continua inexistente; foram usados os scripts canônicos em `playbooks/doctrine/harness-governance`, sem executar mecanismos nativos de Dream do OpenClaw.
+- O relatório delimitou 17 memórias, de 2026-11-29 a 2026-12-06. O Harness Doctor abriu e fechou limpo (`finding_count: 0`); não houve regressão, dívida histórica, artefato deliberado não indexado ou falso positivo para investigar.
+- O fluxo de Originals foi endurecido com crítica independente sem contexto de construção, releitura integral após expansão por âncora e continuidade visual por personagem recorrente nomeado quando aplicável.
+- O fluxo do ebook importer foi endurecido para exigir `--mission` em sincronizações específicas e prévia de `prune-queue` antes de remover apenas registros nunca processados fora da missão; o índice de importação foi atualizado.
+- Não houve nova playbook, split, merge, arquivamento, poda, alteração em `AGENTS.md` ou mudança em `SOUL.md`.
+
+### Validação
+
+- `dream_report.py` e `harness_doctor.py` executados pelos caminhos canônicos; Doctor final limpo.
+- Suíte da governança aprovada e `git diff --check` limpo.
+- A memória episódica deste ciclo é `sessions/2026-12-06-dream-semanal-governanca.md`.
+
+### Open loops preservados
+
+- Testar `memory_search` dinâmico em sessão/processo novo e investigar `invalid_jwt`.
+- Acompanhar liberações, soft bounce, digest, analytics e jobs reais antes de endurecer conclusões.
+- Comprar/enviar os 12 exemplares de O Código Da Vinci e publicar prestação de contas agregada.
+- Confirmar regra de crédito de IA, URL antiga e fatos incompletos do Original Nós Contra Eles.
+- Validar juridicamente e editorialmente os 23 títulos e resolver origem/licença de O conhecimento da literatura.
+
+## Último dream
 - Data: `2026-11-29`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
 - Última memória absorvida: `sessions/2026-11-22-dream-semanal-governanca.md`
