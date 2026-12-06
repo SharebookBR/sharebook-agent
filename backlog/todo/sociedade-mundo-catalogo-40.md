@@ -51,7 +51,7 @@ autoridade ou conveniência.
 ### Sharebook Originals (5)
 
 19. *A Anatomia do Poder* — **Quem manda quando ninguém foi eleito?**
-20. *Nós Contra Eles* — **Por que precisamos tanto pertencer — e excluir.**
+20. *Nós Contra Eles* — **A ascensão da polarização**
 21. *Quem Pensa por Você?* — **A batalha invisível por sua atenção e opinião.**
 22. *O Mundo Depois do Trabalho* — **Quando máquinas fazem mais e o emprego deixa de organizar a vida.**
 23. *O Planeta Não É de Todos* — **Quem paga pela crise que não criou.**
