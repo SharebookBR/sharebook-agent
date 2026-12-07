@@ -100,6 +100,13 @@ waiting_triage → triaging → waiting_editorial → editing → waiting_publis
 
 ## Workflow canônico
 
+### Missão explícita na sincronização de fila
+
+Ao sincronizar uma source específica, passar sempre `--mission` explicitamente.
+Se uma sincronização acidental injetar itens de outra missão, executar primeiro
+`prune-queue` em modo de prévia e remover somente registros fora da missão que
+nunca foram processados; preservar itens com livro, tentativas ou histórico.
+
 Os comandos abaixo são do CLI do importer e independem de habitat. O OpenClaw entrou em reativação em 2026-08-30, mas gateway online não prova worker agendado — ver "Agendamento: onde olhar". Enquanto o cron Linux não passar pelo preflight, a execução canônica continua manual no Windows (`windows-manual.md`).
 
 ### 1. Triagem mecânica
