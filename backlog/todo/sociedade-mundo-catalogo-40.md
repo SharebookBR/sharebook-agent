@@ -53,7 +53,7 @@ autoridade ou conveniência.
 19. *A Anatomia do Poder* — **Quem manda quando ninguém foi eleito?**
 20. *Nós Contra Eles* — **A ascensão da polarização**
 21. *Quem Pensa por Você?* — **A batalha invisível por sua atenção e opinião.**
-22. *O Mundo Depois do Trabalho* — **Quando máquinas fazem mais e o emprego deixa de organizar a vida.**
+22. *O Mundo Depois do Trabalho* — **Desemprego ou abundância?**
 23. *O Planeta Não É de Todos* — **Quem paga pela crise que não criou.**
 
 ## Decisões editoriais que não podem se perder
