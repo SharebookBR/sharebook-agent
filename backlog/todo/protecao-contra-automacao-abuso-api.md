@@ -54,7 +54,7 @@ Há itens de endurecimento adicionais (CORS amplo, Swagger/Ping informativos exp
 2. `FormatException` de entrada (incluindo GUID malformado) devolve `400`; capa inválida ou corrompida é recusada com `400` antes de qualquer persistência, tanto no cadastro quanto na atualização de livro.
 3. Testes de integração cobrem GUID e imagem inválidos; teste unitário garante que o `500` não contém tipo ou mensagem interna e traz a correlação.
 
-**Validação:** 327 testes unitários e 34 de integração passaram; build Release da API passou sem erros. Persistem avisos preexistentes de dependência/nulabilidade, fora deste recorte.
+**Validação:** 327 testes unitários e 34 de integração passaram; build Release da API passou sem erros. O deploy `ff7e27a` concluiu, o container ficou `healthy`, `/health` respondeu `200` e `GET /api/Book/not-a-guid` autenticado respondeu `400` com mensagem segura. Persistem avisos preexistentes de dependência/nulabilidade, fora deste recorte.
 
 #### P0.4 — Responder ao incidente e preservar evidência
 
