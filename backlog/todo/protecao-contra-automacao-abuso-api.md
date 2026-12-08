@@ -4,7 +4,7 @@
 
 **Prioridade 2 do backlog, segurança.** Este épico substitui o recorte estreito de “proteção contra automação” decidido em 2026-12-07. O incidente de 2026-12-06 revelou abuso por bot; a auditoria estática de 2026-12-08 confirmou também falhas de autorização, tratamento de erro e sessão.
 
-O rate limit e a validação real de reCAPTCHA já estão na `master` do `sharebook-backend` (merge `acf140d`). **P0.1 foi concluído em 2026-12-08:** `Recaptcha__SecretKey` foi gravada criptografada no Coolify, a API foi reiniciada e a validação real foi comprovada. As demais frentes seguem abertas.
+O rate limit e a validação real de reCAPTCHA já estão na `master` do `sharebook-backend` (merge `acf140d`). **P0.1 e P0.2 foram concluídos em 2026-12-08:** o segredo do reCAPTCHA foi configurado com segurança em produção e o histórico de visitas passou a aceitar somente o próprio perfil. As demais frentes seguem abertas.
 
 ## Objetivo
 
@@ -40,13 +40,13 @@ Há itens de endurecimento adicionais (CORS amplo, Swagger/Ping informativos exp
 
 **Resultado:** o backend consulta `siteverify`, falha fechado para token inválido e não exibe mais o fallback legado. A prova de cadastro humano permanece coberta pelo fluxo público normal; não foi criado usuário de teste.
 
-#### P0.2 — Corrigir autorização do histórico de visitas
+#### P0.2 — Corrigir autorização do histórico de visitas — concluído em 2026-12-08
 
-1. Permitir a consulta apenas para a própria pessoa usuária; exceção explícita e testada somente para admin quando houver necessidade operacional real.
-2. Adicionar teste de integração: usuário A não lê o histórico de usuário B.
-3. Fazer revisão pontual das rotas autenticadas que recebem ID no path/body para o mesmo padrão de ownership/permission check.
+1. `GET /api/Account/WhoAccessed/{userId}` compara o ID da rota com a sessão autenticada e devolve `403 Forbidden` quando divergem. Não foi criado bypass administrativo: não há necessidade operacional comprovada para alguém ler o histórico de outro perfil.
+2. Teste de integração cobre os dois contratos: pessoa A recebe `403` ao consultar B; a própria pessoa recebe `200`.
+3. A revisão pontual das rotas autenticadas com ID não confirmou outro acesso cruzado a dados de pessoa usuária: endpoints operacionais relevantes estão atrás de permissão administrativa e o CRUD genérico restante atende somente categorias, sem dado pessoal.
 
-**Pronto quando:** tentativa cruzada recebe negação e o teste cobre a regressão.
+**Validação:** 32 testes de integração passaram. O deploy `914bd53` foi concluído; o container ficou `healthy` em produção e a rota mantém a fronteira autenticada (`401` sem token).
 
 #### P0.3 — Não vazar detalhes internos em erros
 
