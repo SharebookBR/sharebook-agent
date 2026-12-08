@@ -48,13 +48,13 @@ Há itens de endurecimento adicionais (CORS amplo, Swagger/Ping informativos exp
 
 **Validação:** 32 testes de integração passaram. O deploy `914bd53` foi concluído; o container ficou `healthy` em produção e a rota mantém a fronteira autenticada (`401` sem token).
 
-#### P0.3 — Não vazar detalhes internos em erros
+#### P0.3 — Não vazar detalhes internos em erros — concluído em 2026-12-08
 
-1. Middleware global devolve mensagem genérica e identificador de correlação; stack trace fica somente no log/Rollbar.
-2. Entrada de GUID malformado e imagem inválida devolvem `400`, sem exceção não tratada.
-3. Cobrir os dois casos com testes de integração.
+1. Middleware global agora devolve mensagem genérica e `X-Correlation-ID`/`correlationId` em falhas inesperadas; o detalhe da exceção fica somente no log/Rollbar.
+2. `FormatException` de entrada (incluindo GUID malformado) devolve `400`; capa inválida ou corrompida é recusada com `400` antes de qualquer persistência, tanto no cadastro quanto na atualização de livro.
+3. Testes de integração cobrem GUID e imagem inválidos; teste unitário garante que o `500` não contém tipo ou mensagem interna e traz a correlação.
 
-**Pronto quando:** nenhuma resposta 5xx conhecida expõe stack trace, tipo interno ou configuração.
+**Validação:** 327 testes unitários e 34 de integração passaram; build Release da API passou sem erros. Persistem avisos preexistentes de dependência/nulabilidade, fora deste recorte.
 
 #### P0.4 — Responder ao incidente e preservar evidência
 
