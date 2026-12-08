@@ -75,13 +75,11 @@ Há itens de endurecimento adicionais (CORS amplo, Swagger/Ping informativos exp
 
 **Limite conhecido:** o estado do desafio adaptativo de login vive na memória da instância atual. A produção tem uma réplica hoje; ao escalar, P1.1 deve movê-lo junto com os demais limites para armazenamento distribuído.
 
-#### P1.1 — Rate limit consistente entre instâncias
+#### P1.1 — Rate limit consistente entre instâncias — cancelado em 2026-12-08
 
-1. Confirmar quantas réplicas da API existem e o efeito de restart no ambiente real.
-2. Se houver mais de uma, migrar limites sensíveis para armazenamento distribuído (Redis ou equivalente) antes de considerar a barreira efetiva.
-3. Manter limites por usuário para ações autenticadas e por IP para fronteira pública; observar 429 sem logar dados pessoais desnecessários.
+A produção tem uma única instância da API no Coolify. Logo, o estado atual em memória não sofre divisão entre réplicas e Redis acrescentaria custo/complexidade sem fechar um risco presente. Os limites por usuário/IP e as respostas `429` continuam válidos na instância única.
 
-**Pronto quando:** a mesma pessoa/cliente não contorna o limite alternando entre réplicas e há teste da política crítica.
+**Reabrir somente se:** a API passar a rodar com mais de uma réplica, ou se o estado do limitador for movido para processo externo por outra razão operacional.
 
 #### P1.2 — Fechar enumeração e abuso de identidade
 
