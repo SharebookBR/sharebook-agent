@@ -81,13 +81,15 @@ A produção tem uma única instância da API no Coolify. Logo, o estado atual e
 
 **Reabrir somente se:** a API passar a rodar com mais de uma réplica, ou se o estado do limitador for movido para processo externo por outra razão operacional.
 
-#### P1.2 — Fechar enumeração e abuso de identidade
+#### P1.2 — Fechar enumeração e abuso de identidade — concluído em 2026-12-08
 
-1. Login e recuperação de senha retornam resposta externa uniforme para e-mail existente ou inexistente.
-2. Limitar recuperação também por identificador de e-mail derivado/hasheado, além de IP, com alerta para volume anormal.
-3. Avaliar confirmação de e-mail e teto de livros pendentes por conta como próxima barreira contra contas recém-criadas.
+1. Login agora devolve o mesmo `404` e a mesma mensagem genérica para e-mail inexistente, senha incorreta, entrada de credencial inválida e bloqueio temporário. CAPTCHA adaptativo continua valendo por tentativa, sem expor a existência da conta.
+2. Recuperação de senha, após CAPTCHA válido, sempre devolve `200` com a mesma confirmação — haja ou não conta. Além do limite existente de 5 pedidos/IP/hora, há limite de 3 pedidos/e-mail/hora. A chave de memória é o SHA-256 do e-mail normalizado; endereço e hash não são registrados em log. O primeiro bloqueio da janela gera o evento operacional `PasswordRecoveryEmailBlocked` sem dado pessoal.
+3. Avaliação de conta recém-criada: confirmação obrigatória de e-mail foi deliberadamente adiada, pois mudaria o onboarding e precisa de decisão de produto/entregabilidade. Também não foi criado teto de solicitações pendentes: o incidente usou aproximadamente uma ação por conta, portanto esse teto puniria leitores legítimos sem atacar o padrão observado. Se a telemetria mostrar reincidência, reavaliar confirmação de e-mail ou um cooldown curto para ações sensíveis como item próprio.
 
-**Pronto quando:** não há oráculo de existência de conta e o custo de spam distribuído sobe sem bloquear uso normal.
+**Validação:** testes de integração com conta existente e inexistente provaram respostas externas idênticas em login e recuperação; os testes também cobrem normalização, limite por identificador e expiração da janela. `327` testes unitários, `39` de integração e build Release passaram. Deploy do backend `5c2e117` terminou `healthy`; `/health` respondeu `200` e login com e-mail de controle inexistente retornou somente a mensagem genérica esperada.
+
+**Resultado:** não há oráculo de existência pelo contrato dos fluxos públicos, e um atacante que distribui IPs ainda encontra o limite por e-mail antes de poder disparar mais recuperações.
 
 #### P1.3 — Isolar superfícies operacionais
 
