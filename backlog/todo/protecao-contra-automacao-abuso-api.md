@@ -73,7 +73,7 @@ Há itens de endurecimento adicionais (CORS amplo, Swagger/Ping informativos exp
 3. Login pede CAPTCHA somente após três falhas no mesmo identificador em 15 minutos; o frontend antecipa o checkbox após duas falhas para evitar uma quarta tentativa frustrada. Sucesso limpa o desafio.
 4. O primeiro cadastro de livro de uma pessoa não administrativa exige CAPTCHA, validado também no backend; a tela só o exibe quando a API confirma que é necessário.
 
-**Limite conhecido:** o estado do desafio adaptativo de login vive na memória da instância atual. A produção tem uma réplica hoje; ao escalar, P1.1 deve movê-lo junto com os demais limites para armazenamento distribuído.
+**Limite conhecido:** o estado do desafio adaptativo de login vive na memória da instância atual. Isso é suficiente com a única réplica atual; se a topologia passar a ter mais de uma, reabrir P1.1 para movê-lo junto com os demais limites a armazenamento distribuído.
 
 #### P1.1 — Rate limit consistente entre instâncias — cancelado em 2026-12-08
 
