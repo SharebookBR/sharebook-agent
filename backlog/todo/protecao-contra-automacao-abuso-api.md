@@ -4,7 +4,7 @@
 
 **Prioridade 2 do backlog, segurança.** Este épico substitui o recorte estreito de “proteção contra automação” decidido em 2026-12-07. O incidente de 2026-12-06 revelou abuso por bot; a auditoria estática de 2026-12-08 confirmou também falhas de autorização, tratamento de erro e sessão.
 
-O rate limit e a validação real de reCAPTCHA já estão na `master` do `sharebook-backend` (merge `acf140d`). **P0.1 e P0.2 foram concluídos em 2026-12-08:** o segredo do reCAPTCHA foi configurado com segurança em produção e o histórico de visitas passou a aceitar somente o próprio perfil. As demais frentes seguem abertas.
+O rate limit e a validação real de reCAPTCHA já estão na `master` do `sharebook-backend` (merge `acf140d`). **Todo o P0 foi concluído em 2026-12-08:** o segredo do reCAPTCHA foi configurado com segurança em produção, o histórico de visitas passou a aceitar somente o próprio perfil, os erros passaram a ser seguros e os rastros confirmados do incidente foram removidos. As frentes P1+ seguem abertas.
 
 ## Objetivo
 
@@ -14,7 +14,7 @@ Não é um convite para acrescentar atrito indiscriminado. A proteção deve ati
 
 ## Contexto e evidência
 
-Em 2026-12-06, por volta de 20h20 (BRT), um cliente automatizado percorreu o fluxo inteiro: criou usuário, cadastrou cinco livros, cancelou doações, sondou a API com entradas inválidas e usou o Fale Conosco. A cronologia completa e a quantidade de contas/IPs ainda não foram correlacionadas nos logs.
+Em 2026-12-06, entre 20h01 e 20h31 (BRT), um cliente automatizado percorreu o fluxo inteiro: criou 22 contas, cadastrou cinco livros, criou solicitações em livros existentes, sondou a API com entradas inválidas e usou o Fale Conosco. O escopo persistido foi correlacionado e removido no P0.4; identidade da origem, IPs e eventual entrega de mensagens externas não são registrados aqui.
 
 Achados confirmados na auditoria estática de 2026-12-08:
 
@@ -56,13 +56,13 @@ Há itens de endurecimento adicionais (CORS amplo, Swagger/Ping informativos exp
 
 **Validação:** 327 testes unitários e 34 de integração passaram; build Release da API passou sem erros. O deploy `ff7e27a` concluiu, o container ficou `healthy`, `/health` respondeu `200` e `GET /api/Book/not-a-guid` autenticado respondeu `400` com mensagem segura. Persistem avisos preexistentes de dependência/nulabilidade, fora deste recorte.
 
-#### P0.4 — Responder ao incidente e preservar evidência
+#### P0.4 — Responder ao incidente e preservar evidência — concluído em 2026-12-08
 
-1. Correlacionar a janela do ataque em logs/Rollbar sem registrar IPs, e-mails ou outros dados pessoais neste repositório.
-2. Desativar/remover a conta e os livros criados pelo atacante pelo fluxo seguro de banco/produção.
-3. Registrar no incidente o escopo confirmado, o que foi removido e o que não foi possível afirmar.
+1. Logs de requisição e auditoria do banco correlacionaram duas rajadas do mesmo cliente automatizado entre 20h01 e 20h31 (BRT): 22 contas, cinco livros físicos (quatro cancelados e um aguardando aprovação) e cinco solicitações em livros de outras pessoas. Das solicitações, quatro já estavam canceladas; uma ainda estava ativa.
+2. Limpeza transacional em produção, com contagens prévias obrigatórias, removeu as 22 contas, 22 endereços, 21 jornadas/entregas de onboarding, os cinco livros, as cinco solicitações e as capas/miniaturas que ainda existiam. Nenhum livro de outra pessoa foi removido. Os nove eventos de auditoria dos livros foram preservados como evidência.
+3. A verificação posterior encontrou zero contas, livros ou solicitações do escopo confirmado; API e container permaneceram saudáveis. Não foi possível atribuir o cliente a uma pessoa física, nem afirmar se e-mails ou a mensagem de Fale Conosco já tinham sido entregues externamente; esses efeitos não são reversíveis pelo banco.
 
-**Pronto quando:** não restam objetos abusivos ativos e há uma linha do tempo minimamente verificável.
+**Resultado:** não restam objetos abusivos ativos no escopo confirmado, e a linha do tempo fica registrada sem IPs, e-mails, IDs ou outro dado pessoal.
 
 ### P1 — Fazer os controles resistentes a escala e abuso distribuído
 
