@@ -85,9 +85,9 @@ A produção tem uma única instância da API no Coolify. Logo, o estado atual e
 
 1. Login agora devolve o mesmo `404` e a mesma mensagem genérica para e-mail inexistente, senha incorreta, entrada de credencial inválida e bloqueio temporário. CAPTCHA adaptativo continua valendo por tentativa, sem expor a existência da conta.
 2. Recuperação de senha, após CAPTCHA válido, sempre devolve `200` com a mesma confirmação — haja ou não conta. Além do limite existente de 5 pedidos/IP/hora, há limite de 3 pedidos/e-mail/hora. A chave de memória é o SHA-256 do e-mail normalizado; endereço e hash não são registrados em log. O primeiro bloqueio da janela gera o evento operacional `PasswordRecoveryEmailBlocked` sem dado pessoal.
-3. Avaliação de conta recém-criada: confirmação obrigatória de e-mail foi deliberadamente adiada, pois mudaria o onboarding e precisa de decisão de produto/entregabilidade. Também não foi criado teto de solicitações pendentes: o incidente usou aproximadamente uma ação por conta, portanto esse teto puniria leitores legítimos sem atacar o padrão observado. Se a telemetria mostrar reincidência, reavaliar confirmação de e-mail ou um cooldown curto para ações sensíveis como item próprio.
+3. Confirmação de e-mail para novos cadastros: a conta recebe token aleatório de uso único, válido por 24 horas. Até confirmar, a pessoa pode navegar e entrar normalmente, mas não pode solicitar nem cadastrar livro; a regra é aplicada no controller e na camada de serviço de solicitações. O reenvio exige sessão, devolve resposta neutra e tem limite de 3/h por conta. Contas existentes foram preservadas como confirmadas pela migration, sem bloqueio retroativo. O frontend mostra o aviso no cadastro, consome o link e permite solicitar reenvio quando a sessão estiver disponível. Não foi criado teto de solicitações pendentes, pois ele puniria leitores legítimos sem atacar o padrão observado.
 
-**Validação:** testes de integração com conta existente e inexistente provaram respostas externas idênticas em login e recuperação; os testes também cobrem normalização, limite por identificador e expiração da janela. `327` testes unitários, `39` de integração e build Release passaram. Deploy do backend `5c2e117` terminou `healthy`; `/health` respondeu `200` e login com e-mail de controle inexistente retornou somente a mensagem genérica esperada.
+**Validação:** testes de integração com conta existente e inexistente provaram respostas externas idênticas em login e recuperação; os testes também cobrem normalização, limite por identificador, expiração da janela e consumo único do token de confirmação. `329` testes unitários, `40` de integração, build Release e `217` testes do frontend passaram.
 
 **Resultado:** não há oráculo de existência pelo contrato dos fluxos públicos, e um atacante que distribui IPs ainda encontra o limite por e-mail antes de poder disparar mais recuperações.
 
@@ -123,7 +123,7 @@ A produção tem uma única instância da API no Coolify. Logo, o estado atual e
 1. Reduzir CORS aos domínios necessários; adotar CSP forte e plano de migração de token em `localStorage` para sessão mais resistente a XSS (cookies `HttpOnly`, `Secure`, `SameSite`, com CSRF tratado no desenho).
 2. Aumentar a qualidade de senha, bloquear senhas vazadas e migrar gradualmente o custo do hash para parâmetro moderno, com rehash no login.
 3. Adicionar alertas para picos de 429, falhas de CAPTCHA, resets e ações administrativas; revisar periodicamente rotas autenticadas para IDOR.
-4. Reavaliar Turnstile/reCAPTCHA v3, reputação de conta e confirmação de e-mail somente se a telemetria mostrar que os controles atuais não bastaram.
+4. Reavaliar Turnstile/reCAPTCHA v3 e reputação de conta somente se a telemetria mostrar que os controles atuais não bastaram.
 
 ## Fora de escopo deste épico
 
