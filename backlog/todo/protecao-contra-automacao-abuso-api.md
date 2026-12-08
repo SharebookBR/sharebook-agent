@@ -66,6 +66,15 @@ Há itens de endurecimento adicionais (CORS amplo, Swagger/Ping informativos exp
 
 ### P1 — Fazer os controles resistentes a escala e abuso distribuído
 
+#### P1.0 — CAPTCHA orientado a risco — concluído em 2026-12-08
+
+1. Recuperação de senha agora exige CAPTCHA válido antes de disparar e-mail, além do limite por IP já existente.
+2. Denúncia pública de direitos autorais exige CAPTCHA válido e ganhou limite próprio de 3 tentativas por IP/hora.
+3. Login pede CAPTCHA somente após três falhas no mesmo identificador em 15 minutos; o frontend antecipa o checkbox após duas falhas para evitar uma quarta tentativa frustrada. Sucesso limpa o desafio.
+4. O primeiro cadastro de livro de uma pessoa não administrativa exige CAPTCHA, validado também no backend; a tela só o exibe quando a API confirma que é necessário.
+
+**Limite conhecido:** o estado do desafio adaptativo de login vive na memória da instância atual. A produção tem uma réplica hoje; ao escalar, P1.1 deve movê-lo junto com os demais limites para armazenamento distribuído.
+
 #### P1.1 — Rate limit consistente entre instâncias
 
 1. Confirmar quantas réplicas da API existem e o efeito de restart no ambiente real.
