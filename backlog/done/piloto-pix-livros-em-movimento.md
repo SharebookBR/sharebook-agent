@@ -2,6 +2,10 @@
 
 ## Estado
 
+**CONCLUÍDO em 2026-12-08, por confirmação do Raffa.** O piloto saiu da fila viva depois de provar mobilização comunitária para uma solicitação concreta e fechar sua operação especial. Dados de pessoas beneficiadas, compras e entregas permanecem no fluxo privado; este registro guarda somente a aprendizagem de produto.
+
+O resultado alimenta o épico [Realize um desejo](../todo/realize-um-desejo.md), mas não autoriza automaticamente uma integração própria de pagamentos, compra ou envio. Os trechos abaixo preservam o desenho e o histórico do piloto.
+
 **Top 1 do backlog por decisão do Raffa em 2026-11-19.**
 
 **Lançado em 2026-11-19.** A campanha pública está em [Vakinha — Doe um livro](https://www.vakinha.com.br/vaquinha/doe-um-livro), com capa aprovada e divulgação inicial feita por WhatsApp. A Home também divulga a campanha como canal próprio mensurável; não há integração de pagamentos nem mudança do checkout antes da leitura dos dados.
@@ -83,15 +87,15 @@ Isto é parte do experimento, não divulgação posterior.
 | Exposição de pessoas | Progresso agregado; dados individuais ficam no fluxo privado necessário. |
 | Saldo sem propósito | Destino do excedente e do bloco incompleto definido antes de publicar. |
 
-## Próxima fase: comprar e enviar
+## Entrega operacional — registro histórico
 
-O checkpoint de decisão foi ultrapassado: a comunidade já viabilizou a entrega e as pessoas foram comunicadas. A prioridade é operação, não nova funcionalidade.
+O checkpoint de decisão foi ultrapassado: a comunidade viabilizou a entrega e as pessoas foram comunicadas. Esta operação está encerrada; a lista abaixo preserva o escopo que foi fechado, não abre nova pendência.
 
 **Checkpoint 2026-12-05:** Raffa contatou Magalu Empresas para avaliar a compra dos 12 exemplares via API B2B, manualmente pelo Postman, com entrega direta aos beneficiários. Acesso, catálogo Estante Virtual e pagamento centralizado ainda não confirmados. Ver [discovery da Loja Sharebook](loja-sharebook-dropshipping.md) para documentação e próximos passos. Se viável, a entrega direta substitui a postagem própria; não condicionar indefinidamente o cumprimento da campanha à integração. Nenhuma implementação ou compra automática autorizada.
 
-1. Confirmar, por atendimento direto quando necessário, endereço e interesse atual das 12 pessoas que receberão novos exemplares.
-2. Comprar 12 exemplares de *O Código Da Vinci*, guardando comprovantes e valor final por compra/frete para a prestação de contas agregada.
-3. Preparar e postar os 12 envios, vinculando cada comprovante ao atendimento privado correto — sem inventar livros duplicados no catálogo nem expor dados pessoais.
-4. Acompanhar exceções de entrega por WhatsApp com o Raffa; o canal direto é parte desta entrega especial.
-5. Ao concluir os envios, publicar uma prestação de contas agregada: livros comprados e encaminhados, sem nomes, endereços ou valores individuais. Fotos voluntárias de pessoas segurando o livro podem ser republicadas somente com autorização.
-6. Depois das entregas, consolidar custo, prazo, atrito operacional e retorno da comunidade para desenhar os próximos passos da Lista de Desejos. Isso refina o produto; não reabre a prova do conceito. A Lista de Desejos integra o Realize um desejo; este piloto não autoriza implementação.
+1. Confirmar, por atendimento direto quando necessário, endereço e interesse atual das 12 pessoas que receberiam novos exemplares.
+2. Comprar 12 exemplares de *O Código Da Vinci*, mantendo comprovantes e valores no fluxo privado necessário à prestação de contas agregada.
+3. Preparar e encaminhar os 12 envios sem inventar livros duplicados no catálogo nem expor dados pessoais.
+4. Acompanhar exceções de entrega por WhatsApp com o Raffa, quando existissem.
+5. Publicar prestação de contas apenas de forma agregada: livros comprados e encaminhados, sem nomes, endereços ou valores individuais. Fotos voluntárias só com autorização.
+6. Consolidar custo, prazo, atrito operacional e retorno da comunidade para orientar os próximos passos da Lista de Desejos. Isso refinou o produto; não reabre a prova do conceito.
