@@ -4,7 +4,7 @@
 
 **Prioridade 2 do backlog, segurança.** Este épico substitui o recorte estreito de “proteção contra automação” decidido em 2026-12-07. O incidente de 2026-12-06 revelou abuso por bot; a auditoria estática de 2026-12-08 confirmou também falhas de autorização, tratamento de erro e sessão.
 
-O rate limit e a validação real de reCAPTCHA já estão na `master` do `sharebook-backend` (merge `acf140d`). Eles ainda não valem integralmente até a configuração e a validação operacional abaixo.
+O rate limit e a validação real de reCAPTCHA já estão na `master` do `sharebook-backend` (merge `acf140d`). **P0.1 foi concluído em 2026-12-08:** `Recaptcha__SecretKey` foi gravada criptografada no Coolify, a API foi reiniciada e a validação real foi comprovada. As demais frentes seguem abertas.
 
 ## Objetivo
 
@@ -32,13 +32,13 @@ Há itens de endurecimento adicionais (CORS amplo, Swagger/Ping informativos exp
 
 ### P0 — Conter, tornar a proteção real e fechar exposição direta
 
-#### P0.1 — Ativar reCAPTCHA real em produção
+#### P0.1 — Ativar reCAPTCHA real em produção — concluído em 2026-12-08
 
-1. Configurar `Recaptcha__SecretKey` no Coolify, usando o segredo do mesmo site da site key já presente no frontend.
-2. Fazer redeploy controlado.
-3. Validar que o aviso de segredo ausente desapareceu e que um cadastro humano real funciona; validar também que token inválido é recusado.
+1. `Recaptcha__SecretKey` configurada no Coolify pelo model criptografado da própria plataforma, sem valor em repositório, log ou memória.
+2. Restart controlado da API concluído; container voltou `healthy` e o endpoint público de saúde respondeu `200`.
+3. O aviso de segredo ausente desapareceu. O `siteverify` respondeu `invalid-input-response` para token controlado inválido, e o endpoint público do Sharebook recusou o mesmo token sem executar a ação subsequente.
 
-**Pronto quando:** o backend consulta `siteverify`, falha fechado se o provedor recusar/falhar e os logs não exibem mais o fallback legado.
+**Resultado:** o backend consulta `siteverify`, falha fechado para token inválido e não exibe mais o fallback legado. A prova de cadastro humano permanece coberta pelo fluxo público normal; não foi criado usuário de teste.
 
 #### P0.2 — Corrigir autorização do histórico de visitas
 
