@@ -1,41 +1,138 @@
-# Proteção contra automação e abuso da API
+# Épico — Segurança da aplicação: automação, autorização e sessão
 
 ## Estado
 
-**Prioridade alta (segurança), posição 2 do backlog, decidida em 2026-12-07.** Código do rate limit e da validação real do reCAPTCHA já está na `master` do `sharebook-backend` (merge `acf140d`). **Faltam passos operacionais e de dados** para a proteção valer de fato; ver "Pendências".
+**Prioridade 2 do backlog, segurança.** Este épico substitui o recorte estreito de “proteção contra automação” decidido em 2026-12-07. O incidente de 2026-12-06 revelou abuso por bot; a auditoria estática de 2026-12-08 confirmou também falhas de autorização, tratamento de erro e sessão.
 
-## O incidente
+O rate limit e a validação real de reCAPTCHA já estão na `master` do `sharebook-backend` (merge `acf140d`). Eles ainda não valem integralmente até a configuração e a validação operacional abaixo.
 
-Em 2026-12-06, por volta das 20h20 (BRT), um cliente automatizado (user-agent `node`, dois IPs de faixas vizinhas) percorreu o fluxo inteiro da plataforma: criou usuário, cadastrou 5 livros, cancelou doações, testou limites da API (ex.: `POST /api/Book/Cancel/not-a-guid`, que respondeu 500) e usou o fale conosco. Evidência: e-mails da Rollbar #3006 (PNG corrompido no upload), #3007 e #3008 (Guid malformado no cancelamento) e o resumo diário de 07/12. Os logs de acesso completos **não** foram cruzados; a cronologia exata (quantas contas, quantos IPs) segue sem confirmação.
+## Objetivo
 
-## Causa raiz (lida no código, não suposta)
+Reduzir de forma mensurável quatro riscos: criação e abuso automatizados, acesso indevido a dados de outra pessoa, comprometimento de contas privilegiadas e vazamento de detalhes internos da aplicação.
 
-1. `RecaptchaService.SimpleValidationRecaptcha` só exigia string com mais de 100 caracteres (havia um `TODO` de validar de verdade). Qualquer bot passava no cadastro e no fale conosco.
-2. Nenhum rate limit nos endpoints críticos; o único era o de download de ebook.
-3. Sem teto de livros por usuário, e sem verificação de e-mail antes de cadastrar livro.
+Não é um convite para acrescentar atrito indiscriminado. A proteção deve atingir ações sensíveis, preservar o fluxo normal de leitores e gerar evidência operacional de que está funcionando.
 
-## Já feito (master do backend)
+## Contexto e evidência
 
-- **Rate limit** nativo (`AddRateLimiter`): Register 10/h, Login 20/15 min, ForgotMyPassword 5/h, ContactUs 3/h (por IP); cadastro de livro 10/dia e cancelamento 20/h (por usuário). Responde 429 com `Retry-After` e grava o bloqueio na tabela `Logs` (categoria `Api.RateLimit`). Configurável na seção `ApiRateLimit` do `appsettings`, com `Enabled`.
-- **reCAPTCHA real** (`siteverify`): quando `Recaptcha:SecretKey` existe, valida no Google e falha fechado. **Sem a chave, cai no comportamento antigo (só tamanho) e loga aviso**, de propósito, para o deploy não quebrar o cadastro.
+Em 2026-12-06, por volta de 20h20 (BRT), um cliente automatizado percorreu o fluxo inteiro: criou usuário, cadastrou cinco livros, cancelou doações, sondou a API com entradas inválidas e usou o Fale Conosco. A cronologia completa e a quantidade de contas/IPs ainda não foram correlacionadas nos logs.
 
-## Pendências
+Achados confirmados na auditoria estática de 2026-12-08:
 
-1. **Configurar `Recaptcha__SecretKey` no Coolify** (segredo do mesmo site da site key `6LcxaXAU...` do front) e redeployar. **Sem isso o buraco do cadastro continua aberto.** Validar: o aviso `Recaptcha:SecretKey não configurada` some do log e um cadastro real funciona.
-2. **Limpar o que o atacante criou:** achar e desativar a conta e os livros (usuários criados em 2026-12-06 por volta de 20h20 BRT, com livros pendentes). Exige banco/túnel Postgres; o habitat cloud do Claude Code não lê o banco de produção.
-3. **Guid malformado → 400 em vez de 500** em `BookController.CancelAsync` (`Guid.TryParse` ou rota `{id:guid}`), e tratar `InvalidImageContentException` do upload como 400. Tira o ruído da Rollbar.
-4. **Confirmar réplicas da API:** o rate limit é em memória por instância; se houver mais de uma réplica, cada uma conta separado.
-5. **Fase 2, só se o abuso continuar:** teto de livros pendentes por usuário, confirmação de e-mail antes de cadastrar livro, alerta no Grafana para picos de 429, trocar reCAPTCHA v2 por Turnstile ou v3.
+- se `Recaptcha__SecretKey` não estiver configurada, a aplicação volta à validação legada de formato/tamanho do token;
+- uma pessoa autenticada pode consultar o histórico de visitas de outro perfil, em vez de apenas o próprio;
+- exceções não tratadas podem devolver detalhes internos ao cliente;
+- os novos limites vivem na memória de cada instância; múltiplas réplicas e reinícios reduzem sua eficácia;
+- login e recuperação de senha revelam se um e-mail existe;
+- executor de jobs e webhook de bounce compartilham uma credencial estática;
+- JWT é bearer, fica no `localStorage`, dura 24 horas e não tem revogação/versionamento individual.
 
-## Por que a posição 2
+Há itens de endurecimento adicionais (CORS amplo, Swagger/Ping informativos expostos, senha mínima curta, custo do hash e fallbacks de segredos de desenvolvimento). Eles entram nas fases posteriores; não devem competir com o bloqueio dos riscos ativos.
 
-Segurança com ataque real e recente, e a maior parte do trabalho já está feita; o que sobra é pequeno (horas). Não ultrapassa o Top 1 porque ele é decisão explícita do Raffa. Complementa o item da Cloudflare (rate limit e DDoS na borda), que não substitui validar o CAPTCHA na origem.
+## Ordem de execução
 
-## Risco
+### P0 — Conter, tornar a proteção real e fechar exposição direta
 
-O rate limit por IP pode bloquear usuário legítimo atrás de IP compartilhado (escola, rede móvel); por isso os limites de cadastro e login foram afrouxados. Ajustar pelo `ApiRateLimit` se aparecerem reclamações; os bloqueios ficam na tabela `Logs` para medir.
+#### P0.1 — Ativar reCAPTCHA real em produção
 
-## Evidência
+1. Configurar `Recaptcha__SecretKey` no Coolify, usando o segredo do mesmo site da site key já presente no frontend.
+2. Fazer redeploy controlado.
+3. Validar que o aviso de segredo ausente desapareceu e que um cadastro humano real funciona; validar também que token inválido é recusado.
 
-- `sharebook-backend`: merge `acf140d` (commits `9b4763c` rate limit e `0fb11ce` reCAPTCHA); `ShareBook.Api/RateLimiting/ApiRateLimiting.cs`, `ShareBook.Service/Recaptcha/RecaptchaService.cs`.
-- Rollbar: itens #3006, #3007, #3008 (2026-12-06).
+**Pronto quando:** o backend consulta `siteverify`, falha fechado se o provedor recusar/falhar e os logs não exibem mais o fallback legado.
+
+#### P0.2 — Corrigir autorização do histórico de visitas
+
+1. Permitir a consulta apenas para a própria pessoa usuária; exceção explícita e testada somente para admin quando houver necessidade operacional real.
+2. Adicionar teste de integração: usuário A não lê o histórico de usuário B.
+3. Fazer revisão pontual das rotas autenticadas que recebem ID no path/body para o mesmo padrão de ownership/permission check.
+
+**Pronto quando:** tentativa cruzada recebe negação e o teste cobre a regressão.
+
+#### P0.3 — Não vazar detalhes internos em erros
+
+1. Middleware global devolve mensagem genérica e identificador de correlação; stack trace fica somente no log/Rollbar.
+2. Entrada de GUID malformado e imagem inválida devolvem `400`, sem exceção não tratada.
+3. Cobrir os dois casos com testes de integração.
+
+**Pronto quando:** nenhuma resposta 5xx conhecida expõe stack trace, tipo interno ou configuração.
+
+#### P0.4 — Responder ao incidente e preservar evidência
+
+1. Correlacionar a janela do ataque em logs/Rollbar sem registrar IPs, e-mails ou outros dados pessoais neste repositório.
+2. Desativar/remover a conta e os livros criados pelo atacante pelo fluxo seguro de banco/produção.
+3. Registrar no incidente o escopo confirmado, o que foi removido e o que não foi possível afirmar.
+
+**Pronto quando:** não restam objetos abusivos ativos e há uma linha do tempo minimamente verificável.
+
+### P1 — Fazer os controles resistentes a escala e abuso distribuído
+
+#### P1.1 — Rate limit consistente entre instâncias
+
+1. Confirmar quantas réplicas da API existem e o efeito de restart no ambiente real.
+2. Se houver mais de uma, migrar limites sensíveis para armazenamento distribuído (Redis ou equivalente) antes de considerar a barreira efetiva.
+3. Manter limites por usuário para ações autenticadas e por IP para fronteira pública; observar 429 sem logar dados pessoais desnecessários.
+
+**Pronto quando:** a mesma pessoa/cliente não contorna o limite alternando entre réplicas e há teste da política crítica.
+
+#### P1.2 — Fechar enumeração e abuso de identidade
+
+1. Login e recuperação de senha retornam resposta externa uniforme para e-mail existente ou inexistente.
+2. Limitar recuperação também por identificador de e-mail derivado/hasheado, além de IP, com alerta para volume anormal.
+3. Avaliar confirmação de e-mail e teto de livros pendentes por conta como próxima barreira contra contas recém-criadas.
+
+**Pronto quando:** não há oráculo de existência de conta e o custo de spam distribuído sobe sem bloquear uso normal.
+
+#### P1.3 — Isolar superfícies operacionais
+
+1. Separar a credencial do executor de jobs da credencial do webhook de bounce; rotacionar ambas na mudança.
+2. Tirar o executor de jobs da borda pública (rede interna/Coolify cron ou restrição de origem) e auditar as chamadas.
+3. Restringir Swagger e endpoints informativos de operação fora de produção ou atrás de autenticação apropriada.
+4. Remover fallbacks previsíveis de segredo em produção; configuração obrigatória deve falhar fechada no startup/deploy.
+
+**Pronto quando:** uma credencial não dá acesso a duas superfícies e endpoints operacionais não servem de inventário público.
+
+### P2 — Proteger contas privilegiadas e sessões
+
+#### P2.1 — MFA focado em risco, não universal
+
+1. Tornar MFA obrigatório para administradores, aprovadores, importer e qualquer papel com acesso operacional ou a dados de pessoas usuárias.
+2. Preferir passkeys/WebAuthn; oferecer TOTP e códigos de recuperação como alternativa. Não usar SMS.
+3. Exigir reautenticação/step-up para ações administrativas destrutivas e exportações sensíveis.
+
+**Decisão:** não exigir 2FA de leitores e doadores nesta fase. Isso não bloqueia um bot que cria a própria conta e acrescentaria atrito onde o incidente não ocorreu.
+
+#### P2.2 — Revogação e ciclo de vida de sessão
+
+1. Reduzir o TTL de tokens privilegiados e introduzir revogação/versionamento de sessão para que perda de permissão, reset de senha ou logout administrativo invalidem tokens emitidos.
+2. Manter rotação da chave de assinatura JWT como procedimento de emergência: ela invalida todos os tokens de uma vez e derruba também sessões legítimas.
+3. Documentar e ensaiar o procedimento de resposta a comprometimento de conta admin.
+
+**Pronto quando:** uma conta privilegiada comprometida pode ser revogada seletivamente; a rotação global continua disponível como último recurso.
+
+### P3 — Endurecimento estrutural
+
+1. Reduzir CORS aos domínios necessários; adotar CSP forte e plano de migração de token em `localStorage` para sessão mais resistente a XSS (cookies `HttpOnly`, `Secure`, `SameSite`, com CSRF tratado no desenho).
+2. Aumentar a qualidade de senha, bloquear senhas vazadas e migrar gradualmente o custo do hash para parâmetro moderno, com rehash no login.
+3. Adicionar alertas para picos de 429, falhas de CAPTCHA, resets e ações administrativas; revisar periodicamente rotas autenticadas para IDOR.
+4. Reavaliar Turnstile/reCAPTCHA v3, reputação de conta e confirmação de e-mail somente se a telemetria mostrar que os controles atuais não bastaram.
+
+## Fora de escopo deste épico
+
+- Cloudflare/CDN/DDoS permanece no item próprio: é defesa de borda e não substitui autorização, CAPTCHA ou rate limit na origem.
+- Não criar 2FA obrigatório para todo o público sem evidência de risco que o justifique.
+- Não registrar segredos, IPs, e-mails, IDs de conta ou outros dados pessoais neste backlog público.
+
+## Critérios de sucesso do épico
+
+- Cadastro automatizado sem CAPTCHA válido é recusado em produção.
+- Uma pessoa autenticada não acessa dado privado de outra por troca de ID.
+- Entradas inválidas geram 4xx seguro, não 500 com detalhes internos.
+- Limites resistem à topologia real e produzem sinal operacional útil.
+- Conta privilegiada usa MFA e pode ter sessão revogada sem depender sempre de logout global.
+- Um novo incidente pode ser contido, investigado e comunicado com evidência, sem improviso.
+
+## Referências
+
+- `sharebook-backend` merge `acf140d`: rate limit e reCAPTCHA.
+- Rollbar: ocorrências do incidente de 2026-12-06 (consultar ambiente autorizado; não copiar dados para este repositório).
+- Auditoria estática de segurança de 2026-12-08.
