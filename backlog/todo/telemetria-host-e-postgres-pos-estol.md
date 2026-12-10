@@ -4,9 +4,11 @@
 
 **Baixa prioridade, registrado em 2026-12-10.** Decisão do Raffa: o estol de 2026-12-09 foi um soluço, sem custo de investigação extra (ver `playbooks/infra/coolify-vps.md`, seção "Estol do host: timeout de leitura do Npgsql"). Este item só guarda o que **não** foi feito e só volta à fila se o estol se repetir. Nesse caso, abrir também o chamado na HostGator.
 
-## Parte barata (pedida ao OpenClaw em 2026-12-10)
+## Parte barata (feita pelo OpenClaw em 2026-12-10)
 
-Fase A, sem restart: `log_min_duration_statement`, `log_lock_waits` e demais parâmetros baratos do Postgres. **Não confirmada como executada até o OpenClaw reportar.** Quando reportar, o estado real e o rollback devem ficar em `playbooks/infra/coolify-vps.md`; atualizar esta seção então.
+Fase A, sem restart, **concluída e confirmada**: `log_min_duration_statement` de `-1` para `1s` e `log_lock_waits` de `off` para `on`, com os dois `SHOW` conferidos e fumaça `select pg_sleep(1.2);` aparecendo no log do container. Postgres seguiu `running/healthy`, sem restart nem OOM. Estado aplicado e rollback estão em `playbooks/infra/coolify-vps.md` (seção "Estado aplicado em produção — 2026-12-10").
+
+Limite conhecido: a rotação do log (`json-file` 10m × 3) limita espaço, não tempo. Havia cerca de 2.748 horas de histórico em 2026-12-10, número que cai se o volume de logs crescer. Se um segundo estol acontecer, olhar o slow query log e os lock waits da janela antes de qualquer outra coisa.
 
 ## O que ficou de fora
 
