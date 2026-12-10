@@ -2,9 +2,9 @@
 
 ## Estado
 
-**Prioridade 2 do backlog, segurança.** Este épico substitui o recorte estreito de “proteção contra automação” decidido em 2026-12-07. O incidente de 2026-12-06 revelou abuso por bot; a auditoria estática de 2026-12-08 confirmou também falhas de autorização, tratamento de erro e sessão.
+**Concluído em 2026-12-10.** Este épico substituiu o recorte estreito de “proteção contra automação” decidido em 2026-12-07. O incidente de 2026-12-06 revelou abuso por bot; a auditoria estática de 2026-12-08 confirmou também falhas de autorização, tratamento de erro e sessão.
 
-O rate limit e a validação real de reCAPTCHA já estão na `master` do `sharebook-backend` (merge `acf140d`). **Todo o P0 foi concluído em 2026-12-08:** o segredo do reCAPTCHA foi configurado com segurança em produção, o histórico de visitas passou a aceitar somente o próprio perfil, os erros passaram a ser seguros e os rastros confirmados do incidente foram removidos. As frentes P1+ seguem abertas.
+O rate limit e a validação real de reCAPTCHA já estão na `master` do `sharebook-backend` (merge `acf140d`). **Todo o P0 foi concluído em 2026-12-08:** o segredo do reCAPTCHA foi configurado com segurança em produção, o histórico de visitas passou a aceitar somente o próprio perfil, os erros passaram a ser seguros e os rastros confirmados do incidente foram removidos. P1.0 e P1.2 também foram concluídos; os demais recortes foram cancelados no fechamento do épico.
 
 ## Objetivo
 
@@ -101,7 +101,7 @@ Cancelado por decisão do Raffa. Não houve vazamento nem incidente atribuível 
 
 ### P2 — Proteger contas privilegiadas e sessões
 
-#### P2.1 — MFA focado em risco, não universal
+#### P2.1 — MFA focado em risco, não universal — cancelado em 2026-12-10
 
 1. Tornar MFA obrigatório para administradores, aprovadores, importer e qualquer papel com acesso operacional ou a dados de pessoas usuárias.
 2. Preferir passkeys/WebAuthn; oferecer TOTP e códigos de recuperação como alternativa. Não usar SMS.
@@ -109,20 +109,24 @@ Cancelado por decisão do Raffa. Não houve vazamento nem incidente atribuível 
 
 **Decisão:** não exigir 2FA de leitores e doadores nesta fase. Isso não bloqueia um bot que cria a própria conta e acrescentaria atrito onde o incidente não ocorreu.
 
-#### P2.2 — Revogação e ciclo de vida de sessão
+**Cancelamento:** não há incidente ou evidência de risco atual que justifique introduzir MFA para os papéis privilegiados. Não fica pendente neste épico.
+
+#### P2.2 — Revogação e ciclo de vida de sessão — cancelado em 2026-12-10
 
 1. Reduzir o TTL de tokens privilegiados e introduzir revogação/versionamento de sessão para que perda de permissão, reset de senha ou logout administrativo invalidem tokens emitidos.
 2. Manter rotação da chave de assinatura JWT como procedimento de emergência: ela invalida todos os tokens de uma vez e derruba também sessões legítimas.
 3. Documentar e ensaiar o procedimento de resposta a comprometimento de conta admin.
 
-**Pronto quando:** uma conta privilegiada comprometida pode ser revogada seletivamente; a rotação global continua disponível como último recurso.
+**Cancelamento:** não há comprometimento conhecido de conta privilegiada nem necessidade operacional que justifique redesenhar o ciclo de sessão. A rotação global da chave JWT continua sendo o corte de emergência existente.
 
-### P3 — Endurecimento estrutural
+### P3 — Endurecimento estrutural — cancelado em 2026-12-10
 
 1. Reduzir CORS aos domínios necessários; adotar CSP forte e plano de migração de token em `localStorage` para sessão mais resistente a XSS (cookies `HttpOnly`, `Secure`, `SameSite`, com CSRF tratado no desenho).
 2. Aumentar a qualidade de senha, bloquear senhas vazadas e migrar gradualmente o custo do hash para parâmetro moderno, com rehash no login.
 3. Adicionar alertas para picos de 429, falhas de CAPTCHA, resets e ações administrativas; revisar periodicamente rotas autenticadas para IDOR.
 4. Reavaliar Turnstile/reCAPTCHA v3 e reputação de conta somente se a telemetria mostrar que os controles atuais não bastaram.
+
+**Cancelamento:** itens de endurecimento sem incidente ou evidência concreta não ficam como escopo aberto deste épico. Podem ser rediscutidos apenas se um sinal operacional justificar um item novo e específico.
 
 ## Fora de escopo deste épico
 
@@ -130,14 +134,9 @@ Cancelado por decisão do Raffa. Não houve vazamento nem incidente atribuível 
 - Não criar 2FA obrigatório para todo o público sem evidência de risco que o justifique.
 - Não registrar segredos, IPs, e-mails, IDs de conta ou outros dados pessoais neste backlog público.
 
-## Critérios de sucesso do épico
+## Fechamento do épico
 
-- Cadastro automatizado sem CAPTCHA válido é recusado em produção.
-- Uma pessoa autenticada não acessa dado privado de outra por troca de ID.
-- Entradas inválidas geram 4xx seguro, não 500 com detalhes internos.
-- Limites resistem à topologia real e produzem sinal operacional útil.
-- Conta privilegiada usa MFA e pode ter sessão revogada sem depender sempre de logout global.
-- Um novo incidente pode ser contido, investigado e comunicado com evidência, sem improviso.
+Concluídos: P0, P1.0 e P1.2 — os riscos confirmados pelo incidente e pela auditoria foram tratados e validados em produção. Cancelados por decisão do Raffa: P1.1, P1.3, P2 e P3 — não há evidência de risco atual que justifique mantê-los como trabalho pendente. Novos sinais devem originar itens específicos, com escopo, valor e validação próprios.
 
 ## Referências
 
