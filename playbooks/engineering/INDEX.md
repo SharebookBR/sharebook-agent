@@ -6,7 +6,7 @@ Conhecimento de frontend, backend, banco, analytics, observabilidade, logs, erro
 - `./frontend.md` — Angular, UI patterns, Mobile, SSR v2, `ssr_access`, crawler/bot em SSR, proteção contra sobrecarga do SSR (limitador, `ssr_overloaded`, 503 com `Retry-After` em vez de 404 falso, timeout de 4 s, página degradada fora do cache), JWT interceptor e download de ebook (URL assinada, rate limit, clique repetido).
 - `./backend.md` — .NET, EF Core, migrations (Designer obrigatório, drops idempotentes, teste com drift de produção, `dotnet ef` fixado), arquitetura hexagonal, logs da API, Rollbar, `JobHistories`, `JobExecutor`, SMTP/e-mail transacional e incidentes.
 - `./tag-manager/PLAYBOOK.md` — Tags do catálogo: modelo de dados, motor mecânico, vocabulário, scripts de backfill/refinamento/verificação e endpoints.
-- `./postgres-ro/PLAYBOOK.md` — Consultas SQL seguras e exploração de dados.
+- `./postgres-ro/PLAYBOOK.md` — Consultas SQL seguras, exploração de dados e limpeza transacional de usuários de teste (`scripts/cleanup_test_users.py`).
 - `./postgres-slow-query-analysis/PLAYBOOK.md` — Diagnóstico e otimização de performance no banco.
 - `./analytics/PLAYBOOK.md` — GA4, GSC, SEO, Business Intelligence, Grafana/Loki, scripts de métricas/dashboards e a config versionada do Grafana Alloy do frontend (`assets/alloy-frontend.alloy`).
 - `./search-console-explorer/PLAYBOOK.md` — investigação ad hoc de aquisição orgânica, comparação de períodos e oportunidades de SEO no GSC.

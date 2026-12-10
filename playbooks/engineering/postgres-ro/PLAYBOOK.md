@@ -63,3 +63,37 @@ Para consultas recorrentes, ler: `references/queries.md`.
     - `python3 sharebook-agent/playbooks/engineering/postgres-ro/scripts/sharebook_prod_pg_rw_exec.py --sql-file /tmp/migracao.sql --yes`
   - Exemplo de verificação imediata:
     - `python3 sharebook-agent/playbooks/engineering/postgres-ro/scripts/sharebook_prod_pg_rw_exec.py --sql "SELECT count(*) FROM \"Books\";" --yes --csv`
+
+## Limpeza recorrente de usuários de teste
+
+Quando Raffa pedir para remover contas de teste, usar o script
+`scripts/cleanup_test_users.py`. Ele é deliberadamente mais restritivo que SQL
+ad hoc:
+
+- exige uma data inicial e pelo menos um trecho de identificação;
+- oculta nomes e e-mails, exibindo apenas contagens;
+- faz **prévia por padrão**; somente `--yes` apaga;
+- remove em uma única transação as contas e dados pessoais dependentes
+  (endereços, solicitações, downloads, onboarding, bounces e auditoria);
+- recusa automaticamente o escopo se encontrar livros doados ou participantes
+  de meetup, pois podem envolver dados de outras pessoas.
+
+O script se conecta por SSH e executa o `psql` **dentro** do container do
+Postgres. Isso é intencional: o papel RW da aplicação não tem permissões sobre
+todas as tabelas que precisam entrar na checagem de integridade. Nenhuma
+credencial de banco é impressa ou transferida para fora da VPS.
+
+Exemplo para contas de teste criadas hoje por Raffa:
+
+```bash
+python3 playbooks/engineering/postgres-ro/scripts/cleanup_test_users.py \
+  --since 2026-12-10 --match raffa
+
+# Depois de conferir as contagens:
+python3 playbooks/engineering/postgres-ro/scripts/cleanup_test_users.py \
+  --since 2026-12-10 --match raffa --yes
+```
+
+É possível repetir `--match` para alternativas, por exemplo `--match raffa
+--match teste`. Após a remoção, confirmar por uma consulta RO que o mesmo
+escopo retornou zero e verificar o health da API.
