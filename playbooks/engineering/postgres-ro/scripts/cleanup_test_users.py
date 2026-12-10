@@ -84,18 +84,34 @@ def protected_emails(env: dict[str, str]) -> list[str]:
     return emails
 
 
-def target_sql(since: str, matches: list[str], protected: list[str]) -> str:
-    clauses: list[str] = []
+def raffa_test_email_pattern(env: dict[str, str]) -> str:
+    pattern = required(env, "SHAREBOOK_TEST_CLEANUP_RAFFA_TEST_EMAIL_PATTERN").lower()
+    if len(pattern) < 8 or "%" not in pattern or "+" not in pattern or "@" not in pattern:
+        raise SystemExit("SHAREBOOK_TEST_CLEANUP_RAFFA_TEST_EMAIL_PATTERN deve ser um padrão LIKE de alias de e-mail.")
+    return pattern
+
+
+def target_sql(since: str | None, selector: str, protected: list[str]) -> str:
+    excluded = ", ".join(sql_literal(email) for email in protected)
+    conditions = [selector, f'lower(u."Email") NOT IN ({excluded})']
+    if since:
+        conditions.insert(0, f'u."CreationDate" >= TIMESTAMPTZ {sql_literal(since)}')
+    return (
+        'SELECT u."Id", u."Email" FROM "Users" u '
+        "WHERE " + " AND ".join(conditions)
+    )
+
+
+def matching_target_sql(since: str, matches: list[str], protected: list[str]) -> str:
+    clauses = []
     for match in matches:
         pattern = sql_literal("%" + match + "%")
         clauses.append(f'(u."Name" ILIKE {pattern} OR u."Email" ILIKE {pattern})')
-    excluded = ", ".join(sql_literal(email) for email in protected)
-    return (
-        'SELECT u."Id", u."Email" FROM "Users" u '
-        f'WHERE u."CreationDate" >= TIMESTAMPTZ {sql_literal(since)} '
-        "AND (" + " OR ".join(clauses) + ") "
-        f'AND lower(u."Email") NOT IN ({excluded})'
-    )
+    return target_sql(since, "(" + " OR ".join(clauses) + ")", protected)
+
+
+def raffa_tests_target_sql(since: str | None, pattern: str, protected: list[str]) -> str:
+    return target_sql(since, f'lower(u."Email") LIKE {sql_literal(pattern)}', protected)
 
 
 def counts_sql() -> str:
@@ -197,21 +213,33 @@ def print_counts(output: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Prévia e remoção transacional de usuários de teste recentes.")
-    parser.add_argument("--since", required=True, help="Data inicial UTC: YYYY-MM-DD ou ISO com fuso.")
-    parser.add_argument("--match", action="append", required=True,
-                        help="Trecho que deve constar no nome ou e-mail. Repita para alternativas.")
+    parser.add_argument("--since", help="Data inicial UTC: YYYY-MM-DD ou ISO com fuso. Obrigatória com --match.")
+    selector = parser.add_mutually_exclusive_group(required=True)
+    selector.add_argument("--match", action="append",
+                          help="Trecho que deve constar no nome ou e-mail. Repita para alternativas.")
+    selector.add_argument("--raffa-tests", action="store_true",
+                          help="Seleciona somente aliases de teste configurados no .env privado.")
     parser.add_argument("--yes", action="store_true", help="Executa a remoção; sem esta opção só faz prévia.")
     parser.add_argument("--env-file", default=str(Path(__file__).resolve().parents[4] / ".env"))
     args = parser.parse_args()
 
-    matches = [value.strip() for value in args.match if value.strip()]
-    if not matches:
-        raise SystemExit("Informe ao menos um --match não vazio.")
-    if any(len(value) < 3 for value in matches):
-        raise SystemExit("Cada --match precisa ter ao menos 3 caracteres.")
-
     env = parse_env(Path(args.env_file))
-    target = target_sql(since_utc(args.since), matches, protected_emails(env))
+    protected = protected_emails(env)
+    if args.raffa_tests:
+        target = raffa_tests_target_sql(
+            since_utc(args.since) if args.since else None,
+            raffa_test_email_pattern(env),
+            protected,
+        )
+    else:
+        matches = [value.strip() for value in args.match if value.strip()]
+        if not args.since:
+            raise SystemExit("--since é obrigatório ao usar --match.")
+        if not matches:
+            raise SystemExit("Informe ao menos um --match não vazio.")
+        if any(len(value) < 3 for value in matches):
+            raise SystemExit("Cada --match precisa ter ao menos 3 caracteres.")
+        target = matching_target_sql(since_utc(args.since), matches, protected)
     sql = delete_sql(target) if args.yes else dry_run_sql(target)
     out, err, code = remote_psql(env, sql)
     if out:

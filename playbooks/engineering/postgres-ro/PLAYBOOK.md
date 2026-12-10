@@ -70,7 +70,8 @@ Quando Raffa pedir para remover contas de teste, usar o script
 `scripts/cleanup_test_users.py`. Ele é deliberadamente mais restritivo que SQL
 ad hoc:
 
-- exige uma data inicial e pelo menos um trecho de identificação;
+- no modo genérico, exige uma data inicial e pelo menos um trecho de identificação;
+- oferece `--raffa-tests` para o conjunto explícito de aliases de teste de Raffa;
 - exclui obrigatoriamente os e-mails protegidos definidos no `.env` privado;
 - oculta nomes e e-mails, exibindo apenas contagens;
 - faz **prévia por padrão**; somente `--yes` apaga;
@@ -88,6 +89,11 @@ Antes do primeiro uso, manter no `.env` canônico (nunca no Git) a variável
 `SHAREBOOK_TEST_CLEANUP_PROTECTED_EMAILS`, com e-mails separados por vírgula.
 O script falha fechado se ela estiver ausente ou vazia.
 
+Para o modo dedicado, o `.env` também define
+`SHAREBOOK_TEST_CLEANUP_RAFFA_TEST_EMAIL_PATTERN` (um padrão SQL `LIKE`, fora
+do Git). Ele seleciona apenas esses aliases; `--since` é opcional nesse modo,
+mas continua disponível para restringir a limpeza a uma data.
+
 Exemplo para contas de teste criadas hoje por Raffa:
 
 ```bash
@@ -97,6 +103,15 @@ python3 playbooks/engineering/postgres-ro/scripts/cleanup_test_users.py \
 # Depois de conferir as contagens:
 python3 playbooks/engineering/postgres-ro/scripts/cleanup_test_users.py \
   --since 2026-12-10 --match raffa --yes
+```
+
+Para limpar somente aliases de teste de Raffa:
+
+```bash
+python3 playbooks/engineering/postgres-ro/scripts/cleanup_test_users.py --raffa-tests
+
+# Depois de conferir a prévia:
+python3 playbooks/engineering/postgres-ro/scripts/cleanup_test_users.py --raffa-tests --yes
 ```
 
 É possível repetir `--match` para alternativas, por exemplo `--match raffa
