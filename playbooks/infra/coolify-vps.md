@@ -389,9 +389,18 @@ Mesma classe do backup que reportava `success` gerando arquivo de 1 KB: verde qu
 
 **Causa última não provada.** Hipótese mais forte: latência de disco/hypervisor da VPS. Não há histórico de I/O por dispositivo, swap I/O ou PSI, e na ocasião o slow query log estava desligado (`log_min_duration_statement=-1`) e `pg_stat_statements` não estava instalado.
 
-**Decisão do Raffa (2026-12-10): foi um soluço, sem custo de investigação extra.** Não ligar retry do EF e não instrumentar nada por causa disto. **Ficar de olho: se repetir, abrir chamado com a HostGator**, levando horário em UTC, a janela e este caso como referência. Antes de abrir, reunir de novo: `docker inspect` (restart, OOM), fila de deploy e backups do Coolify na janela, Loki, e a cadência do `JobExecutor` em `JobHistories`.
+**Decisão do Raffa (2026-12-10):** não ligar retry do EF por causa deste único evento. A observabilidade mínima de Postgres foi habilitada posteriormente, sob solicitação explícita, na seção seguinte. **Ficar de olho: se repetir, abrir chamado com a HostGator**, levando horário em UTC, a janela e este caso como referência. Antes de abrir, reunir de novo: `docker inspect` (restart, OOM), fila de deploy e backups do Coolify na janela, Loki, e a cadência do `JobExecutor` em `JobHistories`.
 
 **Efeito no job:** o trabalho do `OnboardingEmailSender` já estava persistido; a falha foi ao gravar o histórico, e a rodada seguinte (5 min) se recupera sem reenviar e-mail. Alerta duplicado no Rollbar para o mesmo erro (log do EF + log do job) é esperado.
+
+### Estado aplicado em produção — 2026-12-10
+
+- Ajustado sem restart, com `ALTER SYSTEM` executado isoladamente e seguido de `select pg_reload_conf();`:
+  - `log_min_duration_statement`: `-1` → `1s`.
+  - `log_lock_waits`: `off` → `on`.
+- Validação: os dois `SHOW` retornaram os valores novos; o container permaneceu `running/healthy`, sem restart e sem OOM. A fumaça `select pg_sleep(1.2);` gerou no log do container uma linha `duration: 1206.783 ms statement: select pg_sleep(1.2);`.
+- Rollback de cada ajuste, se necessário (também um comando por vez): `alter system reset log_min_duration_statement;` ou `alter system reset log_lock_waits;`, seguido de `select pg_reload_conf();`.
+- A rotação atual limita espaço, não tempo: `json-file` com `10m × 3` (até 30 MiB); no volume observado em 2026-12-10 ela continha cerca de **2.748 horas** de histórico, mas esse número cai se o volume de logs aumentar.
 
 ## Fricções reais já validadas
 - PowerShell + `docker exec` + `psql -c` + aspas simples vira armadilha rápido. Quando a consulta ficar minimamente complexa, migrar para `--script-file`.
