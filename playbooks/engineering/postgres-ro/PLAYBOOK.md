@@ -71,6 +71,7 @@ Quando Raffa pedir para remover contas de teste, usar o script
 ad hoc:
 
 - exige uma data inicial e pelo menos um trecho de identificação;
+- exclui obrigatoriamente os e-mails protegidos definidos no `.env` privado;
 - oculta nomes e e-mails, exibindo apenas contagens;
 - faz **prévia por padrão**; somente `--yes` apaga;
 - remove em uma única transação as contas e dados pessoais dependentes
@@ -82,6 +83,10 @@ O script se conecta por SSH e executa o `psql` **dentro** do container do
 Postgres. Isso é intencional: o papel RW da aplicação não tem permissões sobre
 todas as tabelas que precisam entrar na checagem de integridade. Nenhuma
 credencial de banco é impressa ou transferida para fora da VPS.
+
+Antes do primeiro uso, manter no `.env` canônico (nunca no Git) a variável
+`SHAREBOOK_TEST_CLEANUP_PROTECTED_EMAILS`, com e-mails separados por vírgula.
+O script falha fechado se ela estiver ausente ou vazia.
 
 Exemplo para contas de teste criadas hoje por Raffa:
 

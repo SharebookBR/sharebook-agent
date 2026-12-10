@@ -76,15 +76,25 @@ def since_utc(raw: str) -> str:
     return parsed.strftime("%Y-%m-%d %H:%M:%S+00")
 
 
-def target_sql(since: str, matches: list[str]) -> str:
+def protected_emails(env: dict[str, str]) -> list[str]:
+    raw = required(env, "SHAREBOOK_TEST_CLEANUP_PROTECTED_EMAILS")
+    emails = [email.strip().lower() for email in raw.split(",") if email.strip()]
+    if not emails:
+        raise SystemExit("SHAREBOOK_TEST_CLEANUP_PROTECTED_EMAILS não pode ficar vazio.")
+    return emails
+
+
+def target_sql(since: str, matches: list[str], protected: list[str]) -> str:
     clauses: list[str] = []
     for match in matches:
         pattern = sql_literal("%" + match + "%")
         clauses.append(f'(u."Name" ILIKE {pattern} OR u."Email" ILIKE {pattern})')
+    excluded = ", ".join(sql_literal(email) for email in protected)
     return (
         'SELECT u."Id", u."Email" FROM "Users" u '
         f'WHERE u."CreationDate" >= TIMESTAMPTZ {sql_literal(since)} '
-        "AND (" + " OR ".join(clauses) + ")"
+        "AND (" + " OR ".join(clauses) + ") "
+        f'AND lower(u."Email") NOT IN ({excluded})'
     )
 
 
@@ -201,7 +211,7 @@ def main() -> int:
         raise SystemExit("Cada --match precisa ter ao menos 3 caracteres.")
 
     env = parse_env(Path(args.env_file))
-    target = target_sql(since_utc(args.since), matches)
+    target = target_sql(since_utc(args.since), matches, protected_emails(env))
     sql = delete_sql(target) if args.yes else dry_run_sql(target)
     out, err, code = remote_psql(env, sql)
     if out:
