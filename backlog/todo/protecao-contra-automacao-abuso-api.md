@@ -91,14 +91,13 @@ A produção tem uma única instância da API no Coolify. Logo, o estado atual e
 
 **Resultado:** não há oráculo de existência pelo contrato dos fluxos públicos, e um atacante que distribui IPs ainda encontra o limite por e-mail antes de poder disparar mais recuperações.
 
-#### P1.3 — Isolar superfícies operacionais
+#### P1.3 — Isolar superfícies operacionais — cancelado em 2026-12-10
 
-1. Separar a credencial do executor de jobs da credencial do webhook de bounce; rotacionar ambas na mudança.
-2. Tirar o executor de jobs da borda pública (rede interna/Coolify cron ou restrição de origem) e auditar as chamadas.
-3. Restringir Swagger e endpoints informativos de operação fora de produção ou atrás de autenticação apropriada.
-4. Remover fallbacks previsíveis de segredo em produção; configuração obrigatória deve falhar fechada no startup/deploy.
+Cancelado por decisão do Raffa. Não houve vazamento nem incidente atribuível a essas superfícies; o benefício do endurecimento proposto não justifica tratá-lo como prioridade P1.
 
-**Pronto quando:** uma credencial não dá acesso a duas superfícies e endpoints operacionais não servem de inventário público.
+- Swagger permanece público: o projeto é open source, portanto ocultá-lo não protege a superfície real.
+- O executor de jobs continua no desenho atual, autenticado por token, sem migração para cron/rede interna motivada por evidência.
+- A separação da credencial do executor e do webhook de bounce, e a falha fechada para configuração de segredo ausente, podem ser reavaliadas apenas quando houver uma mudança concreta de configuração ou evidência de risco. Não ficam como trabalho pendente deste épico.
 
 ### P2 — Proteger contas privilegiadas e sessões
 
