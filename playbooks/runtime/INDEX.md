@@ -8,6 +8,7 @@ Regras específicas de habitat, ambiente de execução, ferramentas disponíveis
 - `./claude-code-openclaw.md` — Claude Code rodando dentro do mesmo container OpenClaw, mas fora do harness/loop de tools do Gateway: paths compartilhados, limitações, ferramentas e diferenças de permissão. Terceiro habitat, nascido em 2026-09-17.
 - `./claude-code-host-vps.md` — Claude Code rodando diretamente no host VPS, fora do container OpenClaw: root, Docker, logs, restart e inspeção controlada dos bancos SQLite dos containers.
 - `./claude-code-web.md` — Sessão cloud do Claude Code on the web: sandbox, classificador de auto mode, bloqueios de SSH remoto e permissão, GitHub via App, nível de rede do ambiente (hoje Full) e como o Raffa o altera, variáveis de ambiente e network secrets.
+- `./decisoes.md` — Por que as regras de habitat são como são: merge sempre com merge commit, push direto na master para playbook e memória no sharebook-agent. **Ler antes de "corrigir" uma regra de Git ou push que pareça fora do padrão.**
 
 ## Uso
 - Detectar o habitat antes de executar trabalho relevante.

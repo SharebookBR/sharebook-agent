@@ -3,6 +3,7 @@
 Conhecimento de frontend, backend, banco, analytics, observabilidade, logs, error tracking, tags do catálogo, mecanismos de descoberta e performance técnica.
 
 ## Playbooks
+- `./decisoes.md` — Por que as escolhas de engenharia são como são: rate limit e reCAPTCHA (limites frouxos de propósito, fail-open sem chave), decisões de segurança de API. **Ler antes de afrouxar ou trocar um mecanismo de proteção.**
 - `./frontend.md` — Angular, UI patterns, Mobile, SSR v2, `ssr_access`, crawler/bot em SSR, proteção contra sobrecarga do SSR (limitador, `ssr_overloaded`, 503 com `Retry-After` em vez de 404 falso, timeout de 4 s, página degradada fora do cache), JWT interceptor e download de ebook (URL assinada, rate limit, clique repetido).
 - `./backend.md` — .NET, EF Core, migrations (Designer obrigatório, drops idempotentes, teste com drift de produção, `dotnet ef` fixado), arquitetura hexagonal, logs da API, Rollbar, `JobHistories`, `JobExecutor`, SMTP/e-mail transacional e incidentes.
 - `./tag-manager/PLAYBOOK.md` — Tags do catálogo: modelo de dados, motor mecânico, vocabulário, scripts de backfill/refinamento/verificação e endpoints.
