@@ -381,6 +381,18 @@ Mesma classe do backup que reportava `success` gerando arquivo de 1 KB: verde qu
 - Se a intenção for histórico de ocorrências reais, `log_min_duration_statement` resolve.
 - Se a intenção mudar para ranking agregado das queries mais caras, aí sim complementar com `pg_stat_statements`.
 
+## Estol do host: timeout de leitura do Npgsql (2026-12-09)
+
+**Em uma linha:** `NpgsqlException: Exception while reading from stream` + `TimeoutException: Timeout during reading attempt` (Rollbar mostra "transient failure" em dois itens do mesmo segundo) é, até prova em contrário, **pausa do host/VPS**, não problema do Postgres nem pool esgotado (pool esgotado seria "timeout while getting a connection from the pool").
+
+**Caso real, 2026-12-09, 18:51 BRT (21:51 UTC):** `OnboardingEmailSender` via `JobExecutor` (Google Cloud Scheduler) perdeu o INSERT. Investigação só de leitura (OpenClaw) provou: sem restart, recovery ou OOM do Postgres (`RestartCount=0`, `OOMKilled=false`); sem deploy, backup ou auto-update na janela; rede sem pico. Load-1 do host foi de ~0,2 para 14,7 com CPU em 15% e memória em 54%, ou seja, espera bloqueante/I/O, não saturação. O healthcheck do Docker já falhava 23 s antes do erro, e o checkpoint do Postgres levou 52 s (0,6 s de escrita, 0,006 s de fsync; o resto foi espera). O `JobExecutor` voltou ao normal às 18:55. Uma única ocorrência em 14 dias de Loki.
+
+**Causa última não provada.** Hipótese mais forte: latência de disco/hypervisor da VPS. Não há histórico de I/O por dispositivo, swap I/O ou PSI, e na ocasião o slow query log estava desligado (`log_min_duration_statement=-1`) e `pg_stat_statements` não estava instalado.
+
+**Decisão do Raffa (2026-12-10): foi um soluço, sem custo de investigação extra.** Não ligar retry do EF e não instrumentar nada por causa disto. **Ficar de olho: se repetir, abrir chamado com a HostGator**, levando horário em UTC, a janela e este caso como referência. Antes de abrir, reunir de novo: `docker inspect` (restart, OOM), fila de deploy e backups do Coolify na janela, Loki, e a cadência do `JobExecutor` em `JobHistories`.
+
+**Efeito no job:** o trabalho do `OnboardingEmailSender` já estava persistido; a falha foi ao gravar o histórico, e a rodada seguinte (5 min) se recupera sem reenviar e-mail. Alerta duplicado no Rollbar para o mesmo erro (log do EF + log do job) é esperado.
+
 ## Fricções reais já validadas
 - PowerShell + `docker exec` + `psql -c` + aspas simples vira armadilha rápido. Quando a consulta ficar minimamente complexa, migrar para `--script-file`.
 - Mesmo usando `--script-file`, ainda vale a regra acima: cada linha precisa ser um comando fechado. Não tratar esse arquivo como `.sh`.

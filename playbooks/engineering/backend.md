@@ -17,6 +17,7 @@ Playbook operacional para mudanças de backend no `sharebook-backend`, com foco 
 - **`docker logs sharebook-api`** — request log bruto (Serilog console). Já sai com `ClientIp`/`UserAgent` depois do deploy de 2026-10-11, mas morre a cada deploy/restart (json-file): para janela anterior ao último deploy, usar o Grafana. Útil para startup e falhas locais do container. O Traefik (`coolify-proxy`) continua **sem access log**.
 - **`JobHistories`** (Postgres) — uma linha por execução de job, com `IsSuccess`, `Details` e `TimeSpentSeconds`. O `JobExecutor` também grava a própria linha, então dá para ler a cadência real do agendador contando execuções por hora. É a fonte que diz se um job **concluiu**; o Rollbar só diz que ele estourou.
 - **Rollbar** — só exceções nível Error+.
+- **Timeout de leitura do Npgsql / "transient failure" no Rollbar** — antes de culpar pool ou query, ler `../infra/coolify-vps.md`, seção "Estol do host: timeout de leitura do Npgsql". Caso de 2026-12-09 foi pausa do host; se repetir, chamado na HostGator.
 
 Health checks bem-sucedidos (`/api/Operations/Ping`, `/hc`, `/health`) são suprimidos dos logs normais por design. Se aparecerem no Grafana Cloud, checar se houve 5xx/exceção ou se o filtro mudou.
 
