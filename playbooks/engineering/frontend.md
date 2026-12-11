@@ -122,7 +122,7 @@ Log de uma linha em JSON no Express SSR (`server.ts`), por página renderizada: 
 
 ### Proteção contra sobrecarga do SSR
 
-Promovido do incidente de 2026-11-12 03:26 BRT (rajada ~21x o baseline vinda do SSR, 99,6% `User-Agent` node.js) e da sessão `sessions/2026-11-13-protecao-sobrecarga-ssr-e-paineis-admin.md`. Detalhe e medições em `backlog/done/protecao-sobrecarga-ssr.md`; mapa de limites em `../infra/arquitetura-sharebook.md`.
+Promovido do incidente de 2026-11-12 03:26 BRT (rajada ~21x o baseline vinda do SSR, 99,6% `User-Agent` node.js) e da sessão `sessions/2026-11/2026-11-13-protecao-sobrecarga-ssr-e-paineis-admin.md`. Detalhe e medições em `backlog/done/protecao-sobrecarga-ssr.md`; mapa de limites em `../infra/arquitetura-sharebook.md`.
 
 - **Limite de renderizações simultâneas em `server.ts`**: excedido, responde `503` com `Retry-After: 5` em ~1 ms e loga `ssr_overloaded`. Padrão do código 30 total / 18 bots; produção roda 6 / 3 por variável de runtime no Coolify (`SSR_MAX_CONCURRENT_RENDERS`, `SSR_MAX_CONCURRENT_BOT_RENDERS`).
 - **Mais vagas não aumentam a vazão.** O SSR é um único processo Node, um núcleo: monta ~3 páginas novas por segundo com 6 ou com 12 vagas (teste de 2026-11-14, `backlog/done/teste-carga-ssr-origem-externa.md`). Com 12/6, o p95 humano em c=24 foi de 0,26 s para 4,6 s, as páginas entregues caíram quase pela metade (o Node atrasa até as respostas de cache enquanto monta) e a memória da API triplicou. **6/3 é decisão do Raffa.** Para subir o teto, a alavanca é outra: mais processos (com o custo de memória do cache SSR, ~1,7 GiB por processo cheio), CDN ou pré-processamento.
@@ -273,7 +273,7 @@ O `jwtInterceptor` anexa o Bearer apenas a URLs sob `${config.apiEndpoint}/`. At
 ### Download de ebook: reusar a URL assinada, não o arquivo
 Cada POST em `/book/DownloadEBookUrl/{slug}` conta download e consome o rate limit diário por IP. O `EbookDownloadUrlService` guarda a URL pré-assinada da S3 em `sessionStorage` por slug, com a validade lida da própria URL (`X-Amz-Date` + `X-Amz-Expires`) e 30s de folga. Cliques que chegam enquanto a requisição está em andamento usam a mesma resposta. Assim, clique repetido e toque duplo viram um único download contado.
 
-Cache do PDF em blob/IndexedDB foi tentado (Codex, 27/09) e removido em 04/10. Dependia de CORS no bucket, caía em silêncio no fallback e é frágil no mobile, onde está a maior parte do público. Não reintroduzir sem resolver esses três pontos. Histórico em `sessions/2026-10-04-download-ebook-url-assinada.md`.
+Cache do PDF em blob/IndexedDB foi tentado (Codex, 27/09) e removido em 04/10. Dependia de CORS no bucket, caía em silêncio no fallback e é frágil no mobile, onde está a maior parte do público. Não reintroduzir sem resolver esses três pontos. Histórico em `sessions/2026-10/2026-10-04-download-ebook-url-assinada.md`.
 
 **Teste com Playwright:** `route.fulfill` entrega a resposta sem a checagem de CORS do navegador, então não serve para provar que um `fetch` cross-origin funciona em produção.
 

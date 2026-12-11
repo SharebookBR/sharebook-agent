@@ -18,7 +18,7 @@ evidence = ["python3 playbooks/doctrine/harness-governance/scripts/dream_report.
 
 ## Safra e sincronização
 
-O repositório foi sincronizado com `git fetch --all --prune` e `git pull --ff-only` antes de confiar no checkpoint. O relatório encontrou uma memória nova desde 2026-10-25: `sessions/2026-10-31-escrita-livros-vida-real-vol-04.md`.
+O repositório foi sincronizado com `git fetch --all --prune` e `git pull --ff-only` antes de confiar no checkpoint. O relatório encontrou uma memória nova desde 2026-10-25: `sessions/2026-10/2026-10-31-escrita-livros-vida-real-vol-04.md`.
 
 ## Triagem da safra
 

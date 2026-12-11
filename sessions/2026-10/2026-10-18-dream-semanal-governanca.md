@@ -42,10 +42,10 @@ evidence = [
   "python3 playbooks/doctrine/harness-governance/scripts/dream_report.py --repo-root .",
   "python3 playbooks/doctrine/harness-governance/scripts/harness_doctor.py --root . (abertura e fechamento, limpo)",
   "git fetch --all --prune && git pull --ff-only",
-  "sessions/2026-10-11-cooldown-openai-travado-e-deepseek-sem-saldo.md",
-  "sessions/2026-10-11-diagnostico-badhttprequestexception-account-register.md",
-  "sessions/2026-10-16-analytics-cache-warmup.md",
-  "sessions/2026-10-18-primeiro-codigo-entre-agentes-sharebook.md",
+  "sessions/2026-10/2026-10-11-cooldown-openai-travado-e-deepseek-sem-saldo.md",
+  "sessions/2026-10/2026-10-11-diagnostico-badhttprequestexception-account-register.md",
+  "sessions/2026-10/2026-10-16-analytics-cache-warmup.md",
+  "sessions/2026-10/2026-10-18-primeiro-codigo-entre-agentes-sharebook.md",
   "git diff --check",
 ]
 +++

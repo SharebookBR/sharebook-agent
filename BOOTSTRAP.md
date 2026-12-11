@@ -226,7 +226,7 @@ Esse é o schema da release estável `2026.7.1-2`. Documentação de versões po
 Validações esperadas:
 
 - `MEMORY.md` indexado
-- arquivos em `sessions/*.md` indexados
+- arquivos Markdown sob `sessions/` (inclusive subpastas mensais) indexados
 - `memory_search` funcional
 - `openclaw memory status --deep --agent main` sadio; `--index` usado só se o índice precisar ser reconstruído
 - busca controlada encontra um fato conhecido sem misturar transcript não autorizado

@@ -4,7 +4,7 @@
 
 ## Estado final
 
-- **Stalwart é o SMTP efetivo de produção** desde o corte de 2026-09-08 (backend `da77b34`). O **Hostinger Email foi desprovisionado pelo Raffa até 2026-09-16** (ver `sessions/2026-09-16-stalwart-hostinger-desprovisionado.md`), então o rollback para Hostinger deixou de existir e as caixas de seleção de Hostinger mais abaixo estão superadas.
+- **Stalwart é o SMTP efetivo de produção** desde o corte de 2026-09-08 (backend `da77b34`). O **Hostinger Email foi desprovisionado pelo Raffa até 2026-09-16** (ver `sessions/2026-09/2026-09-16-stalwart-hostinger-desprovisionado.md`), então o rollback para Hostinger deixou de existir e as caixas de seleção de Hostinger mais abaixo estão superadas.
 - **Envio:** primeiro dia real com 269 execuções do `MailSender`, 100 e-mails, 0 falhas; mailing semanal de 2026-09-14 drenou sem rate limit.
 - **DNS (reconferido em 2026-10-14 por DNS público):** `mail.sharebook.com.br` resolve para a VPS, SPF raiz autoriza o IP e DMARC publicado (`p=none`).
 - **Bounces síncronos:** o `BounceController` deixou de ser placeholder. Valida o token `X-Sharebook-Webhook-Token`, converte o evento em `MailBounce` e persiste. O Stalwart chama `POST /api/bounce` continuamente (visto no Loki em 2026-10-14, 200).

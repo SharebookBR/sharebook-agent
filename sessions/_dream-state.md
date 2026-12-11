@@ -33,7 +33,7 @@ Checkpoint oficial da consolidação de memória do projeto.
 ## Último dream
 - Data: `2026-11-29`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
-- Última memória absorvida: `sessions/2026-11-22-dream-semanal-governanca.md`
+- Última memória absorvida: `sessions/2026-11/2026-11-22-dream-semanal-governanca.md`
 - Total de memórias lidas: `1 memória episódica nova desde o checkpoint de 2026-11-20`.
 
 ### Consolidação produzida em 2026-11-29
@@ -48,12 +48,12 @@ Checkpoint oficial da consolidação de memória do projeto.
 
 - `dream_report.py` e `harness_doctor.py` executados pelos caminhos canônicos; Doctor limpo na abertura e no fechamento.
 - Suíte da governança aprovada e `git diff --check` limpo.
-- A memória episódica deste ciclo é `sessions/2026-11-29-dream-semanal-governanca.md`.
+- A memória episódica deste ciclo é `sessions/2026-11/2026-11-29-dream-semanal-governanca.md`.
 
 ## Último dream
 - Data: `2026-11-22`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
-- Última memória absorvida: `sessions/2026-11-20-saude-e-reputacao-stalwart.md`
+- Última memória absorvida: `sessions/2026-11/2026-11-20-saude-e-reputacao-stalwart.md`
 - Total de memórias lidas: `4 memórias episódicas novas desde o checkpoint de 2026-11-15`.
 
 ### Consolidação produzida em 2026-11-22
@@ -68,12 +68,12 @@ Checkpoint oficial da consolidação de memória do projeto.
 
 - Doctor final limpo.
 - Suíte da governança aprovada e `git diff --check` limpo.
-- Memória episódica: `sessions/2026-11-22-dream-semanal-governanca.md`.
+- Memória episódica: `sessions/2026-11/2026-11-22-dream-semanal-governanca.md`.
 
 ## Último dream
 - Data: `2026-11-15`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
-- Última memória absorvida: `sessions/2026-11-15-pool-conexoes-reteste-80-90.md`
+- Última memória absorvida: `sessions/2026-11/2026-11-15-pool-conexoes-reteste-80-90.md`
 - Total de memórias lidas: `3 memórias episódicas novas desde o checkpoint de 2026-11-13`.
 
 ### Consolidação produzida em 2026-11-15
@@ -83,18 +83,18 @@ Checkpoint oficial da consolidação de memória do projeto.
 - Doctor fechou limpo; a suíte da governança terminou com 32 testes aprovados e `git diff --check` limpo.
 - Nenhuma playbook nova, split, merge, arquivamento, poda ou alteração em `SOUL.md`. Os candidatos metodológicos do reteste de pool permanecem candidatos até haver recorrência.
 - Pool 80 permanece aplicado; pool 90 foi rejeitado no reteste misto c=200. A repetição externa, a cadeia de timeout/cancelamento e o cancelamento SSR continuam `open_loops`.
-- A memória episódica deste ciclo é `sessions/2026-11-15-dream-semanal-governanca.md`.
+- A memória episódica deste ciclo é `sessions/2026-11/2026-11-15-dream-semanal-governanca.md`.
 
 ### Próximo dream
 
 - Repetir o cenário do pool a partir de origem externa antes de endurecer a heurística como regra durável.
-- Preservar os loops humanos e operacionais de `sessions/2026-11-15-dream-semanal-governanca.md` e dos ciclos anteriores.
+- Preservar os loops humanos e operacionais de `sessions/2026-11/2026-11-15-dream-semanal-governanca.md` e dos ciclos anteriores.
 - Observar se `playbooks/infra/coolify-vps.md` continua crescendo com incidentes de capacidade antes de avaliar split.
 
 ## Último dream
 - Data: `2026-11-14`
 - Tipo: `dream semanal automatizado via scheduled task weekly-dream no Windows local, sem Raffa presente`
-- Última memória absorvida: `sessions/2026-11-13-protecao-sobrecarga-ssr-e-paineis-admin.md`
+- Última memória absorvida: `sessions/2026-11/2026-11-13-protecao-sobrecarga-ssr-e-paineis-admin.md`
 - Total de memórias lidas: `2 memórias episódicas novas desde o checkpoint de 2026-11-08` (2026-11-12 e 2026-11-13), mais o commit `e03a6fc` (Sentinel em `coolify-vps.md`).
 
 ### Consolidação produzida em 2026-11-14
@@ -111,20 +111,20 @@ Checkpoint oficial da consolidação de memória do projeto.
 - `python playbooks/doctrine/harness-governance/scripts/harness_doctor.py --root .`: 3 achados na abertura, limpo no fechamento.
 - `python -m unittest discover -s playbooks/doctrine/harness-governance/scripts -p "test_*.py"`: 32 testes aprovados.
 - `git diff --check` limpo.
-- A memória do ciclo é `sessions/2026-11-14-dream.md`.
+- A memória do ciclo é `sessions/2026-11/2026-11-14-dream.md`.
 
 ### Próximo dream
-- O checkpoint agora parte de `sessions/2026-11-13-protecao-sobrecarga-ssr-e-paineis-admin.md`.
+- O checkpoint agora parte de `sessions/2026-11/2026-11-13-protecao-sobrecarga-ssr-e-paineis-admin.md`.
 - A scheduled task `weekly-dream` (Windows) ainda aponta `memory/` e `skills/`; os caminhos reais são `sessions/` e `playbooks/`. Seguir os reais até o Raffa atualizar a task.
 - Observar o tamanho e a coesão de `playbooks/infra/coolify-vps.md` (ganhou Sentinel e teste de carga na mesma semana). Se continuar crescendo com incidentes, avaliar split de "investigação de incidente/capacidade" — com evidência de uso, não por estética.
 - Se o teste de carga de origem externa acontecer, conferir se a seção nova de `coolify-vps.md` foi usada e se os limites 6/3 mudaram; atualizar `arquitetura-sharebook.md` junto.
 - Heurística nova a observar: playbook escrito no meio de um item longo pode envelhecer até o fim dele; ao absorver um item `done/` grande, reler os playbooks que ele cita.
-- Preservar os open loops listados em `sessions/2026-11-14-dream.md`.
+- Preservar os open loops listados em `sessions/2026-11/2026-11-14-dream.md`.
 
 ## Último dream
 - Data: `2026-11-08`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
-- Última memória absorvida: `sessions/2026-11-05-pre-lancamento-doacoes-e-release-badge.md`
+- Última memória absorvida: `sessions/2026-11/2026-11-05-pre-lancamento-doacoes-e-release-badge.md`
 - Total de memórias lidas: `3 memórias episódicas novas desde o checkpoint de 2026-10-31`.
 
 ### Consolidação produzida em 2026-11-08
@@ -140,12 +140,12 @@ Checkpoint oficial da consolidação de memória do projeto.
 - `python3 playbooks/doctrine/harness-governance/scripts/harness_doctor.py --root . --json` terminou limpo na abertura.
 - Suíte `python3 -m unittest discover -s playbooks/doctrine/harness-governance/scripts -p 'test_*.py' -v` aprovada com 32 testes.
 - Doctor final terminou limpo após a consolidação.
-- A memória do ciclo é `sessions/2026-11-08-dream-semanal-governanca.md`.
+- A memória do ciclo é `sessions/2026-11/2026-11-08-dream-semanal-governanca.md`.
 
 ## Último dream
 - Data: `2026-11-01`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
-- Última memória absorvida: `sessions/2026-10-31-escrita-livros-vida-real-vol-04.md`
+- Última memória absorvida: `sessions/2026-10/2026-10-31-escrita-livros-vida-real-vol-04.md`
 - Total de memórias lidas: `1 memória episódica nova desde o checkpoint de 2026-10-25`.
 
 ### Consolidação produzida em 2026-11-01
@@ -159,18 +159,18 @@ Checkpoint oficial da consolidação de memória do projeto.
 ### Validação
 - `python3 playbooks/doctrine/harness-governance/scripts/harness_doctor.py` terminou limpo.
 - Suíte da governança aprovada.
-- A memória do ciclo é `sessions/2026-11-01-dream-semanal-governanca.md`.
+- A memória do ciclo é `sessions/2026-11/2026-11-01-dream-semanal-governanca.md`.
 
 ## Último dream
 - Data: `2026-10-25`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
-- Última memória absorvida: `sessions/2026-10-25-dream-semanal-governanca.md`
+- Última memória absorvida: `sessions/2026-10/2026-10-25-dream-semanal-governanca.md`
 - Total de memórias lidas: `8 memórias episódicas novas desde o checkpoint de 2026-10-18`, mais a memória deste ciclo.
 
 ### Consolidação produzida em 2026-10-25
 
 - O repositório foi sincronizado antes da leitura do checkpoint.
-- O Harness Doctor abriu com um achado de data divergente no frontmatter de `sessions/2026-10-22-traducao-amores-proibidos-carmilla-vampyre-wuthering.md`; classificado como regressão segura e corrigido para `2026-10-22`.
+- O Harness Doctor abriu com um achado de data divergente no frontmatter de `sessions/2026-10/2026-10-22-traducao-amores-proibidos-carmilla-vampyre-wuthering.md`; classificado como regressão segura e corrigido para `2026-10-22`.
 - Os candidatos duráveis da safra já estavam cobertos por `playbooks/runtime/claude-code-web.md` e `playbooks/importers/ebook-importer/PLAYBOOK.md`; não houve nova playbook, split, merge, arquivamento ou mudança em `SOUL.md`.
 - Loops de publicação, produção editorial, validação em produção, token, experimento de produto e aprovação de ilustrações foram preservados como `open_loops` por dependerem de decisão humana ou de outro agente.
 - Doctor final limpo; suíte da governança aprovada.
@@ -183,7 +183,7 @@ Checkpoint oficial da consolidação de memória do projeto.
 ## Último dream
 - Data: `2026-10-18`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
-- Última memória absorvida: `sessions/2026-10-18-primeiro-codigo-entre-agentes-sharebook.md`
+- Última memória absorvida: `sessions/2026-10/2026-10-18-primeiro-codigo-entre-agentes-sharebook.md`
 - Total de memórias lidas: `19 memórias episódicas novas desde o checkpoint de 2026-10-04`.
 
 ### Consolidação produzida em 2026-10-18

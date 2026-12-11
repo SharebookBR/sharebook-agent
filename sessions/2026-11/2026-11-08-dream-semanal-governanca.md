@@ -18,7 +18,7 @@ evidence = ["git fetch --all --prune && git pull --ff-only", "python3 playbooks/
 
 ## Safra e sincronização
 
-O repositório foi sincronizado com `git fetch --all --prune` e `git pull --ff-only` antes da leitura do checkpoint; `master` já estava alinhada a `origin/master`. O relatório identificou três memórias não absorvidas desde `sessions/2026-10-31-escrita-livros-vida-real-vol-04.md`: a governança de 2026-11-01, a escrita dos vols. 05 e 06 e o pré-lançamento em Minhas doações.
+O repositório foi sincronizado com `git fetch --all --prune` e `git pull --ff-only` antes da leitura do checkpoint; `master` já estava alinhada a `origin/master`. O relatório identificou três memórias não absorvidas desde `sessions/2026-10/2026-10-31-escrita-livros-vida-real-vol-04.md`: a governança de 2026-11-01, a escrita dos vols. 05 e 06 e o pré-lançamento em Minhas doações.
 
 ## Triagem da safra
 

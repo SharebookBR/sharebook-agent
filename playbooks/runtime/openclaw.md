@@ -90,11 +90,11 @@ Referências oficiais: [Control UI](https://docs.openclaw.ai/control-ui) e [segu
 
 ## Memória e continuidade
 
-- A memória canônica do projeto continua em `MEMORY.md` e `sessions/*.md`; índice é mecanismo de acesso, não fonte superior.
+- A memória canônica do projeto continua em `MEMORY.md` e nos arquivos Markdown sob `sessions/` (inclusive subpastas mensais); índice é mecanismo de acesso, não fonte superior.
 - Na release estável `2026.7.1-2`, a configuração vive em `agents.defaults.memorySearch`. Documentação de versões posteriores já mostra `memory.search`; consultar `openclaw config schema` antes de migrar.
 - O provider padrão é OpenAI; em 2026-08-31 Raffa confirmou crédito na OpenAI e decidiu priorizar `memory_search` com embeddings pagos, por serem baratos e melhores para continuidade que leitura manual recorrente.
 - `sources: ["memory"]` evita indexar transcripts por acidente. Não habilitar `sessions`, `experimental.sessionMemory` ou QMD sem decisão explícita sobre a fronteira de recall. QMD é para coleções extras de transcritos entre agentes, não para ser engine canônica das memórias episódicas Markdown.
-- Como o workspace OpenClaw do Sharebook é a raiz agregadora `/data/workspace`, configurar `extraPaths: ["/data/workspace/sharebook-agent/sessions"]`; sem isso o índice olha apenas `MEMORY.md` e `sessions/*.md` da raiz agregadora e perde as memórias reais do harness.
+- Como o workspace OpenClaw do Sharebook é a raiz agregadora `/data/workspace`, configurar `extraPaths: ["/data/workspace/sharebook-agent/sessions"]`; sem isso o índice olha apenas `MEMORY.md` e não alcança as memórias reais do harness sob `sessions/`.
 - Mudança de provider, modelo, sources ou tokenizer pode invalidar a identidade do índice. Inspecionar com `openclaw memory status --deep --agent main`; usar `--index` deliberadamente apenas quando a reconstrução for necessária.
 - Depois de mudar o escopo do índice durante uma sessão já carregada, a CLI pode mostrar `Dirty: no` enquanto a ferramenta dinâmica `memory_search` ainda acusa `index scope changed` por snapshot antigo de configuração. Validar com a CLI e considerar o próximo turno/sessão como teste da ferramenta dinâmica; enquanto isso, usar `openclaw memory search`.
 - Active Memory é para conversas interativas persistentes. Não roda em headless one-shot, heartbeat, cron ou subagente interno.
@@ -202,7 +202,7 @@ Quando sessões completarem sem output real, sem tool calls e com `usage: {}`, s
 
 Quando o Telegram mostra `⚠️ deepseek (deepseek-v4-pro) returned a billing error`, isso é quase sempre o ÚLTIMO elo de uma cadeia de fallback, não a causa raiz — o DeepSeek é o fallback configurado e está com saldo zerado desde 2026-10-11 (open loop em `backlog/`, não resolvido). Três causas raiz diferentes já produziram essa mesma mensagem final, em três incidentes entre 2026-10-11 e 2026-10-15:
 
-1. **Cooldown da OpenAI travado em memória** (2026-10-11, ver `sessions/2026-10-11-cooldown-openai-travado-e-deepseek-sem-saldo.md`) — o gateway recusava o provider por cooldown mesmo com o limite real já liberado (confirmado por probe). Corrigido com `docker restart` do container.
+1. **Cooldown da OpenAI travado em memória** (2026-10-11, ver `sessions/2026-10/2026-10-11-cooldown-openai-travado-e-deepseek-sem-saldo.md`) — o gateway recusava o provider por cooldown mesmo com o limite real já liberado (confirmado por probe). Corrigido com `docker restart` do container.
 2. **Modelo rejeitado pelo backend Codex/ChatGPT** (2026-10-14) — `openai/gpt-5.5` passou a ser hard-rejeitado com `400 invalid_request_error: "The 'gpt-5.5' model is not supported when using Codex with a ChatGPT account."`, não é rate limit. A família **GPT-5.6** (Sol/Terra/Luna) funciona via OAuth do plano; a família **GPT-6** (Astra/Luna/Sol, 6.1-Sol) ainda não está liberada pro plano ChatGPT Plus/Codex, mesmo depois de registrada no catálogo local (confirmado por probe real, 2026-10-15).
 3. **Sessão fixada em modelo estrito via `/model`** (2026-10-15) — um `/model <algo>` digitado no chat deixa a sessão em modo estrito: se aquele modelo falhar, a resposta falha direto, **sem cair no fallback configurado**. Um soluço transitório do `codex app-server` (`client closed before turn completed`, sem OOM — `docker stats`/`OOMKilled=false` descartaram isso, causa não identificada) bastou pra sessão acabar presa no DeepSeek morto, mesmo com o modelo default global saudável.
 

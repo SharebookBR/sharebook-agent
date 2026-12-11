@@ -106,7 +106,7 @@ Deploy da migration derrubou a API. Rotina que funcionou, em ~30 min: (1) `curl`
 
 ## Memórias do dia no ritual de abertura
 
-O `AGENTS.md` manda ler todas as memórias do dia ordenando pela data de modificação. Aqui o clone é recém-criado e todos os arquivos têm o mesmo mtime, então essa ordenação não serve. Ordenar pelo nome (`ls sessions/ | sort | tail`), que começa com `YYYY-MM-DD`.
+O `AGENTS.md` manda ler todas as memórias do dia ordenando pela data de modificação. Aqui o clone é recém-criado e todos os arquivos têm o mesmo mtime, então essa ordenação não serve. Listar recursivamente e ordenar pelo nome (`find sessions -type f -name '*.md' -printf '%P\n' | sort | tail`), que preserva o prefixo `YYYY-MM-DD` nos arquivos mensais.
 
 ## Frontend: Node, testes e render visual
 

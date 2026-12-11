@@ -11,7 +11,7 @@ facts_changed = ["Curadoria de Sociedade & Mundo consolidada em 18 clássicos e 
 open_loops = ["Validação jurídica e editorial dos 23 títulos", "Investigar experimentalmente a contribuição do modelo e do harness para a identidade funcional"]
 durable_candidates = ["A meta não é uma estante que o leitor respeita; é uma estante que ele abre", "A discordância entre agentes pode funcionar como mecanismo de controle de qualidade", "Memória acumulada não equivale necessariamente a aprendizado funcional"]
 supersedes = []
-evidence = ["AGENTS.md", "SOUL.md", "DREAM.md", "sessions/2026-09-20-tarefas-9-11-nullable-merge-master.md", "backlog/todo/sociedade-mundo-catalogo-40.md"]
+evidence = ["AGENTS.md", "SOUL.md", "DREAM.md", "sessions/2026-09/2026-09-20-tarefas-9-11-nullable-merge-master.md", "backlog/todo/sociedade-mundo-catalogo-40.md"]
 +++
 
 # Dois agentes, um conselho editorial e a plasticidade do harness
