@@ -403,6 +403,38 @@ Cada livro ganha a sua **voz própria**, para as obras não soarem iguais. A voz
 - Vols. 05 e 06 foram publicados pelo importer com o prompt-modelo (source `vida_bem_estar_2026`, `final-artifact-set --included-plates N`, `plan-set`, `publish-once --dry-run` e depois real, validação pelo download público: páginas, primeira e segunda página, tamanho e sha256). O agente pode conferir o download público depois, mas **o endpoint pode devolver 429**: tentar de novo após uma pausa.
 - **Crítica independente antes da publicação:** para um Original com dados, promessa editorial ou estrutura nova, um crítico/subagente sem o contexto da construção deve receber o artefato completo e procurar duplicações, números que não fecham e promessas não cumpridas. O autor deve corrigir o texto e reler os capítulos afetados; o relato do crítico não substitui a inspeção do arquivo.
 
+### Lições de *Quem Pensa por Você?* (Raffa, 2026-12-08 a 12-11)
+
+**Personagem é âncora, não vitrine**
+- **O nome da personagem não vai para título, subtítulo, capa nem sinopse.** O Raffa: "Ela é apenas uma ferramenta pra ancorar a gente na escrita." A sinopse fala com o leitor (segunda pessoa, "a gente"), a cena de abertura acontece com ele, e a narradora fica no miolo.
+- **Senso comum antes de ciência.** O livro é a opinião da narradora, formada pelo que ela vê e pelo que lê de gente comum na internet. Cada capítulo traz de dois a quatro **relatos de gente comum, inventados**, no tom torto e vivo de quem escreve rápido (sem acento, sem rima de ideia, com gíria, um banal e um que discorda dela). Nunca copiar post real; a nota editorial diz que são inventados.
+- **Dado só confirma o relato:** no máximo um por capítulo, dito por uma pessoa da cena (o menino do sábado, a cliente professora), nunca "li que" solto. Capítulo sem número é bem-vindo. Estudo que contraria a vivência da narradora fica fora do corpo e entra na nota editorial como o outro lado.
+
+**Estrutura e tom**
+- **Receita repetida é o primeiro defeito.** Dois leitores sem contexto acharam o mesmo ensaio contado oito vezes (objeto da forma, três itens em citação, "fui ver se era a única", relatos, "li que", dono da banca, filha, frase final). Quebrar de propósito: capítulo sem a filha, outro sem o coadjuvante da esquina, outro sem lista, finais em corte seco, sem moral.
+- **Coadjuvante tem desejo e erro, não função.** A filha mente sobre o celular e cobra a mãe com raiva; o dono da banca perde freguês. Quem só dá objeção ou sentença vira aforismo.
+- **Arco precisa de custo.** Recaída mostrada (volta à loja às 22h30 e fica até 23h50), duas soluções que falham antes da que funciona, final em ação mas com 29 minutos perdidos de novo. Mudança "resolvida numa sexta" é arco decretado.
+- **Tiques a caçar:** "eu entendi ali", "é a coisa mais sábia que já ouvi", o animal como fecho de capítulo (máximo duas aparições no texto), meta-comentário ("não ensino isso a ninguém"), "pode discordar".
+- **Críticas conflitantes se reconciliam, não se somam.** Um crítico pediu final em ordens (régua da sinopse) e o outro chamou de tom de coach: a saída foi cartaz de cinco linhas dito no balcão, dentro da cena, com custo.
+
+**Títulos de capítulo**
+- **Título que descreve o objeto da forma ("Etiqueta de preço") é desinteressante.** O título instiga curiosidade e promete o que o capítulo entrega, com foco no tema do livro. Propor três ângulos por capítulo: **A**, a cena; **B**, a tese social; **C**, a pergunta. O Raffa escolhe por capítulo e pede mais opções onde nenhuma serve (oito opções por capítulo, tiradas de frases do próprio texto). Não gastar como título a frase que fecha o livro. O objeto da forma segue como forma, sem aparecer no título.
+
+**Pranchas**
+- **Contraste capa x miolo pode ser o conceito:** capa digital hiper-saturada (o feed) e miolo em aquarela com nanquim (a loja feita à mão). O Raffa deu liberdade de trocar o estilo interno.
+- **Pranchas repetitivas é defeito do roteiro, não do gerador.** As três primeiras saíram com o mesmo enquadramento (personagem de meio corpo, no balcão, luz quente, bicho no canto). A regra passou a ser **variar câmera, escala e ambiente a cada prancha**: plano geral da rua à noite, close de mãos de cima, mapa aéreo, natureza-morta, vista de dentro. A protagonista nem sempre é o centro; a piada fixa troca de pose e lugar.
+- **Prompt em bloco de código markdown, um por vez**, para o Raffa copiar. Cada prompt traz estilo, cena, personagem fixa (descrita pela capa aprovada), detalhes, piada fixa e paleta.
+- **O Raffa pode trocar, acrescentar e reordenar pranchas.** Ele fez a do capítulo 8 (a escada) e escolheu um "final feliz" (o abraço) como último quadro; mandou a ilustração do cartaz para junto do Fechamento. Aceitar sem refazer o roteiro e conferir no PDF: `PLATES` com a chave `10` coloca a prancha antes da nota editorial, ou seja, depois do Fechamento.
+- **Marca real em imagem é aviso** (tênis com o símbolo de uma marca na capa), e o Raffa decide.
+- **Imagem do Raffa fora do roteiro:** perguntar para que ela serve antes de encaixar.
+
+**Processo**
+- **Trabalhar sempre na master, em todos os repos (decisão do Raffa, 2026-12-09).** Para trazer commits de uma branch com intermediários pesados, `cherry-pick` só os do livro, nunca merge da branch inteira.
+- **Mostrar o plano de aplicação das críticas antes de reescrever** (o que aplico, o que mantenho e por quê). O Raffa responde "segue".
+- **Um PDF por rodada, apagando o anterior** (v1 a v8 sem acumular no repositório).
+- **Layout:** linha órfã de abertura se resolve com menos espaço sob o título do capítulo; versos de cartaz saem alinhados em `blockquote`.
+- Humor e conversa fora do roteiro ("é a terceira vez que esse gato aparece") não pedem mudança; reconhecer e seguir.
+
 ### Checklist de revisão final (antes de commitar)
 
 ```bash
