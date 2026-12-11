@@ -419,6 +419,7 @@ Cada livro ganha a sua **voz própria**, para as obras não soarem iguais. A voz
 
 **Títulos de capítulo**
 - **Título que descreve o objeto da forma ("Etiqueta de preço") é desinteressante.** O título instiga curiosidade e promete o que o capítulo entrega, com foco no tema do livro. Propor três ângulos por capítulo: **A**, a cena; **B**, a tese social; **C**, a pergunta. O Raffa escolhe por capítulo e pede mais opções onde nenhuma serve (oito opções por capítulo, tiradas de frases do próprio texto). Não gastar como título a frase que fecha o livro. O objeto da forma segue como forma, sem aparecer no título.
+- **Quando a forma é um termo que o leitor ama (livro de programador), o termo fica e ganha promessa:** `Termo: promessa` (Raffa, 2026-12-11, revendo *O Mundo Depois do Trabalho*). Exemplos aprovados: "Changelog v28.0: dois dias de trabalho em duas horas", "Stack trace do medo: ainda sou eu trabalhando?", "Release 2.0: A era da abundância?", "Code review: quem forma o sênior se o júnior não entra?". O termo mostra o que o capítulo é e a promessa mostra o que o leitor encontra. Abertura e fechamento podem ficar simples (o fechamento do *Mundo* fica "Commit final"). Subtítulo numérico exato só com dado verificado ou frase do próprio livro.
 
 **Pranchas**
 - **Contraste capa x miolo pode ser o conceito:** capa digital hiper-saturada (o feed) e miolo em aquarela com nanquim (a loja feita à mão). O Raffa deu liberdade de trocar o estilo interno.
