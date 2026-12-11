@@ -434,6 +434,7 @@ Cada livro ganha a sua **voz própria**, para as obras não soarem iguais. A voz
 - **Mostrar o plano de aplicação das críticas antes de reescrever** (o que aplico, o que mantenho e por quê). O Raffa responde "segue".
 - **Um PDF por rodada, apagando o anterior** (v1 a v8 sem acumular no repositório).
 - **Layout:** linha órfã de abertura se resolve com menos espaço sob o título do capítulo; versos de cartaz saem alinhados em `blockquote`.
+- **Sumário com título longo:** a linha que quebra tem de ficar alinhada à coluna do título, não voltar para baixo do rótulo (o Raffa viu "esquisito e feio" no PDF publicado do *Mundo*). O `book.css` agora usa `.toc li { display: flex }` e `.toc-label { flex: 0 0 90pt }`; copiar esse CSS ao abrir um livro novo. A seção de fontes entra no sumário como "Fontes" (título `## Fontes`, sem o nome do livro).
 - Humor e conversa fora do roteiro ("é a terceira vez que esse gato aparece") não pedem mudança; reconhecer e seguir.
 
 ### Atualizar o PDF de um Original já publicado (Raffa, 2026-12-11)
