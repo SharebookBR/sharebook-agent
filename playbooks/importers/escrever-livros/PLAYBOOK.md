@@ -436,6 +436,15 @@ Cada livro ganha a sua **voz própria**, para as obras não soarem iguais. A voz
 - **Layout:** linha órfã de abertura se resolve com menos espaço sob o título do capítulo; versos de cartaz saem alinhados em `blockquote`.
 - Humor e conversa fora do roteiro ("é a terceira vez que esse gato aparece") não pedem mudança; reconhecer e seguir.
 
+### Atualizar o PDF de um Original já publicado (Raffa, 2026-12-11)
+
+Para trocar só o arquivo (por exemplo, títulos de capítulo novos), **não precisa de banco nem de API**: basta sobrescrever o objeto direto no S3, com a mesma key.
+
+- **O OpenClaw só tem permissão de escrita no bucket.** Ele não consegue fazer backup (download), ler tags, nem consultar versionamento. O primeiro prompt pedia tudo isso e travou; o Raffa resolveu mandando "publicar da forma mais simples possível". Não pedir backup, tags, ACL nem versionamento.
+- **O backup é o git:** o PDF anterior fica na pasta do livro no importer até a troca ser validada; só então se remove. Guardar o sha256 e o tamanho do arquivo antigo no prompt serve para o OpenClaw conferir o que está no ar antes e depois.
+- **Prompt enxuto:** dizer o livro (slug), o arquivo novo (caminho, páginas, bytes, sha256), "suba com a mesma key do PDF atual (`EBookPdfPath` ou o Location do redirect de `DownloadEBook`), Content-Type `application/pdf`, o método mais simples", e a validação pública pelo download (páginas, tamanho, sha256, capa na 1, página institucional na 2, títulos novos no sumário). Sem banco, sem API, sem republicar.
+- A validação continua pelo download público, que gera uma URL assinada nova a cada pedido, então o cache do objeto antigo não atrapalha. Se houver CDN, o OpenClaw relata.
+
 ### Checklist de revisão final (antes de commitar)
 
 ```bash
