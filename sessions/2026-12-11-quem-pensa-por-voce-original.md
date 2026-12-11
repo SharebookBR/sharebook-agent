@@ -7,8 +7,8 @@ runtime = "Claude Code web"
 skills_used = ["escrever-livros"]
 skills_missed = []
 skills_updated = ["escrever-livros"]
-facts_changed = ["Quem Pensa por Você? (subtítulo 'O preço da sua atenção.') virou o terceiro Original de Sociedade & Mundo preparado nesta linha: PDF v8 de 43 páginas com capa e 10 pranchas em aquarela com nanquim, na master do importer (commit 1e8f07c), ainda sem publicação", "Por decisão do Raffa em 2026-12-09, o trabalho vai sempre direto na master, em todos os repos", "O playbook escrever-livros ganhou a seção de lições deste livro (personagem como âncora, senso comum e relatos inventados, títulos de capítulo, variedade de pranchas, prompts em bloco markdown)"]
-open_loops = ["A sinopse proposta (sem o nome da personagem) aguarda o OK ou a versão do Raffa", "Falta a leitura final do PDF v8 pelo Raffa e o prompt do OpenClaw para publicar", "O estudo de Guess e outros (2023) foi mantido fora do corpo e entra na nota editorial como o outro lado; a posição do livro é sobre atenção, não sobre convicção política", "A capa aprovada traz um tênis com o símbolo de uma marca em um dos cartões flutuantes, apontado ao Raffa e ainda sem decisão"]
+facts_changed = ["Quem Pensa por Você? (subtítulo 'O preço da sua atenção.') virou o terceiro Original de Sociedade & Mundo preparado nesta linha: PDF v8 de 43 páginas com capa e 10 pranchas em aquarela com nanquim, na master do importer (commit 1e8f07c)", "O livro foi publicado pelo OpenClaw em 2026-12-11 (ID 1938, slug quem-pensa-por-voce) e a validação pública bateu: 43 páginas, 10.070.644 bytes e sha256 a45a0d32…dda1e8", "Por decisão do Raffa em 2026-12-09, o trabalho vai sempre direto na master, em todos os repos", "O playbook escrever-livros ganhou a seção de lições deste livro (personagem como âncora, senso comum e relatos inventados, títulos de capítulo, variedade de pranchas, prompts em bloco markdown)"]
+open_loops = ["O plan-set do importer não tem campo de subtítulo: o subtítulo 'O preço da sua atenção.' só aparece na capa e na folha de rosto do PDF", "O estudo de Guess e outros (2023) foi mantido fora do corpo e entra na nota editorial como o outro lado; a posição do livro é sobre atenção, não sobre convicção política", "A capa aprovada traz um tênis com o símbolo de uma marca em um dos cartões flutuantes, apontado ao Raffa e ainda sem decisão"]
 durable_candidates = ["Personagem-âncora não vai para título, subtítulo, capa nem sinopse; a sinopse fala com o leitor", "Senso comum e relatos inventados de gente comum antes de ciência; no máximo um dado por capítulo, dito por uma pessoa da cena", "Receita repetida entre capítulos é o primeiro defeito apontado por leitor frio: quebrar a forma e os finais de propósito", "Coadjuvante com desejo e erro, arco com custo e recaída", "Título de capítulo que descreve o objeto da forma desinteressa: propor três ângulos (cena, tese social, pergunta) e dar mais opções quando nenhuma serve", "Pranchas: variar câmera, escala e ambiente a cada uma; prompts em bloco markdown, um por vez; o Raffa pode trocar, acrescentar e reordenar", "Trabalhar na master e trazer só os commits do livro com cherry-pick"]
 supersedes = []
 evidence = ["sharebook-ebook-importer/originals/quem-pensa-por-voce/", "sharebook-ebook-importer commit 1e8f07c na master", "sharebook-agent/playbooks/importers/escrever-livros/PLAYBOOK.md"]
@@ -48,7 +48,7 @@ Claude Sonnet 5.5 no Claude Code web, repos `sharebook-agent` e `sharebook-ebook
 
 ## 5. Contexto relevante
 
-- O livro ainda não foi publicado. A fila do importer diz "em escrita, não publicar".
+- O livro foi publicado pelo importer em 2026-12-11 (ID 1938) e a fila marca "PUBLICADO ... Não republicar".
 - A nota editorial declara o apoio de IA.
 
 ## 6. Fricções e soluções
