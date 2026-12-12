@@ -171,8 +171,29 @@ Todos usam `GoogleAnalyticsService.sendEvent` em `src/app/core/services/analytic
 | `release_interest_subscribe` | aviso de lançamento ativado com sucesso | `details.component.ts` | `book_title`, `book_slug` | ✅ funil |
 | `physical_shelf_book_impression` | pelo menos 50% do card de um físico fica visível na Home | `home.component.ts` via `book-shelf.component.ts` | `book_title`, `book_slug` | ✅ ranking da vitrine |
 | `physical_shelf_book_click` | clique em um físico na vitrine da Home, rumo à PDP | `home.component.ts` | `book_title`, `book_slug` | ✅ ranking da vitrine |
+| `*_shelf_book_impression` | pelo menos 50% de um card fica visível em uma vitrine da Home | `home.component.ts` via `book-shelf.component.ts` | `book_title`, `book_slug`, `shelf_id`, `position` | ✅ por vitrine |
+| `*_shelf_book_click` | clique em um card de uma vitrine da Home, rumo à PDP | `home.component.ts` | `book_title`, `book_slug`, `shelf_id`, `position` | ✅ por vitrine |
 
 **Botões sem evento GA4** (intencional): "Denunciar direitos autorais" e "Editar livro".
+
+### Vitrines da Home
+
+Cada prateleira da Home dispara uma dupla de eventos por card: impressão quando ao menos
+50% fica visível e clique rumo à PDP. Os nomes codificam a vitrine para que o dashboard
+possa compará-las já na primeira coleta, sem depender de uma dimensão personalizada nova:
+
+- `physical_shelf_book_*`
+- `hunger_games_shelf_book_*`
+- `witches_shelf_book_*`
+- `dangerous_love_shelf_book_*`
+- `top_downloads_30d_shelf_book_*`
+- `new_digital_shelf_book_*`
+- `weekly_surprise_shelf_book_*`
+
+Todos também enviam `shelf_id` e `position`. Eles são contexto para análises futuras;
+o dashboard atual usa o nome do evento e as dimensões já registradas `book_slug` e
+`book_title`, portanto a coleta não depende de configuração manual na propriedade GA4.
+Não somar eventos de vitrines diferentes para inferir CTR de uma delas.
 
 **Busca tem um único ponto de disparo:** `search-results.component.ts`, depois que a API responde e a lista de resultados disponíveis é formada. Os disparos no header desktop e no bottom sheet mobile foram removidos em 25/06/2026 porque duplicavam a mesma busca. Portanto, `eventCount(search)` representa buscas concluídas, sem precisar dividir o total por dois.
 

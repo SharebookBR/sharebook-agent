@@ -7,11 +7,11 @@ runtime = "OpenClaw / Telegram direct"
 skills_used = ["AGENTS.md", "SOUL.md", "playbooks/runtime/openclaw.md", "playbooks/product-ux/catalog-strategy/PLAYBOOK.md", "playbooks/engineering/analytics/PLAYBOOK.md", "playbooks/engineering/postgres-ro/PLAYBOOK.md"]
 skills_missed = []
 skills_updated = []
-facts_changed = ["A Home deve reduzir de dez para sete vitrines com papéis distintos.", "A vitrine física deve usar CTR como ordenação de destaque após um limiar mínimo de impressões.", "Mais baixados de 15 dias e todos os tempos devem virar uma única vitrine de 30 dias.", "Jogos Vorazes permanece como campanha enquanto houver momento cultural e procura."]
-open_loops = ["Implementar a ordenação da vitrine física e a regra de rotação.", "Instrumentar todas as vitrines com impressão, clique, identificador e posição.", "Decidir a primeira coleção elegível para a Surpresa da semana."]
+facts_changed = ["A Home reduz de dez para sete vitrines com papéis distintos.", "A vitrine física prioriza cinco títulos comprovados e preserva o restante da ordem normal; a sexta vaga segue descoberta/ordem normal até existir outro vencedor comprovado.", "Mais baixados de 15 dias e todos os tempos virou uma única vitrine de 30 dias.", "Jogos Vorazes permanece como campanha enquanto houver momento cultural e procura.", "Todas as vitrines da Home passam a registrar impressão e clique por card; o dashboard agrupa CTR por vitrine.", "Raffa não consegue ler tabela rigidamente no Telegram; comunicar análises futuras em bullets."]
+open_loops = ["Revisar as métricas comparativas das vitrines após 15 dias de coleta.", "Validar em produção a primeira categoria eleita para a Surpresa da semana e os novos eventos GA4 após o deploy."]
 durable_candidates = ["Vitrine de Home deve ter uma função editorial explícita; não duplicar estantes sem papel distinto.", "Demanda agregada do conjunto de livros não prova causalidade da vitrine; separar proxy de medida direta."]
 supersedes = []
-evidence = ["Consulta read-only a BookDownloadEvents, Books, BookTags e Categories em 2026-12-12", "GET /api/analytics/dashboard em 2026-12-12", "sharebook-frontend/src/app/components/home/home.component.html", "sharebook-backend/ShareBook/ShareBook.Service/Home/HomeService.cs"]
+evidence = ["Consulta read-only a BookDownloadEvents, Books, BookTags e Categories em 2026-12-12", "GET /api/analytics/dashboard em 2026-12-12", "sharebook-frontend/src/app/components/home/home.component.html", "sharebook-backend/ShareBook/ShareBook.Service/Home/HomeService.cs", "npm test -- --include=src/app/components/home/home.component.spec.ts (6 testes)", "dotnet test ShareBook/ShareBook.Test.Integration/ShareBook.Test.Integration.csproj (43 testes)", "dotnet test ShareBook/ShareBook.Test.Unit/ShareBook.Test.Unit.csproj --no-restore --no-build (330 testes)", "npm run build-prod", "dotnet build ShareBook/ShareBook.Api/ShareBook.Api.csproj --no-restore"]
 +++
 
 # Checkpoint de decisão
@@ -25,6 +25,14 @@ Na comparação de proxy de demanda dos últimos 30 dias, Amores Perigosos teve 
 O ponto cego encontrado foi estrutural: só livros físicos têm eventos de impressão e clique na Home. As comparações das vitrines digitais são proxies por downloads agregados, não uma atribuição de efeito da Home. Antes do próximo ciclo de decisão, implementar eventos genéricos de vitrine com `showcase_id`, `book_slug` e `position`.
 
 A composição alvo discutida é: Físicos → Jogos Vorazes → Bruxas & Magia → Amores Perigosos → Mais baixados (30 dias) → Novidades digitais → Surpresa da semana. Para a última, a recomendação é uma coleção editorial estreita, geralmente subcategoria, escolhida semanalmente entre opções com estoque e algum sinal de leitura; categoria raiz só entra quando for semanticamente coesa por si.
+
+## Implementação
+
+Implementei a composição acordada em frontend e backend. A fila física eleva cinco títulos já comprovados — *A Paciente Silenciosa*, *A Menina que Roubava Livros*, *Harry Potter e a Pedra Filosofal*, *É Assim que Acaba* e *O Hobbit* — preservando a ordem anterior para todos os demais; a sexta vaga não foi inventada a partir de amostra fraca. As duas vitrines de mais baixados viraram uma de 30 dias.
+
+As três categorias raiz aleatórias foram substituídas por uma API de subcategoria semanal. Ela exige pelo menos dez ebooks ativos e downloads nos últimos 30 dias, exclui as coleções já fixas `Bruxas & Magia` e `Geral`, e a Home a apresenta como `Surpresa da semana · <categoria>`.
+
+Cada prateleira agora emite eventos de impressão e clique com nome específico da vitrine, livro e posição. O dashboard administrativo recebeu agrupamento por vitrine, sem depender de registrar imediatamente dimensões personalizadas novas no GA4. A instrumentação roda apenas no navegador depois que ao menos metade de um card aparece, portanto não acrescenta consulta de banco nem trabalho ao SSR.
 
 ## Como me senti
 
