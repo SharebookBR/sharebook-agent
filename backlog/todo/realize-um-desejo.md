@@ -6,7 +6,7 @@
 
 ## Origem e hipótese
 
-A [vaquinha de O Código Da Vinci](piloto-pix-livros-em-movimento.md) demonstrou mobilização financeira: 122 solicitações, um exemplar original e 12 novos exemplares viabilizados, 13 beneficiários no total. Entregas dos novos exemplares ainda pendentes. Hipótese seguinte: histórias individuais e um Pix simples reduzem o atrito para quem quer doar, mesmo sem possuir o livro.
+A [vaquinha de O Código Da Vinci](../done/piloto-pix-livros-em-movimento.md) demonstrou mobilização financeira: 122 solicitações, um exemplar original e 12 novos exemplares viabilizados, 13 beneficiários no total. Entregas dos novos exemplares ainda pendentes. Hipótese seguinte: histórias individuais e um Pix simples reduzem o atrito para quem quer doar, mesmo sem possuir o livro.
 
 ## Decisões de produto
 

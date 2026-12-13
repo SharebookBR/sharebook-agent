@@ -3,6 +3,31 @@
 Checkpoint oficial da consolidação de memória do projeto.
 
 ## Último dream
+- Data: `2026-12-13`
+- Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
+- Última memória absorvida: `sessions/2026-12/2026-12-12-home-vitrines-checkpoint.md`
+- Total de memórias lidas: `6 memórias episódicas novas desde o checkpoint de 2026-12-06`.
+
+### Consolidação produzida em 2026-12-13
+
+- O relatório delimitou a safra de 2026-12-07 a 2026-12-12. O caminho legado `skills/doctrine/harness-governance` continua inexistente; foram usados os artefatos canônicos em `playbooks/doctrine/harness-governance`, sem executar nem configurar mecanismos nativos de Dream do OpenClaw.
+- O Harness Doctor abriu com 4 achados de links quebrados no backlog. A investigação confirmou regressão segura causada pela movimentação do piloto de vaquinha de `backlog/todo/` para `backlog/done/`: dois links não atravessavam de `done` para `todo` e dois links apontavam para o diretório `todo` a partir de arquivos que precisavam alcançar `done`.
+- Os quatro links foram corrigidos com caminhos relativos explícitos. Não havia falso positivo, artefato deliberado ou decisão bloqueada a alterar.
+- Os candidatos da safra foram revisados contra os playbooks existentes. As lições editoriais dos Originals, de títulos de capítulo, narrador, pranchas e sinopse já têm destino em `playbooks/importers/escrever-livros`; as decisões de automação, telemetria, Home e vitrines já estão registradas nos playbooks e índices correspondentes. Não houve evidência suficiente para nova playbook, split, merge, arquivamento, poda, alteração em `AGENTS.md` ou mudança em `SOUL.md`.
+
+### Validação
+
+- `dream_report.py` executado na abertura com 6 memórias novas.
+- Doctor final sem achados após a correção dos quatro links.
+- Suíte da governança aprovada e `git diff --check` limpo.
+- A memória episódica deste ciclo é `sessions/2026-12/2026-12-13-dream-semanal-governanca.md`.
+
+### Open loops preservados
+
+- Os loops das seis memórias da safra continuam válidos: CLI de Originals e subtítulo, fontes primárias e dados editoriais pendentes, degrau 3 de decisões e teste adversarial de descoberta, enxugamento do `AGENTS.md`, decisões pendentes por família, resposta comercial/operacional da HostGator, memória dinâmica/`invalid_jwt`, PDFs intermediários antigos, validação em produção da temporada da Surpresa da semana e acompanhamento dos novos eventos da Home.
+- Comprar/enviar os 12 exemplares de O Código Da Vinci e publicar prestação de contas agregada permanece fora do mandato autônomo quando depender de pessoas, terceiros ou dados privados.
+
+## Último dream
 - Data: `2026-12-06`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
 - Última memória absorvida: `sessions/2026-12-06-nos-contra-eles-publicado.md`

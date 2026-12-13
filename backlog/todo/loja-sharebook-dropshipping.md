@@ -44,7 +44,7 @@ A vaquinha já viabilizou 12 novos exemplares de *O Código Da Vinci*. O Raffa e
 - [ ] Medir custo total por exemplar, prazo, esforço operacional e entrega; respeitar orçamento e compromisso da campanha. Não atrasar as doações indefinidamente por dependência comercial; alinhar alternativa de compra manual se necessário.
 - [ ] Só após evidência real, avaliar automação e expansão para os 5 mil títulos.
 
-Relacionado: [Piloto de vaquinha — livros em movimento](piloto-pix-livros-em-movimento.md), Top 1. O discovery da loja continua sem prioridade de implementação definida.
+Relacionado: [Piloto de vaquinha — livros em movimento](../done/piloto-pix-livros-em-movimento.md), Top 1. O discovery da loja continua sem prioridade de implementação definida.
 
 ## Discovery
 

@@ -14,7 +14,7 @@ O resultado alimenta o épico [Realize um desejo](../todo/realize-um-desejo.md),
 
 **Campanha de celebração publicada em 2026-12-05.** A Home agora celebra a conquista e aponta para a página institucional permanente [Um livro virou treze](https://www.sharebook.com.br/historia/um-livro-virou-treze). A narrativa registra a mobilização de 122 pessoas interessadas, 1 exemplar original e 13 pessoas beneficiadas ao final da operação. Ela celebra o financiamento já comprovado, preserva a privacidade e afirma com clareza que compra e envio dos 12 exemplares adicionais ainda estão em andamento — não há mais chamada para contribuir nesta campanha encerrada.
 
-O experimento provou a hipótese de mobilização comunitária para uma solicitação concreta de livro físico. É a prova de conceito do [Realize um desejo](realize-um-desejo.md), épico unificado em 2026-12-05; as entregas agora medem a operação real e geram prestação de contas.
+O experimento provou a hipótese de mobilização comunitária para uma solicitação concreta de livro físico. É a prova de conceito do [Realize um desejo](../todo/realize-um-desejo.md), épico unificado em 2026-12-05; as entregas agora medem a operação real e geram prestação de contas.
 
 ## Hipótese
 
@@ -91,7 +91,7 @@ Isto é parte do experimento, não divulgação posterior.
 
 O checkpoint de decisão foi ultrapassado: a comunidade viabilizou a entrega e as pessoas foram comunicadas. Esta operação está encerrada; a lista abaixo preserva o escopo que foi fechado, não abre nova pendência.
 
-**Checkpoint 2026-12-05:** Raffa contatou Magalu Empresas para avaliar a compra dos 12 exemplares via API B2B, manualmente pelo Postman, com entrega direta aos beneficiários. Acesso, catálogo Estante Virtual e pagamento centralizado ainda não confirmados. Ver [discovery da Loja Sharebook](loja-sharebook-dropshipping.md) para documentação e próximos passos. Se viável, a entrega direta substitui a postagem própria; não condicionar indefinidamente o cumprimento da campanha à integração. Nenhuma implementação ou compra automática autorizada.
+**Checkpoint 2026-12-05:** Raffa contatou Magalu Empresas para avaliar a compra dos 12 exemplares via API B2B, manualmente pelo Postman, com entrega direta aos beneficiários. Acesso, catálogo Estante Virtual e pagamento centralizado ainda não confirmados. Ver [discovery da Loja Sharebook](../todo/loja-sharebook-dropshipping.md) para documentação e próximos passos. Se viável, a entrega direta substitui a postagem própria; não condicionar indefinidamente o cumprimento da campanha à integração. Nenhuma implementação ou compra automática autorizada.
 
 1. Confirmar, por atendimento direto quando necessário, endereço e interesse atual das 12 pessoas que receberiam novos exemplares.
 2. Comprar 12 exemplares de *O Código Da Vinci*, mantendo comprovantes e valores no fluxo privado necessário à prestação de contas agregada.
