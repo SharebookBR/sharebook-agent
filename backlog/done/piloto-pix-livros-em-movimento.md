@@ -91,6 +91,12 @@ Isto é parte do experimento, não divulgação posterior.
 
 O checkpoint de decisão foi ultrapassado: a comunidade viabilizou a entrega e as pessoas foram comunicadas. Esta operação está encerrada; a lista abaixo preserva o escopo que foi fechado, não abre nova pendência.
 
+### Atualização de comunicação — 2026-12-13
+
+- A conciliação privada confirmou rastreio para dez envios da entrega coletiva. Cada pessoa recebeu uma notificação individual com o acompanhamento, com cópia operacional para o Raffa.
+- A mensagem convidou, de forma opcional, a publicar uma foto do livro no Instagram e marcar `@sharebook.com.br`. Não é condição da entrega nem pedido de conteúdo.
+- Duas exceções continuam tratadas exclusivamente no fluxo privado: um pedido cancelado e outro já pago, ainda sem aviso de postagem. Não registrar aqui nomes, pedidos, códigos de rastreio ou dados de entrega.
+
 **Checkpoint 2026-12-05:** Raffa contatou Magalu Empresas para avaliar a compra dos 12 exemplares via API B2B, manualmente pelo Postman, com entrega direta aos beneficiários. Acesso, catálogo Estante Virtual e pagamento centralizado ainda não confirmados. Ver [discovery da Loja Sharebook](../todo/loja-sharebook-dropshipping.md) para documentação e próximos passos. Se viável, a entrega direta substitui a postagem própria; não condicionar indefinidamente o cumprimento da campanha à integração. Nenhuma implementação ou compra automática autorizada.
 
 1. Confirmar, por atendimento direto quando necessário, endereço e interesse atual das 12 pessoas que receberiam novos exemplares.
