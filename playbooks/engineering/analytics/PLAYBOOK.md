@@ -185,6 +185,7 @@ possa compará-las já na primeira coleta, sem depender de uma dimensão persona
 - `physical_shelf_book_*`
 - `hunger_games_shelf_book_*`
 - `witches_shelf_book_*`
+- `children_shelf_book_*`
 - `dangerous_love_shelf_book_*`
 - `top_downloads_30d_shelf_book_*`
 - `new_digital_shelf_book_*`
