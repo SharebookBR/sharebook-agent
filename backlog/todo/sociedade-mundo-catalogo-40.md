@@ -172,3 +172,7 @@ rota de tradução antes de qualquer trabalho de manuscrito ou capa.
   fluxo de publicação aplicável.
 - Validar depois o total de 40 obras disponíveis e a descoberta pública da
   categoria, sem duplicar obras já disponíveis em outros ramos.
+
+## Próximo: *A Anatomia do Poder* (item 19, último Original da source)
+
+Proposta de Claude em 2026-12-17: voz de **Milton Santos** (*Por uma outra globalização*: a "tirania do dinheiro e da informação" como poder sem voto), a testar com o aquecimento de três capítulos antes de decidir; alternativas Raymundo Faoro (*Os Donos do Poder*) e Darcy Ribeiro. Risco principal: cair em teoria da conspiração de elites ocultas; o livro mostra **mecanismos** (dinheiro, informação, regras técnicas, agenda) com fatos verificados. Seguir a ordem de trabalho do kit do *Planeta* no playbook `escrever-livros`.

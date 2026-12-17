@@ -475,6 +475,12 @@ Para trocar só o arquivo (por exemplo, títulos de capítulo novos), **não pre
 - **Também repeti o ambiente:** três pranchas seguidas com enchente. Antes de pedir a prancha, listar ao Raffa o ambiente de cada uma para não repetir (água só onde o capítulo é de água).
 - Estilo do miolo: **gravura em linóleo em duas cores** (preto e vermelho-terra), mais forte que a capa digital. A capa do Raffa (digital pintada) e o miolo em gravura conviveram bem. Dez das doze pranchas saíram **melhores que o prompt**: aceitar o que o gerador acrescenta quando serve ao capítulo.
 
+**Kit reutilizável (tudo em `sharebook-ebook-importer/originals/o-planeta-nao-e-de-todos/`; copiar e adaptar no próximo livro)**
+- **Pipeline de PDF mais completo:** `build_book.py`, `build_manuscript.py`, `book.css` e `print_pdf.mjs` deste livro suportam **divisórias de parte** (com sumário em partes), **peças extras entre capítulos** (`chapters_extra/inquerito-NN.md`, inseridas depois do capítulo de mesmo número), `PLATES` com prancha de mapa antes de uma parte, tipografia de 12,9 pt com entrelinha de 20 pt, controle de órfãs e de título solto (`break-after: avoid`). Para um Original de ensaio com ~120 páginas, copiar daqui, não do *Quem Pensa por Você?*.
+- **Guias de escrita para escritores em paralelo:** `guia-de-escrita.md` (regras de ouro, formato do capítulo, autocheck), `guia-v2.md` (o que mudar na reescrita: cortar o selo de honestidade, revolta com endereço, defesa do pobre, mais cena e menos dado, relatos que discordam, profissões que não se repetem) e `guia-voz-de-revolta.md` (modelo de como estudar a indignação de um mestre).
+- **Dossiê e controle de qualidade:** `pesquisa-*.md` (formato: 8 a 12 fatos verificados por capítulo, 3 comparações, 2 paradoxos, 1 exceção, 3 sementes de relato, frase curta do mestre), `critica-castro.md` e `critica-leitor.md` (exemplos de crítica: especialista no mestre e leitor frio) e `verificacao-fatos-v2.md` (tabela de afirmação, fonte, status e correção).
+- **Ordem de trabalho com mestre de voz:** aquecimento de 3 rodadas (`voz-castro.md`, `aquecimento-tentativas.md`) → página de posição e `voz.md` → dossiê por capítulo → guia de escrita → escritores em paralelo → críticos → guia de revolta → v2 → verificador com edição direta → PDF → pranchas uma a uma → publicação.
+
 ### Checklist de revisão final (antes de commitar)
 
 ```bash
