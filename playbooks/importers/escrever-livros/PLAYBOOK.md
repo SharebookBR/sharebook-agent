@@ -481,6 +481,23 @@ Para trocar só o arquivo (por exemplo, títulos de capítulo novos), **não pre
 - **Dossiê e controle de qualidade:** `pesquisa-*.md` (formato: 8 a 12 fatos verificados por capítulo, 3 comparações, 2 paradoxos, 1 exceção, 3 sementes de relato, frase curta do mestre), `critica-castro.md` e `critica-leitor.md` (exemplos de crítica: especialista no mestre e leitor frio) e `verificacao-fatos-v2.md` (tabela de afirmação, fonte, status e correção).
 - **Ordem de trabalho com mestre de voz:** aquecimento de 3 rodadas (`voz-castro.md`, `aquecimento-tentativas.md`) → página de posição e `voz.md` → dossiê por capítulo → guia de escrita → escritores em paralelo → críticos → guia de revolta → v2 → verificador com edição direta → PDF → pranchas uma a uma → publicação.
 
+### Princípio: evitar repetição em tudo (Raffa, 2026-12-17)
+
+**Repetição é o defeito que o leitor sente antes de saber nomear.** Apareceu em quatro livros seguidos, sempre pelo mesmo caminho: um bom padrão vira molde. O Raffa notou três vezes (pranchas parecidas no *Quem Pensa por Você?*, a fatura em quase toda prancha e a água em três pranchas seguidas no *Planeta*) antes de eu notar. A regra é única e vale para texto, imagem, citação, personagem e título: **o que aparece de novo precisa de um motivo; se o motivo é só "mantém o padrão", varia.**
+
+**Registrar antes de produzir.** Antes de gerar o próximo item, listar o que já foi usado e conferir o que vem agora contra a lista:
+- **Pranchas:** uma tabela com **câmera** (de cima, rente ao chão, de canto, perfil, close, frontal), **escala**, **ambiente** (rua, cozinha, rio, mesa), **motivo fixo** (gato, fatura) e **cor dominante**. A prancha nova não repete câmera nem ambiente da anterior, e nenhum ambiente aparece três vezes seguidas. Dizer ao Raffa, junto do prompt, a câmera escolhida e por que difere da anterior.
+- **Capítulos:** cada escritor recebe uma **abertura própria** (lista, cena, definição da área, inventário de frases, calendário, livro-caixa) e uma estrutura própria. Receita igual em todo capítulo é o primeiro defeito que um leitor frio aponta.
+- **Citações do mestre:** cada frase verbatim **uma vez** no livro inteiro, com a distribuição por capítulo definida antes da escrita.
+- **Relatos e personagens:** **profissões não se repetem** entre capítulos; vozes diferentes (rude, técnica, engraçada, resignada, que discorda).
+- **Tiques de condução e de fecho:** "Fiquemos", "Comecemos", "Voltemos", o selo de honestidade, o aforismo final e o animal ou objeto-assinatura no fim de capítulo. No máximo uma ocorrência no livro, ou nenhuma.
+- **Dados e números:** um dado pertence a um capítulo; os outros o citam em uma linha, sem repetir o rol.
+- **Títulos:** mesmo molde em todos vira lista; misturar pergunta, cena e tese.
+
+**Piada ou motivo fixo (o gato, a fatura) só se paga se for pequeno, escondido e variar de pose.** Quando vira o assunto da imagem, vira cartaz. Melhor ainda: **sumir por um trecho e voltar onde conta** (a fatura devolvida no fechamento teve mais força porque ficou quatro pranchas ausente).
+
+**Como pegar:** peça a um leitor frio uma lista de repetições (frases, construções, estrutura dos relatos, finais) e passe o olho nas pranchas lado a lado, de preferência em folha de contatos. O que o Raffa sente ao ver a segunda prancha parecida com a primeira é dado, não opinião: parar e variar.
+
 ### Checklist de revisão final (antes de commitar)
 
 ```bash
@@ -494,11 +511,14 @@ grep -n -i -E "sem alarmismo|com cautela|com honestidade|vale lembrar|é importa
 # teste da versão confiante: cada seção que hesita foi reescrita com certeza e comparada?
 # disclaimers medrosos (esperado: vazio, fora uma ocorrência na nota editorial)
 grep -n -i -E "não substitui|sem pretensão|vale ressaltar|que fique claro|é preciso deixar claro|recomendação individual" chapters/*.md
+# repetição: tiques de condução e citações duplicadas (esperado: no máximo uma ocorrência de cada)
+grep -n -o -i -E "fiquemos|comecemos|voltemos|registremos|convém" chapters/*.md | sort | uniq -c | sort -rn | head
+# cada frase entre aspas de um mestre aparece em um único capítulo (conferir à mão a lista de citações)
 # manuscrito gerado reproduz os capítulos e git está limpo
 python3 build_manuscript.py && git diff --check
 ```
 
-Aceite: o termo central tem uma definição com posição; a orientação de ajuda aparece em um lugar; nenhum meta-hedge sobrou; cada
+Aceite: nenhum motivo, ambiente, câmera, abertura, citação ou profissão se repete sem motivo; o termo central tem uma definição com posição; a orientação de ajuda aparece em um lugar; nenhum meta-hedge sobrou; cada
 capítulo tem uma ideia memorável nomeável em uma frase; as afirmações de saúde estão no `revisao-factual`.
 
 ### Outras decisões do vol. 01 que valem como padrão
@@ -533,6 +553,7 @@ playbooks/importers/escrever-livros/
 - aceitar capa local pior só porque o pipeline é mais automático
 - deixar o PDF final com header/footer de navegador
 - tratar arquivo gerado como vitória antes de abrir e olhar
+- deixar o mesmo motivo, ambiente ou câmera aparecer em prancha após prancha, ou a mesma abertura em capítulo após capítulo, porque "é o padrão do livro" (ver o princípio de evitar repetição)
 
 ## Heurística de decisão
 
