@@ -54,7 +54,7 @@ autoridade ou conveniência.
 20. *Nós Contra Eles* — **A ascensão da polarização**
 21. *Quem Pensa por Você?* — **O preço da sua atenção.**
 22. *O Mundo Depois do Trabalho* — **Desemprego ou abundância?**
-23. *O Planeta Não É de Todos* — **Quem paga pela crise que não criou.**
+23. *O Planeta Não É de Todos* — **Quem lucra. Quem paga. Quem cala.**
 
 ## Decisões editoriais que não podem se perder
 
