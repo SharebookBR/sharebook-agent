@@ -446,6 +446,35 @@ Para trocar só o arquivo (por exemplo, títulos de capítulo novos), **não pre
 - **Prompt enxuto:** dizer o livro (slug), o arquivo novo (caminho, páginas, bytes, sha256), "suba com a mesma key do PDF atual (`EBookPdfPath` ou o Location do redirect de `DownloadEBook`), Content-Type `application/pdf`, o método mais simples", e a validação pública pelo download (páginas, tamanho, sha256, capa na 1, página institucional na 2, títulos novos no sumário). Sem banco, sem API, sem republicar.
 - A validação continua pelo download público, que gera uma URL assinada nova a cada pedido, então o cache do objeto antigo não atrapalha. Se houver CDN, o OpenClaw relata.
 
+### Lições de *O Planeta Não É de Todos* (Raffa, 2026-12-16 a 12-17)
+
+**Escolher um mestre e escrever com a voz dele (decisão do Raffa)**
+- **Antes de escrever, estudar um autor do segmento e adotar o método dele.** O Raffa pediu foco total em Josué de Castro (*Geografia da Fome*): o livro soa como ele, atualizado para hoje, e a opinião dele é a nossa. O agradecimento na nota final é simples e caloroso (somos fãs, a obra nos inspirou), **sem aviso, sem ressalva, sem disclaimer**; o nome do autor não vai à capa nem à sinopse.
+- **Engenharia reversa de aquecimento, três rodadas:** escolher o tema de três capítulos do mestre só pelo título, escrever a própria versão, ler a dele, comparar e anotar. O que errei nas três rodadas foi o que um leitor frio também aponta: tese cedo demais (ele descreve e prova antes de acusar), genérico demais (ele nomeia o prato e o número), elegante demais (imagem de corpo, não aforismo) e esqueci a exceção e o paradoxo.
+- **Estudar a revolta, não só o método.** O Raffa: "não quero refutar Castro; quero parecer mais com ele; entender as crenças e a revolta". Um guia de voz de revolta (crenças centrais com frases verbatim, de onde vem a raiva, mecânica da indignação, o que ele nunca faz, como defende o pobre, frases cautelosas proibidas com substitutos fortes) vale mais que uma lista de técnicas. Concessão cedo, virada tarde em poucas palavras, **nomear o agente e nunca "todos"**, fecho seco em número ou comparação.
+- **Citação do mestre:** frases curtas, verbatim, conferidas no texto, cada uma **uma vez** no livro inteiro. Não datar na edição de 1946 o que o PDF consultado (10ª ed., texto de 1960) traz; escrever "escreveu Castro" sem ano a menos que o guia marque [46✓].
+
+**Dado honesto, sem selo**
+- **Dado que contraria a tese entra e vira argumento** (o arroz já estava caro antes da enchente; a enchente do RS atingiu todas as classes; 78,5% de brancos era só a linha de base do estado). O livro concede o que os dados dizem **sem anunciar que está sendo honesto**: "a honestidade manda", "não afirmamos" e "o dado diz contra nós" viraram tique em todos os capítulos da v1 e foram cortados na v2.
+- **Verificação de fatos da v2 com permissão para corrigir** pegou 58 problemas em 194 afirmações, entre eles "800 famílias" (que era meta de programa), um subsídio mal classificado e "mais da metade" para 47%. Cálculos próprios são refeitos e atribuídos aos autores. Nome de instituto, ONG ou empresa fica na lista de fontes do fim, não no corpo.
+
+**Orquestração com subagentes (e seus custos)**
+- Fluxo que funcionou: pesquisadores por capítulo (dossiê verificado, incluindo dados contrários) → um guia único de escrita → escritores em paralelo, cada um com a **abertura própria** do capítulo (receita repetida é o primeiro defeito) → três críticos sem contexto (**um deles especialista no mestre**, que estuda o livro antes de julgar; um leitor frio; um verificador de fatos) → v2 reescrita por capítulo com as críticas e o guia da revolta → verificação final com edição direta.
+- **O limite de uso pode derrubar agentes em paralelo.** Os quatro que falharam voltaram com `SendMessage` e continuaram de onde pararam. Com muitos agentes de uma vez, planejar a retomada.
+- Eu li os relatórios, não o manuscrito inteiro: dizer isso ao Raffa e lembrar que a troca do PDF é fácil.
+
+**Tamanho: orçamento de páginas**
+- Em 12 pt, página 4:5 (512x640 pt), cerca de **270 palavras por página cheia**. 18,7 mil palavras deram ~70 páginas. Para um livro de ~120 páginas com 12 pranchas: tipografia de 12,9 pt com entrelinha de 20 pt, **divisórias de parte** e peças de **inquérito** (depoimentos crus de gente comum, inventados, com vozes rudes e que discordam do livro) depois dos capítulos de área. O Raffa pediu "encorpado, ~120 páginas": calcular o orçamento antes de prometer.
+
+**Título e subtítulo**
+- Capítulos de pergunta ("Por que o pobre mora onde alaga?") e de tese ("Você paga para a crise continuar") funcionaram, e o Raffa pediu mais polêmica onde nenhuma opção servia. O subtítulo saiu de uma frase dele e de variações em três batidas: **"Quem lucra. Quem paga. Quem cala."** O `plan-set` continua sem campo de subtítulo: o título do catálogo fica só "O Planeta Não É de Todos".
+- Prompt de pranchas: **explicar brevemente a intenção da ilustração** junto de cada prompt em bloco de código (pedido do Raffa).
+
+**Pranchas: o erro de repetir a piada**
+- Um elemento fixo em toda prancha (a "fatura" vermelha, a metáfora da conta) **incomodou o Raffa antes de mim**: virou o assunto da imagem. A regra do livro anterior (variar câmera, escala e ambiente) vale também para o motivo: **a piada fixa só aparece onde conta algo**, e a volta depois de uma ausência (a fatura devolvida no fechamento) tem mais força.
+- **Também repeti o ambiente:** três pranchas seguidas com enchente. Antes de pedir a prancha, listar ao Raffa o ambiente de cada uma para não repetir (água só onde o capítulo é de água).
+- Estilo do miolo: **gravura em linóleo em duas cores** (preto e vermelho-terra), mais forte que a capa digital. A capa do Raffa (digital pintada) e o miolo em gravura conviveram bem. Dez das doze pranchas saíram **melhores que o prompt**: aceitar o que o gerador acrescenta quando serve ao capítulo.
+
 ### Checklist de revisão final (antes de commitar)
 
 ```bash
