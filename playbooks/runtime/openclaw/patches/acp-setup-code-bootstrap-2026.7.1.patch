@@ -1,0 +1,221 @@
+diff --git a/packages/acp-core/src/types.ts b/packages/acp-core/src/types.ts
+--- a/packages/acp-core/src/types.ts
++++ b/packages/acp-core/src/types.ts
+@@ -34,6 +34,7 @@
+   gatewayUrl?: string;
+   gatewayToken?: string;
+   gatewayPassword?: string;
++  gatewayBootstrapToken?: string;
+   gatewayScopes?: string[];
+   defaultSessionKey?: string;
+   defaultSessionLabel?: string;
+diff --git a/src/acp/server.startup.test.ts b/src/acp/server.startup.test.ts
+--- a/src/acp/server.startup.test.ts
++++ b/src/acp/server.startup.test.ts
+@@ -9,6 +9,7 @@
+ };
+ 
+ type GatewayClientAuth = {
++  bootstrapToken?: string;
+   token?: string;
+   password?: string;
+ };
+@@ -370,6 +371,23 @@
+ 
+       await stopServeWithSigint(signalHandlers, servePromise);
+     } finally {
++      onceSpy.mockRestore();
++    }
++  });
++
++  it("uses a one-time bootstrap token for first device authentication", async () => {
++    const { signalHandlers, onceSpy } = captureProcessSignalHandlers();
++
++    try {
++      const servePromise = serveAcpGateway({
++        gatewayBootstrapToken: "bootstrap-token",
++      });
++      await emitHelloAndWaitForAgentSideConnection();
++
++      expect(mockState.gatewayOptions[0]?.bootstrapToken).toBe("bootstrap-token");
++
++      await stopServeWithSigint(signalHandlers, servePromise);
++    } finally {
+       onceSpy.mockRestore();
+     }
+   });
+diff --git a/src/acp/server.ts b/src/acp/server.ts
+--- a/src/acp/server.ts
++++ b/src/acp/server.ts
+@@ -93,6 +93,7 @@
+     url: bootstrap.url,
+     token: bootstrap.auth.token,
+     password: bootstrap.auth.password,
++    bootstrapToken: opts.gatewayBootstrapToken,
+     preauthHandshakeTimeoutMs: bootstrap.preauthHandshakeTimeoutMs,
+     clientName: GATEWAY_CLIENT_NAMES.CLI,
+     clientDisplayName: "ACP",
+diff --git a/src/cli/acp-cli.option-collisions.test.ts b/src/cli/acp-cli.option-collisions.test.ts
+--- a/src/cli/acp-cli.option-collisions.test.ts
++++ b/src/cli/acp-cli.option-collisions.test.ts
+@@ -10,6 +10,7 @@
+ };
+ 
+ type AcpGatewayOptions = {
++  gatewayBootstrapToken?: string;
+   gatewayPassword?: string;
+   gatewayToken?: string;
+   prefixCwd?: boolean;
+@@ -122,6 +123,47 @@
+     expect(gatewayOptions?.gatewayScopes).toEqual(["operator.read", "operator.write"]);
+   });
+ 
++  it("loads a one-time device bootstrap token from a setup-code file", async () => {
++    const setupCode = Buffer.from(
++      JSON.stringify({ url: "wss://gateway.example", bootstrapToken: "bootstrap_file" }),
++      "utf8",
++    ).toString("base64url");
++    await withTempSecretFiles(
++      "openclaw-acp-cli-",
++      { setupCode: `${setupCode}\n` },
++      async (files) => {
++        await parseAcp(["--setup-code-file", files.setupCodeFile ?? ""]);
++      },
++    );
++
++    expect(serveAcpGateway).toHaveBeenCalledTimes(1);
++    const gatewayOptions = requireFirstMockArg(serveAcpGateway) as {
++      gatewayBootstrapToken?: string;
++    };
++    expect(gatewayOptions?.gatewayBootstrapToken).toBe("bootstrap_file");
++  });
++
++  it("rejects a bootstrap token combined with shared gateway credentials", async () => {
++    const setupCode = Buffer.from(
++      JSON.stringify({ url: "wss://gateway.example", bootstrapToken: "bootstrap_file" }),
++      "utf8",
++    ).toString("base64url");
++    await withTempSecretFiles(
++      "openclaw-acp-cli-",
++      { setupCode: `${setupCode}\n` },
++      async (files) => {
++        await parseAcp([
++          "--setup-code-file",
++          files.setupCodeFile ?? "",
++          "--token",
++          "tok_inline",
++        ]);
++      },
++    );
++
++    expectCliError(/Use --setup-code-file without --token or --password\./);
++  });
++
+   it("loads gateway token/password from files", async () => {
+     await withTempSecretFiles(
+       "openclaw-acp-cli-",
+diff --git a/src/cli/acp-cli.ts b/src/cli/acp-cli.ts
+--- a/src/cli/acp-cli.ts
++++ b/src/cli/acp-cli.ts
+@@ -2,7 +2,9 @@
+ import type { Command } from "commander";
+ import { formatDocsLink } from "../../packages/terminal-core/src/links.js";
+ import { theme } from "../../packages/terminal-core/src/theme.js";
++import { normalizeOptionalString } from "@openclaw/normalization-core/string-coerce";
+ import { runAcpClientInteractive } from "../acp/client.js";
++import { readSecretFromFile } from "../acp/secret-file.js";
+ import { serveAcpGateway } from "../acp/server.js";
+ import { normalizeAcpProvenanceMode } from "../acp/types.js";
+ import { formatErrorMessage } from "../infra/errors.js";
+@@ -21,6 +23,10 @@
+     .option("--password <password>", "Gateway password (if required)")
+     .option("--password-file <path>", "Read gateway password from file")
+     .option(
++      "--setup-code-file <path>",
++      "Read a one-time device pairing setup code from file",
++    )
++    .option(
+       "--scopes <scope-list>",
+       "Comma-separated operator scopes to request for the paired device",
+     )
+@@ -38,6 +44,12 @@
+     .action(async (opts) => {
+       try {
+         const { gatewayToken, gatewayPassword } = resolveGatewayAuthOptions(opts);
++        const gatewayBootstrapToken = resolveGatewayBootstrapTokenFromSetupCodeFile(
++          opts.setupCodeFile,
++        );
++        if (gatewayBootstrapToken && (gatewayToken || gatewayPassword)) {
++          throw new Error("Use --setup-code-file without --token or --password.");
++        }
+         const gatewayScopes = parseGatewayScopes(opts.scopes as string | undefined);
+         const provenanceMode = normalizeAcpProvenanceMode(opts.provenance as string | undefined);
+         if (opts.provenance && !provenanceMode) {
+@@ -47,6 +59,7 @@
+           gatewayUrl: opts.url as string | undefined,
+           gatewayToken,
+           gatewayPassword,
++          gatewayBootstrapToken,
+           gatewayScopes,
+           defaultSessionKey: opts.session as string | undefined,
+           defaultSessionLabel: opts.sessionLabel as string | undefined,
+@@ -87,6 +100,26 @@
+     });
+ }
+ 
++function resolveGatewayBootstrapTokenFromSetupCodeFile(value: unknown): string | undefined {
++  const file = normalizeOptionalString(value);
++  if (!file) {
++    return undefined;
++  }
++  const setupCode = readSecretFromFile(file, "Gateway pairing setup code");
++  try {
++    const payload = JSON.parse(Buffer.from(setupCode, "base64url").toString("utf8")) as {
++      bootstrapToken?: unknown;
++    };
++    const bootstrapToken = normalizeOptionalString(payload.bootstrapToken);
++    if (!bootstrapToken) {
++      throw new Error("missing bootstrap token");
++    }
++    return bootstrapToken;
++  } catch {
++    throw new Error("Invalid Gateway pairing setup code.");
++  }
++}
++
+ function parseGatewayScopes(value: string | undefined): string[] | undefined {
+   if (value === undefined) {
+     return undefined;
+diff --git a/src/test-utils/secret-file-fixture.ts b/src/test-utils/secret-file-fixture.ts
+--- a/src/test-utils/secret-file-fixture.ts
++++ b/src/test-utils/secret-file-fixture.ts
+@@ -4,6 +4,7 @@
+ import path from "node:path";
+ 
+ type SecretFiles = {
++  setupCodeFile?: string;
+   passwordFile?: string;
+   tokenFile?: string;
+ };
+@@ -11,7 +12,7 @@
+ /** Writes temporary secret files for config tests and removes the directory afterward. */
+ export async function withTempSecretFiles<T>(
+   prefix: string,
+-  secrets: { password?: string; token?: string },
++  secrets: { password?: string; setupCode?: string; token?: string },
+   run: (files: SecretFiles) => Promise<T>,
+ ): Promise<T> {
+   const dir = await fs.mkdtemp(path.join(os.tmpdir(), prefix));
+@@ -25,6 +26,10 @@
+       files.passwordFile = path.join(dir, "password.txt");
+       await fs.writeFile(files.passwordFile, secrets.password, "utf8");
+     }
++    if (secrets.setupCode !== undefined) {
++      files.setupCodeFile = path.join(dir, "setup-code.txt");
++      await fs.writeFile(files.setupCodeFile, secrets.setupCode, "utf8");
++    }
+     return await run(files);
+   } finally {
+     await fs.rm(dir, { recursive: true, force: true });
+   }
+ }

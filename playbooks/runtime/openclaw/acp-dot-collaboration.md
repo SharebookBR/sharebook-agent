@@ -16,30 +16,47 @@ O OpenClaw `2026.7.1 (0790d9f)` já faz o essencial:
   próprio cliente e reutilizado automaticamente;
 - o bridge ACP suporta sessões persistentes e follow-up.
 
-O problema é somente de escopo no primeiro handshake: a CLI não expõe uma
-opção para pedir permissões menores e o cliente do Gateway assume
-`operator.admin` quando nenhum escopo é passado.
+Há duas etapas distintas no primeiro acesso:
+
+1. a CLI precisa de uma credencial de bootstrap para atravessar o
+   `gateway.auth.mode: token` antes de o Gateway poder criar o pedido de
+   pareamento;
+2. a CLI precisa pedir escopos explícitos, em vez de assumir
+   `operator.admin`.
 
 ## Patch mínimo do cliente Dot
 
-[`patches/acp-scoped-device-auth-2026.7.1.patch`](./patches/acp-scoped-device-auth-2026.7.1.patch)
-adiciona `--scopes <lista>` ao subcomando `openclaw acp` e encaminha a lista
-ao `GatewayClient`. A lista é normalizada contra os escopos conhecidos pelo
-Gateway; valores desconhecidos ou vazios falham antes de conectar.
+Aplicar, nesta ordem, os dois patches ao checkout exato `0790d9f5` do Dot:
 
-O patch é estritamente do cliente. Ele não altera o Gateway, regras de
-pareamento, portas, credenciais nem o comportamento de clientes que não usam
-`--scopes`.
+1. [`patches/acp-scoped-device-auth-2026.7.1.patch`](./patches/acp-scoped-device-auth-2026.7.1.patch)
+   adiciona `--scopes <lista>` e a encaminha ao `GatewayClient`.
+2. [`patches/acp-setup-code-bootstrap-2026.7.1.patch`](./patches/acp-setup-code-bootstrap-2026.7.1.patch)
+   adiciona `--setup-code-file <path>`. O cliente lê o código de pareamento
+   de um arquivo protegido, extrai localmente o bootstrap token opaco e o
+   encaminha como `auth.bootstrapToken`; ele nunca imprime nem aceita o token
+   na linha de comando.
 
-Para o Dot, a única lista aceita no comando operacional é:
+A lista é normalizada contra os escopos conhecidos pelo Gateway; valores
+desconhecidos ou vazios falham antes de conectar. O segundo patch também
+recusa combinar o bootstrap com `--token` ou `--password`.
+
+Os patches são estritamente do cliente. Eles não alteram o Gateway, regras de
+pareamento, portas, credenciais permanentes nem o comportamento de clientes
+que não usam as novas opções.
+
+O setup code é um segredo de uso curto. Raffa o gera na Control UI já
+autenticada e o deposita diretamente no cofre/secret store do Dot; nunca em
+chat, commit, log ou arquivo do Sharebook. O Dot remove o arquivo após a
+conexão inicial.
+
+No primeiro acesso, o Dot usa exclusivamente:
 
 ```text
 operator.read,operator.write
 ```
 
-Ela permite receber contexto e enviar trabalho ao agente. Não concede
-`operator.admin`, `operator.pairing`, `operator.approvals` nem
-`operator.talk.secrets`.
+Ela permite receber contexto e enviar trabalho ao agente. O perfil de
+bootstrap nativo não aceita `operator.admin`; solicitá-lo nessa etapa falha.
 
 ## Sessão de colaboração
 
@@ -54,13 +71,21 @@ até o handoff.
 
 ## Pareamento e revogação
 
-1. O Dot inicia o cliente patchado apontando ao WSS já existente, com
+1. Raffa gera um setup code novo e o deposita no cofre do Dot.
+2. O Dot inicia o cliente patchado apontando ao WSS já existente, com
+   `--setup-code-file <arquivo-protegido>`,
    `--scopes operator.read,operator.write` e a chave de sessão acima.
-2. O Gateway cria um pedido de pareamento mostrando a identidade/fingerprint e
-   os dois escopos solicitados.
-3. Raffa aprova esse pedido concreto uma vez, depois de conferir os campos.
-4. O token fica apenas no estado privado do Dot. Remover, revogar ou rotacionar
-   esse dispositivo no Gateway encerra o acesso sem afetar outros clientes.
+3. O Gateway cria um pedido de pareamento. Raffa confere fingerprint/chave
+   pública, `role: operator` e os escopos `operator.read,operator.write`.
+   O display name pode ser `ACP`; ele não é prova de identidade.
+4. Depois de aprovado, o token de dispositivo fica apenas no estado privado do
+   Dot. O setup code pode ser removido.
+5. Para promover a autonomia para admin, Dot reinicia sem o setup code e pede
+   `--scopes operator.admin`. Isso cria um pedido de upgrade para a mesma
+   identidade. Raffa confere o mesmo fingerprint e aprova
+   `operator.admin,operator.read,operator.write` (read/write são implícitos).
+6. Remover, revogar ou rotacionar esse dispositivo no Gateway encerra o acesso
+   sem afetar os demais clientes.
 
 Não colocar token compartilhado, setup code, chave privada ou conteúdo do
 estado do dispositivo em chat, log, commit ou arquivo do Sharebook.
@@ -77,8 +102,10 @@ estado do dispositivo em chat, log, commit ou arquivo do Sharebook.
 
 ## Validação feita
 
-- O patch aplica limpo sobre o checkout `0790d9f5` da versão instalada.
-- Os testes focados `acp-cli.option-collisions` e `acp/server.startup` foram
-  executados com o patch e concluíram sem falha.
-- O fonte temporariamente modificado para o teste foi revertido; nenhum
-  container, configuração ou serviço foi alterado.
+- Os dois patches aplicam limpo, em sequência, sobre o checkout `0790d9f5`.
+- O patch de escopos já teve os testes focados executados.
+- O patch de bootstrap contém testes focados para leitura do setup code, recusa
+  de mistura com token compartilhado e repasse ao `GatewayClient`; a execução
+  na imagem de runtime ficou presa no bundler do Vitest e foi encerrada no
+  limite de 120 segundos, sem falha de teste observada.
+- Nenhum container, configuração ou serviço foi alterado.
