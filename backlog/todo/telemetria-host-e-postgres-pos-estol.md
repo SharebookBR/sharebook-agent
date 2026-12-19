@@ -13,7 +13,11 @@ Limite conhecido: a rotação do log (`json-file` 10m × 3) limita espaço, não
 ## O que ficou de fora
 
 1. **Histórico de pressão e I/O do host no Grafana Cloud.** Faltou PSI (`/proc/pressure/*`), iowait, I/O por dispositivo (`diskstats`), swap in/out e load para provar ou descartar "disco/hypervisor". Caminho natural: Grafana Alloy já usado no frontend, com lista de permissão de métricas. **Risco:** estourar o limite de séries ativas do plano gratuito. Medir as séries atuais antes. O container do Alloy precisaria enxergar `/proc` e `/sys` do host (mounts e pid host), o que tem custo de segurança.
-2. **`pg_stat_statements`.** Exige `shared_preload_libraries`, ou seja, **reiniciar o Postgres de produção** (downtime de segundos, escolher janela). Só vale se aparecer pergunta que o slow query log não responde (ranking agregado das queries caras). Qualquer parâmetro da Fase A que tenha exigido restart também cai aqui.
+2. **`pg_stat_statements` (concluído em 2026-12-19).** A extensão foi ativada
+   com restart planejado e o Alloy envia chamadas, tempo total, linhas e I/O ao
+   Mimir a cada 30 s. O texto SQL permanece fora do Grafana; o painel
+   administrativo só o lê sob demanda, por `queryid`. A investigação dos
+   ofensores ficou separada em `investigar-consultas-caras-postgres.md`.
 
 ## Gatilho para retomar
 
