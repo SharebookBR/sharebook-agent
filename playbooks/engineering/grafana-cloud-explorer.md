@@ -2,6 +2,23 @@
 
 Playbook para investigar Grafana Cloud no Sharebook sem vazar segredos. Este e o ponto de entrada unico para metricas, logs, OTLP, Prometheus/Mimir, Loki, queries e validacao operacional.
 
+## Arquitetura de coleta
+
+Desde 2026-12-19, a arquitetura aprovada e **um unico Grafana Alloy no host**.
+Ele coleta sinais locais de containers Sharebook e, quando implantada, a telemetria
+interna do Postgres. Nao criar um segundo Alloy por servico ou pelo banco: a VPS e
+enxuta, e processos/credenciais duplicados nao trazem redundancia util.
+
+O Grafana Cloud e a fonte de verdade: Loki para logs e Prometheus/Mimir para
+metricas historicas. Alloy apenas coleta, transforma quando necessario e envia.
+Aplicacoes produzem telemetria; elas nao assumem a responsabilidade de coletar o
+estado do Postgres.
+
+**Estado de transicao:** o Alloy hoje coleta apenas os logs do frontend; os logs
+estruturados da API ainda seguem por OTLP direto. A migracao da API para Alloy e
+uma etapa futura e exige paridade comprovada de `ClientIp`, `UserAgent`, campos
+estruturados e ausencia de perda/duplicacao antes de desligar o caminho atual.
+
 ## Use quando
 
 - Raffa pedir Grafana Cloud, observabilidade, OpenTelemetry, OTLP, Prometheus, Mimir, PromQL, Loki, LogQL, logs da API ou Grafana Explore.
@@ -21,7 +38,7 @@ Playbook para investigar Grafana Cloud no Sharebook sem vazar segredos. Este e o
 - Health checks bem-sucedidos (`/api/Operations/Ping`, `/hc`, `/health`) sao suprimidos do sink normal por design; falhas continuam relevantes.
 - Nao ha Collector local nesta POC. Nao assumir Tempo/traces sem validar no stack.
 
-## Logs SSR do frontend via Alloy
+## Alloy no host: estado atual e operacao
 
 Desde 2026-11-14, Alloy e o unico coletor do frontend. A configuracao sem
 segredo esta versionada em
@@ -30,6 +47,10 @@ ficam exclusivamente em `/opt/sharebook-frontend-alloy/alloy.env` (0600) no
 host. O container usa imagem por digest, rootfs somente leitura,
 `cap-drop=ALL`, `no-new-privileges`, tmpfs restrito e diretorio persistente de
 posicoes.
+
+Quando a configuracao deixar de ser exclusiva do frontend, promover o asset para
+`alloy-host.alloy` e atualizar todas as referencias no mesmo commit. Nao renomear
+antes: o nome atual descreve corretamente o estado implantado.
 
 Consultar com:
 

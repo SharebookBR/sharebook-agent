@@ -6,6 +6,13 @@ Escolhas de backend, frontend, banco e segurança de API, com o motivo. Consulta
 
 ---
 
+## 2026-12-19 — Um único Grafana Alloy no host para coleta local
+- **Status:** vigente; expansão gradual ainda não executada.
+- **Decisão:** manter uma única instância de Grafana Alloy na VPS como coletor local de observabilidade. Ela é responsável por coletar logs dos containers Sharebook e, quando a coleta de banco for implantada, as métricas internas do Postgres. O Grafana Cloud (Loki e Prometheus/Mimir) continua sendo a fonte de verdade histórica e de consulta; Alloy é o agente de coleta e envio, não a fonte de dados.
+- **Por quê:** a VPS é deliberadamente enxuta. Dois ou mais coletores repetiriam processos, imagens, volumes de posições, credenciais e manutenção sem acrescentar redundância útil. Uma única instância também deixa clara a fronteira: aplicações produzem sinais; Alloy os coleta localmente; Grafana Cloud os conserva e consulta.
+- **Descartado:** criar um Alloy exclusivo para o Postgres ou manter coletores paralelos por serviço. A API não deve coletar métricas do banco. Logs da API hoje ainda seguem por OTLP direto e só serão migrados para Alloy em uma transição separada, com validação de paridade de `ClientIp`, `UserAgent` e campos estruturados; até essa validação não se desliga o caminho atual.
+- **Fonte:** `grafana-cloud-explorer.md` (contrato operacional), `../infra/arquitetura-sharebook.md` (topologia e orçamento da VPS) e a discussão de arquitetura de 2026-12-19.
+
 ## 2026-12-10 — Proteção contra automação: rate limit nativo e reCAPTCHA real
 - **Status:** vigente. Backend na master (merge `acf140d`).
 - **Decisão:** rate limit nativo do ASP.NET (`AddRateLimiter`, janela fixa) nos endpoints críticos, particionado por IP para anônimo e por usuário para autenticado. Limites padrão: cadastro 10 por hora, login 20 em 15 min, esqueci a senha 5 por hora, fale conosco 3 por hora (por IP); criar livro 10 por dia e cancelar 20 por hora (por usuário). Respostas 429 com `Retry-After`, e log em `Api.RateLimit`. Em paralelo, o `RecaptchaService` passou a validar no `siteverify` do Google.
