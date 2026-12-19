@@ -51,8 +51,18 @@ posicoes.
 
 O mesmo processo coleta os logs do frontend e as metricas internas do Postgres.
 O exporter usa o papel `sharebook_metrics`, com `pg_monitor`, e envia ao
-Prometheus/Mimir a cada 30 s. Nao habilita `stat_statements`; essa decisao exige
-uma janela separada para alterar a configuracao do Postgres. As metricas de
+Prometheus/Mimir a cada 30 s. O coletor `stat_statements` esta habilitado desde
+2026-12-19, depois da ativacao planejada de `pg_stat_statements` no Postgres.
+Ele traz estatisticas agregadas por consulta normalizada, sem registrar cada
+execucao individual. Para obter `queryid`, o exporter le internamente a query
+normalizada, mas o pipeline remove o label `query` antes do `remote_write`:
+texto SQL nao sai da VPS para o Grafana. O DSN do exporter deve apontar para o banco da aplicacao
+(`sharebook`), pois `pg_stat_statements` e uma extensao por banco; o banco
+administrativo `postgres` nao serve para esse coletor. O papel de monitoramento
+mantem `search_path=pg_catalog, public`: o segundo schema e necessario para a
+funcao da extensao, sem ampliar privilegios. Ele tambem herda `pg_monitor`,
+com `pg_read_all_stats` concedido explicitamente para ler os `queryid` de todas
+as consultas sem conceder escrita ou superusuario. As metricas de
 `pg_settings` e o coletor WAL ficam desligados: o primeiro e configuracao
 quase estatica que consome series; o segundo exigiria privilegios alem de
 `pg_monitor`. A selecao canônica no PromQL e

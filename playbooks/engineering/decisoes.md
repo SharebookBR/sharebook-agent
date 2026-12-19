@@ -7,7 +7,7 @@ Escolhas de backend, frontend, banco e segurança de API, com o motivo. Consulta
 ---
 
 ## 2026-12-19 — Um único Grafana Alloy no host para coleta local
-- **Status:** vigente; expansão gradual ainda não executada.
+- **Status:** vigente; coleta de Postgres e `pg_stat_statements` implantadas.
 - **Decisão:** manter uma única instância de Grafana Alloy na VPS como coletor local de observabilidade. Ela coleta logs de containers quando essa é a fronteira adequada e, quando a coleta de banco for implantada, as métricas internas do Postgres. A API preserva logs e métricas estruturados por OTLP direto para o Grafana Cloud. O Grafana Cloud (Loki e Prometheus/Mimir) continua sendo a fonte de verdade histórica e de consulta; Alloy é o agente de coleta e envio local, não a fonte de dados.
 - **Por quê:** a VPS é deliberadamente enxuta. Dois ou mais coletores repetiriam processos, imagens, volumes de posições, credenciais e manutenção sem acrescentar redundância útil. Ao mesmo tempo, forçar os logs estruturados da API a passarem por Alloy não poupa processo e exigiria serializar, reler e reconstruir `ClientIp`, `UserAgent` e demais campos. Cada caminho fica com a fronteira que o justifica: aplicação produz e envia sua própria telemetria; Alloy observa o host e o Postgres; Grafana Cloud conserva e consulta.
 - **Descartado:** criar um Alloy exclusivo para o Postgres ou manter coletores paralelos por serviço; migrar os logs da API para Alloy apenas por padronização. Reabrir a última hipótese somente se houver benefício comprovado que compense a perda de simplicidade e o risco de paridade. A API não deve coletar métricas do banco.

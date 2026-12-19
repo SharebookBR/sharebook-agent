@@ -52,9 +52,17 @@ prometheus.exporter.postgres "sharebook" {
     "stat_checkpointer",
     "stat_database",
     "stat_progress_vacuum",
+    "stat_statements",
     "stat_user_tables",
     "statio_user_tables",
   ]
+
+  // Query IDs make statement metrics distinct. The query text is removed before
+  // remote_write below, so it never becomes a Grafana label.
+  stat_statements {
+    include_query = true
+    limit         = 100
+  }
 }
 
 discovery.relabel "sharebook_postgres" {
@@ -68,9 +76,20 @@ discovery.relabel "sharebook_postgres" {
 
 prometheus.scrape "sharebook_postgres" {
   targets         = discovery.relabel.sharebook_postgres.output
-  forward_to      = [prometheus.remote_write.grafana.receiver]
+  forward_to      = [prometheus.relabel.sharebook_postgres_sanitize.receiver]
   job_name        = "sharebook-postgres"
   scrape_interval = "30s"
+}
+
+prometheus.relabel "sharebook_postgres_sanitize" {
+  forward_to = [prometheus.remote_write.grafana.receiver]
+
+  // `stat_statements` needs include_query to receive queryid. Do not export
+  // the SQL text itself as a metric label.
+  rule {
+    action = "labeldrop"
+    regex  = "query"
+  }
 }
 
 prometheus.remote_write "grafana" {
