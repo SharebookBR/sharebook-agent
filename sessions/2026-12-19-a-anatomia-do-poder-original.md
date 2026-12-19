@@ -7,11 +7,11 @@ runtime = "Claude Code web"
 skills_used = ["escrever-livros"]
 skills_missed = []
 skills_updated = ["escrever-livros"]
-facts_changed = ["A Anatomia do Poder (subtítulo 'Se você não joga, alguém joga com você.') virou o quinto Original de Sociedade & Mundo: 24 Princípios em quatro partes, voz-molde de Robert Greene com homenagem simples na Nota editorial, PDF v3 de 132 páginas (13.438.727 bytes, sha256 f965aa76…5e7) com capa e 12 pranchas, aprovado pelo Raffa em 2026-12-19; publicação pelo OpenClaw pendente no momento do registro", "Os casos de Fouché (Princípio 10) e Lutero (Princípio 17) foram trocados por Walsingham e Nader contra a GM depois da crítica de originalidade"]
-open_loops = ["Publicação pelo OpenClaw ainda não confirmada: faltam ID, slug, URL e validação do download público; atualizar a fila e este registro depois", "O plan-set continua sem campo de subtítulo: o catálogo leva só o título", "Cerca de 70 passagens foram corrigidas pelo fact-check, mas alguns fatos ficaram só em enciclopédia (marcados nas Fontes); o Raffa não leu o PDF inteiro", "A prancha 1 tem numerais e linhas de chamada, aprovada como exceção"]
+facts_changed = ["A Anatomia do Poder (subtítulo 'Se você não joga, alguém joga com você.') virou o quinto Original de Sociedade & Mundo: 24 Princípios em quatro partes, voz-molde de Robert Greene com homenagem simples na Nota editorial, PDF v3 de 132 páginas (13.438.727 bytes, sha256 f965aa76…5e7) com capa e 12 pranchas, aprovado pelo Raffa em 2026-12-19 e publicado pelo OpenClaw no mesmo dia (ID 1936, slug a-anatomia-do-poder), validado pelo download público: 132 páginas, 13.438.727 bytes, sha256 f965aa76…5e7, categoria Sociedade & Mundo, sinopse de 3 parágrafos", "Os casos de Fouché (Princípio 10) e Lutero (Princípio 17) foram trocados por Walsingham e Nader contra a GM depois da crítica de originalidade"]
+open_loops = ["O plan-set continua sem campo de subtítulo: o catálogo leva só o título", "Cerca de 70 passagens foram corrigidas pelo fact-check, mas alguns fatos ficaram só em enciclopédia (marcados nas Fontes); o Raffa não leu o PDF inteiro", "A prancha 1 tem numerais e linhas de chamada, aprovada como exceção"]
 durable_candidates = ["Voz-molde de autor de manual: copiar o molde, nunca o conteúdo; exagerar a regra, não o narrador; rótulos próprios e casos próprios", "Mapa de formas do método por capítulo e proibição de aberturas repetidas para derrubar a receita visível", "Nunca inventar citação: epígrafe só conferida em fonte aberta, registrada com URL, no máximo duas por autor", "Pranchas: vermelho só com função narrativa, sem texto, uma metáfora por prancha, variar câmera e época, prompts em um único bloco, não refazer artes aprovadas", "Subtítulo e título: pedir 'mais maldade' gera opções melhores que as que descrevem o conteúdo"]
 supersedes = []
-evidence = ["sharebook-ebook-importer/originals/a-anatomia-do-poder/", "sharebook-ebook-importer commit 68d79dc (PDF v3, pranchas e fila)", "sharebook-agent/playbooks/importers/escrever-livros/PLAYBOOK.md"]
+evidence = ["https://www.sharebook.com.br/livros/a-anatomia-do-poder (ID 1936)", "sharebook-ebook-importer/originals/a-anatomia-do-poder/", "sharebook-ebook-importer commit 68d79dc (PDF v3, pranchas e fila)", "sharebook-agent/playbooks/importers/escrever-livros/PLAYBOOK.md"]
 +++
 
 # A Anatomia do Poder: voz de Robert Greene, 24 Princípios e PDF de 132 páginas
@@ -53,4 +53,5 @@ Claude Sonnet 5.5 no Claude Code web, repos `sharebook-agent` e `sharebook-ebook
 - Nove agentes caíram no limite de 5 horas e não salvaram nada: retomei por `SendMessage`.
 - Cinco pranchas seguidas ficaram até o século XVI: o Raffa apontou, passei a registrar a época e variar.
 - Minhas versões "ousadas" do aquecimento tinham narrador de colunista: a lição virou regra.
+- O OpenClaw publicou e validou na primeira tentativa (ID 1936), com dry-run e publicação uma vez cada, sem backup, tags, ACL nem versionamento.
 - Inventei uma citação atribuída a Truman e uma epígrafe no aquecimento: descartadas, regra de nunca inventar.
