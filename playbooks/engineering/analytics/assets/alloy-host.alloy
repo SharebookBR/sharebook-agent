@@ -1,0 +1,85 @@
+// Secret-free Grafana Alloy configuration for the Sharebook host.
+// Credentials and database coordinates are supplied by the 0600 environment file.
+
+discovery.docker "frontend" {
+  host = "unix:///var/run/docker.sock"
+}
+
+discovery.relabel "frontend" {
+  targets = discovery.docker.frontend.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/sharebook-frontend"
+    action        = "keep"
+  }
+}
+
+loki.source.docker "frontend" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.relabel.frontend.output
+  forward_to = [loki.write.grafana.receiver]
+
+  labels = {
+    service_name           = sys.env("ALLOY_SERVICE_NAME"),
+    deployment_environment = "production",
+  }
+}
+
+loki.write "grafana" {
+  endpoint {
+    url = sys.env("GRAFANA_CLOUD_LOGS_LOKI_URL") + "/loki/api/v1/push"
+
+    basic_auth {
+      username = sys.env("GRAFANA_CLOUD_LOGS_WRITE_USER")
+      password = sys.env("GRAFANA_CLOUD_LOGS_WRITE_TOKEN")
+    }
+  }
+}
+
+prometheus.exporter.postgres "sharebook" {
+  data_source_names = [
+    "postgresql://" + sys.env("ALLOY_POSTGRES_USER") + ":" + encoding.url_encode(sys.env("ALLOY_POSTGRES_PASSWORD")) + "@" + sys.env("ALLOY_POSTGRES_HOST") + ":5432/" + sys.env("ALLOY_POSTGRES_DATABASE") + "?sslmode=disable",
+  ]
+
+  // pg_settings is high-cardinality, mostly static configuration detail.
+  disable_settings_metrics = true
+
+  enabled_collectors = [
+    "database",
+    "locks",
+    "stat_bgwriter",
+    "stat_checkpointer",
+    "stat_database",
+    "stat_progress_vacuum",
+    "stat_user_tables",
+    "statio_user_tables",
+  ]
+}
+
+discovery.relabel "sharebook_postgres" {
+  targets = prometheus.exporter.postgres.sharebook.targets
+
+  rule {
+    target_label = "service_name"
+    replacement  = "sharebook-postgres"
+  }
+}
+
+prometheus.scrape "sharebook_postgres" {
+  targets         = discovery.relabel.sharebook_postgres.output
+  forward_to      = [prometheus.remote_write.grafana.receiver]
+  job_name        = "sharebook-postgres"
+  scrape_interval = "30s"
+}
+
+prometheus.remote_write "grafana" {
+  endpoint {
+    url = sys.env("GRAFANA_CLOUD_PROM_REMOTE_WRITE_URL")
+
+    basic_auth {
+      username = sys.env("GRAFANA_CLOUD_PROM_USER")
+      password = sys.env("GRAFANA_CLOUD_PROM_WRITE_TOKEN")
+    }
+  }
+}

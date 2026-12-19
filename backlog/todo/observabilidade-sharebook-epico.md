@@ -280,12 +280,13 @@ O Alloy ja coleta o log do `sharebook-frontend` (config versionada em `playbooks
 
 ### M7 - Alloy fase 3: metricas de container, host e Postgres
 
-Status: nao iniciado. Depende de M6 e da pergunta "o Postgres estava sem CPU as 03:26?", que hoje **nao tem resposta** porque nao existe serie historica de CPU, memoria, swap e conexoes (o incidente de 2026-11-12 e o teste de carga de 2026-11-13 mostraram esse buraco).
+Status: parcialmente concluido em 2026-12-19.
 
-- Avaliar, na versao instalada do Alloy, os componentes de metricas de container, do host e do Postgres; confirmar o que o `coolify-sentinel` ja coleta antes de duplicar.
-- Respeitar o limite de series ativas do plano Free (10 mil; uso medido em 3.600 em 2026-11-14) e a cardinalidade (nada de rotulo por id de container ou por requisicao).
-- Entregar ao menos: CPU e memoria por container, swap e I/O de swap do host, conexoes ativas do Postgres.
-- Validacao: dashboard minimo (M1) mostra CPU, memoria, swap e conexoes das ultimas 24 h; um teste de carga futuro tem serie para correlacionar.
+- O unico Alloy da VPS agora coleta o Postgres 17 a cada 30 s e envia ao Prometheus/Mimir pelo mesmo token de metricas OTLP ja usado pela API. O papel `sharebook_metrics` tem `pg_monitor`, limite de 3 conexoes e nenhum privilegio de escrita.
+- Entraram conexoes, locks, transacoes, blocos/cache, tamanho do banco, tabelas, vacuum, bgwriter e checkpointer. O seletor estavel e `service_name="sharebook-postgres"`; nao ha rótulo de ID de container nem por requisicao.
+- Validacao inicial: `pg_database_size_bytes`, `pg_locks_count` e `pg_exporter_last_scrape_error=0` chegaram ao Mimir. `pg_settings` foi desligado por ser configuracao quase estatica e o coletor WAL por exigir privilegio alem de `pg_monitor`. `pg_stat_statements` continua fora desta fase.
+- Falta avaliar metricas de CPU/memoria por container, swap/I/O de swap do host e o que o `coolify-sentinel` ja fornece, sem duplicar series. A pergunta "o Postgres estava sem CPU as 03:26?" ainda nao esta respondida por historico do Grafana.
+- Proxima validacao: a futura aba Banco deve mostrar conexoes, locks, cache hit e tamanho nas ultimas 24 h; um teste de carga futuro precisa permitir correlacao com essas series.
 
 ## Criterios de sucesso
 

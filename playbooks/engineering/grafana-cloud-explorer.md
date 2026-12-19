@@ -43,15 +43,21 @@ do stdout. Reabrir essa escolha apenas com beneficio concreto e paridade validad
 
 Desde 2026-11-14, Alloy e o unico coletor do frontend. A configuracao sem
 segredo esta versionada em
-`playbooks/engineering/analytics/assets/alloy-frontend.alloy`; os valores
+`playbooks/engineering/analytics/assets/alloy-host.alloy`; os valores
 ficam exclusivamente em `/opt/sharebook-frontend-alloy/alloy.env` (0600) no
 host. O container usa imagem por digest, rootfs somente leitura,
 `cap-drop=ALL`, `no-new-privileges`, tmpfs restrito e diretorio persistente de
 posicoes.
 
-Quando a configuracao deixar de ser exclusiva do frontend, promover o asset para
-`alloy-host.alloy` e atualizar todas as referencias no mesmo commit. Nao renomear
-antes: o nome atual descreve corretamente o estado implantado.
+O mesmo processo coleta os logs do frontend e as metricas internas do Postgres.
+O exporter usa o papel `sharebook_metrics`, com `pg_monitor`, e envia ao
+Prometheus/Mimir a cada 30 s. Nao habilita `stat_statements`; essa decisao exige
+uma janela separada para alterar a configuracao do Postgres. As metricas de
+`pg_settings` e o coletor WAL ficam desligados: o primeiro e configuracao
+quase estatica que consome series; o segundo exigiria privilegios alem de
+`pg_monitor`. A selecao canônica no PromQL e
+`service_name="sharebook-postgres"`; nao depender do nome aleatorio do
+container ou do `job` legado do exporter.
 
 Consultar com:
 
@@ -92,6 +98,8 @@ Variaveis canonicas no `.env`:
 - `GRAFANA_CLOUD_PROM_READ_TOKEN_NAME`
 - `GRAFANA_CLOUD_PROM_READ_TOKEN`
 - `GRAFANA_CLOUD_PROM_USER`
+- `GRAFANA_CLOUD_PROM_REMOTE_WRITE_URL`
+- `ALLOY_POSTGRES_MONITOR_PASSWORD`
 - `GRAFANA_CLOUD_LOGS_OTLP_ENDPOINT`
 - `GRAFANA_CLOUD_LOGS_OTLP_INSTANCE_ID`
 - `GRAFANA_CLOUD_LOGS_OTLP_TOKEN`
@@ -100,6 +108,10 @@ Variaveis canonicas no `.env`:
 - `GRAFANA_CLOUD_LOGS_READ_TOKEN`
 
 Inventario seguro: listar somente nomes de variaveis. Para valores, carregar em memoria dentro do script e nunca ecoar.
+
+O token de escrita Prometheus atual e o mesmo usado pela API para exportacao de
+metricas OTLP. No arquivo de ambiente do Alloy ele recebe o nome
+`GRAFANA_CLOUD_PROM_WRITE_TOKEN`; nao criar uma segunda credencial sem motivo.
 
 ## OTLP write vs Loki read
 
@@ -151,6 +163,41 @@ Se o log aparece na ampla mas nao na primeira, o problema e label/mapeamento de 
 Cuidado: o sink Serilog pode falhar silenciosamente se endpoint ou credencial estiverem errados. Container saudavel nao prova envio de log.
 
 ## PromQL util
+
+Postgres — conexoes ativas:
+
+```promql
+sum(pg_stat_database_numbackends{service_name="sharebook-postgres"})
+```
+
+Postgres — locks em curso:
+
+```promql
+sum(pg_locks_count{service_name="sharebook-postgres"})
+```
+
+Postgres — tamanho do banco:
+
+```promql
+sum(pg_database_size_bytes{service_name="sharebook-postgres"})
+```
+
+Postgres — cache hit em cinco minutos:
+
+```promql
+100 * sum(rate(pg_stat_database_blks_hit{service_name="sharebook-postgres"}[5m]))
+/ clamp_min(
+  sum(rate(pg_stat_database_blks_hit{service_name="sharebook-postgres"}[5m]))
+  + sum(rate(pg_stat_database_blks_read{service_name="sharebook-postgres"}[5m])),
+  1
+)
+```
+
+Postgres — o exporter esta conseguindo coletar:
+
+```promql
+pg_exporter_last_scrape_error{service_name="sharebook-postgres"}
+```
 
 Allocation rate:
 
