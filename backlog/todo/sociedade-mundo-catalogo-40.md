@@ -173,6 +173,6 @@ rota de tradução antes de qualquer trabalho de manuscrito ou capa.
 - Validar depois o total de 40 obras disponíveis e a descoberta pública da
   categoria, sem duplicar obras já disponíveis em outros ramos.
 
-## Próximo: *A Anatomia do Poder* (item 19, último Original da source)
+## Feito: *A Anatomia do Poder* (item 19, último Original da source) — 2026-12-19
 
-Proposta de Claude em 2026-12-17: voz de **Milton Santos** (*Por uma outra globalização*: a "tirania do dinheiro e da informação" como poder sem voto), a testar com o aquecimento de três capítulos antes de decidir; alternativas Raymundo Faoro (*Os Donos do Poder*) e Darcy Ribeiro. Risco principal: cair em teoria da conspiração de elites ocultas; o livro mostra **mecanismos** (dinheiro, informação, regras técnicas, agenda) com fatos verificados. Seguir a ordem de trabalho do kit do *Planeta* no playbook `escrever-livros`.
+Escrito com voz-molde de Robert Greene (a candidata Milton Santos foi trocada pela escolha do Raffa): 24 Princípios em quatro partes, subtítulo *Se você não joga, alguém joga com você.*, PDF v3 de 132 páginas com capa e 12 pranchas, sinopse do Raffa. Pronto para publicar pelo OpenClaw (queue `waiting_editorial`, notas na fila). **Com ele, os cinco Originals da source `sociedade_mundo_2026` estão escritos** (Nós Contra Eles, Quem Pensa por Você?, O Mundo Depois do Trabalho, O Planeta Não É de Todos, A Anatomia do Poder). Lições no playbook `escrever-livros`.
