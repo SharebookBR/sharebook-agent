@@ -14,10 +14,11 @@ metricas historicas. Alloy apenas coleta, transforma quando necessario e envia.
 Aplicacoes produzem telemetria; elas nao assumem a responsabilidade de coletar o
 estado do Postgres.
 
-**Estado de transicao:** o Alloy hoje coleta apenas os logs do frontend; os logs
-estruturados da API ainda seguem por OTLP direto. A migracao da API para Alloy e
-uma etapa futura e exige paridade comprovada de `ClientIp`, `UserAgent`, campos
-estruturados e ausencia de perda/duplicacao antes de desligar o caminho atual.
+**Fronteira deliberada:** Alloy hoje coleta os logs do frontend e sera usado para
+as metricas internas do Postgres. A API envia seus logs estruturados e metricas
+por OTLP direto e permanece assim: passar seus logs pelo Alloy nao economiza um
+processo e exigiria reconstruir `ClientIp`, `UserAgent` e demais campos a partir
+do stdout. Reabrir essa escolha apenas com beneficio concreto e paridade validada.
 
 ## Use quando
 
