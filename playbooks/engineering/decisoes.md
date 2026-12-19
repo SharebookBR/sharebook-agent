@@ -6,6 +6,13 @@ Escolhas de backend, frontend, banco e segurança de API, com o motivo. Consulta
 
 ---
 
+## 2026-12-19 — Um único Grafana Alloy no host para coleta local
+- **Status:** vigente; coleta de Postgres e `pg_stat_statements` implantadas.
+- **Decisão:** manter uma única instância de Grafana Alloy na VPS como coletor local de observabilidade. Ela coleta logs de containers quando essa é a fronteira adequada e, quando a coleta de banco for implantada, as métricas internas do Postgres. A API preserva logs e métricas estruturados por OTLP direto para o Grafana Cloud. O Grafana Cloud (Loki e Prometheus/Mimir) continua sendo a fonte de verdade histórica e de consulta; Alloy é o agente de coleta e envio local, não a fonte de dados.
+- **Por quê:** a VPS é deliberadamente enxuta. Dois ou mais coletores repetiriam processos, imagens, volumes de posições, credenciais e manutenção sem acrescentar redundância útil. Ao mesmo tempo, forçar os logs estruturados da API a passarem por Alloy não poupa processo e exigiria serializar, reler e reconstruir `ClientIp`, `UserAgent` e demais campos. Cada caminho fica com a fronteira que o justifica: aplicação produz e envia sua própria telemetria; Alloy observa o host e o Postgres; Grafana Cloud conserva e consulta.
+- **Descartado:** criar um Alloy exclusivo para o Postgres ou manter coletores paralelos por serviço; migrar os logs da API para Alloy apenas por padronização. Reabrir a última hipótese somente se houver benefício comprovado que compense a perda de simplicidade e o risco de paridade. A API não deve coletar métricas do banco.
+- **Fonte:** `grafana-cloud-explorer.md` (contrato operacional), `../infra/arquitetura-sharebook.md` (topologia e orçamento da VPS) e a discussão de arquitetura de 2026-12-19.
+
 ## 2026-12-10 — Proteção contra automação: rate limit nativo e reCAPTCHA real
 - **Status:** vigente. Backend na master (merge `acf140d`).
 - **Decisão:** rate limit nativo do ASP.NET (`AddRateLimiter`, janela fixa) nos endpoints críticos, particionado por IP para anônimo e por usuário para autenticado. Limites padrão: cadastro 10 por hora, login 20 em 15 min, esqueci a senha 5 por hora, fale conosco 3 por hora (por IP); criar livro 10 por dia e cancelar 20 por hora (por usuário). Respostas 429 com `Retry-After`, e log em `Api.RateLimit`. Em paralelo, o `RecaptchaService` passou a validar no `siteverify` do Google.

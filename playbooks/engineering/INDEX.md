@@ -9,7 +9,7 @@ Conhecimento de frontend, backend, banco, analytics, observabilidade, logs, erro
 - `./tag-manager/PLAYBOOK.md` — Tags do catálogo: modelo de dados, motor mecânico, vocabulário, scripts de backfill/refinamento/verificação e endpoints.
 - `./postgres-ro/PLAYBOOK.md` — Consultas SQL seguras, exploração de dados e limpeza transacional de usuários de teste (`scripts/cleanup_test_users.py`).
 - `./postgres-slow-query-analysis/PLAYBOOK.md` — Diagnóstico e otimização de performance no banco.
-- `./analytics/PLAYBOOK.md` — GA4, GSC, SEO, Business Intelligence, Grafana/Loki, scripts de métricas/dashboards e a config versionada do Grafana Alloy do frontend (`assets/alloy-frontend.alloy`).
+- `./analytics/PLAYBOOK.md` — GA4, GSC, SEO, Business Intelligence, Grafana/Loki, scripts de métricas/dashboards e a config versionada do único Grafana Alloy do host (`assets/alloy-host.alloy`).
 - `./search-console-explorer/PLAYBOOK.md` — investigação ad hoc de aquisição orgânica, comparação de períodos e oportunidades de SEO no GSC.
 - `./grafana-cloud-explorer.md` — Grafana Cloud como superfície única de investigação: Prometheus/Mimir, Loki, Grafana Alloy (coletor do frontend), OTLP, métricas, logs, PromQL, LogQL, GC, active series, cardinalidade, `ClientIp`, `UserAgent` e saúde da API.
 

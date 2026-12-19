@@ -1,0 +1,149 @@
+diff --git a/packages/acp-core/src/types.ts b/packages/acp-core/src/types.ts
+index 971c0fbd..cf54ccf1 100644
+--- a/packages/acp-core/src/types.ts
++++ b/packages/acp-core/src/types.ts
+@@ -34,6 +34,7 @@ export type AcpServerOptions = {
+   gatewayUrl?: string;
+   gatewayToken?: string;
+   gatewayPassword?: string;
++  gatewayScopes?: string[];
+   defaultSessionKey?: string;
+   defaultSessionLabel?: string;
+   requireExistingSession?: boolean;
+diff --git a/src/acp/server.startup.test.ts b/src/acp/server.startup.test.ts
+index 7a91625e..39cfde44 100644
+--- a/src/acp/server.startup.test.ts
++++ b/src/acp/server.startup.test.ts
+@@ -21,6 +21,7 @@ type GatewayClientOptions = GatewayClientCallbacks &
+   GatewayClientAuth & {
+     caps?: string[];
+     url?: string;
++    scopes?: string[];
+   };
+ type MockAcpStream = {
+   writable: WritableStream<unknown>;
+@@ -356,6 +357,23 @@ describe("serveAcpGateway startup", () => {
+     }
+   });
+ 
++  it("uses explicitly requested paired-device scopes", async () => {
++    const { signalHandlers, onceSpy } = captureProcessSignalHandlers();
++
++    try {
++      const servePromise = serveAcpGateway({
++        gatewayScopes: ["operator.read", "operator.write"],
++      });
++      await emitHelloAndWaitForAgentSideConnection();
++
++      expect(mockState.gatewayOptions[0]?.scopes).toEqual(["operator.read", "operator.write"]);
++
++      await stopServeWithSigint(signalHandlers, servePromise);
++    } finally {
++      onceSpy.mockRestore();
++    }
++  });
++
+   it("subscribes the Gateway client to run-scoped tool events", async () => {
+     const { signalHandlers, onceSpy } = captureProcessSignalHandlers();
+ 
+diff --git a/src/acp/server.ts b/src/acp/server.ts
+index f1f1d43d..89a38d28 100644
+--- a/src/acp/server.ts
++++ b/src/acp/server.ts
+@@ -99,6 +99,7 @@ export async function serveAcpGateway(opts: AcpServerOptions = {}): Promise<void
+     clientVersion: "acp",
+     mode: GATEWAY_CLIENT_MODES.CLI,
+     caps: [GATEWAY_CLIENT_CAPS.TOOL_EVENTS],
++    scopes: opts.gatewayScopes,
+     onEvent: (evt) => {
+       if (stopped) {
+         return;
+diff --git a/src/cli/acp-cli.option-collisions.test.ts b/src/cli/acp-cli.option-collisions.test.ts
+index aeb3da57..b767f529 100644
+--- a/src/cli/acp-cli.option-collisions.test.ts
++++ b/src/cli/acp-cli.option-collisions.test.ts
+@@ -13,6 +13,7 @@ type AcpGatewayOptions = {
+   gatewayPassword?: string;
+   gatewayToken?: string;
+   prefixCwd?: boolean;
++  gatewayScopes?: string[];
+ };
+ 
+ const mocks = vi.hoisted(() => ({
+@@ -111,6 +112,16 @@ describe("acp cli option collisions", () => {
+     expect(gatewayOptions?.prefixCwd).toBe(true);
+   });
+ 
++  it("forwards an explicit, narrow device scope request to the ACP bridge", async () => {
++    await parseAcp(["--scopes", "operator.read,operator.write"]);
++
++    expect(serveAcpGateway).toHaveBeenCalledTimes(1);
++    const gatewayOptions = requireFirstMockArg(serveAcpGateway) as {
++      gatewayScopes?: string[];
++    };
++    expect(gatewayOptions?.gatewayScopes).toEqual(["operator.read", "operator.write"]);
++  });
++
+   it("loads gateway token/password from files", async () => {
+     await withTempSecretFiles(
+       "openclaw-acp-cli-",
+diff --git a/src/cli/acp-cli.ts b/src/cli/acp-cli.ts
+index cb09af51..b33b2f2c 100644
+--- a/src/cli/acp-cli.ts
++++ b/src/cli/acp-cli.ts
+@@ -9,6 +9,7 @@ import { formatErrorMessage } from "../infra/errors.js";
+ import { defaultRuntime } from "../runtime.js";
+ import { inheritOptionFromParent } from "./command-options.js";
+ import { resolveGatewayAuthOptions } from "./gateway-secret-options.js";
++import { normalizeOperatorScopeList } from "../gateway/operator-scopes.js";
+ 
+ export function registerAcpCli(program: Command) {
+   const acp = program.command("acp").description("Run an ACP bridge backed by the Gateway");
+@@ -19,6 +20,10 @@ export function registerAcpCli(program: Command) {
+     .option("--token-file <path>", "Read gateway token from file")
+     .option("--password <password>", "Gateway password (if required)")
+     .option("--password-file <path>", "Read gateway password from file")
++    .option(
++      "--scopes <scope-list>",
++      "Comma-separated operator scopes to request for the paired device",
++    )
+     .option("--session <key>", "Default session key (e.g. agent:main:main)")
+     .option("--session-label <label>", "Default session label to resolve")
+     .option("--require-existing", "Fail if the session key/label does not exist", false)
+@@ -33,6 +38,7 @@ export function registerAcpCli(program: Command) {
+     .action(async (opts) => {
+       try {
+         const { gatewayToken, gatewayPassword } = resolveGatewayAuthOptions(opts);
++        const gatewayScopes = parseGatewayScopes(opts.scopes as string | undefined);
+         const provenanceMode = normalizeAcpProvenanceMode(opts.provenance as string | undefined);
+         if (opts.provenance && !provenanceMode) {
+           throw new Error('Invalid --provenance. Use "off", "meta", or "meta+receipt".');
+@@ -41,6 +47,7 @@ export function registerAcpCli(program: Command) {
+           gatewayUrl: opts.url as string | undefined,
+           gatewayToken,
+           gatewayPassword,
++          gatewayScopes,
+           defaultSessionKey: opts.session as string | undefined,
+           defaultSessionLabel: opts.sessionLabel as string | undefined,
+           requireExistingSession: Boolean(opts.requireExisting),
+@@ -79,3 +86,20 @@ export function registerAcpCli(program: Command) {
+       }
+     });
+ }
++
++function parseGatewayScopes(value: string | undefined): string[] | undefined {
++  if (value === undefined) {
++    return undefined;
++  }
++  const requested = value
++    .split(",")
++    .map((scope) => scope.trim())
++    .filter(Boolean);
++  const normalized = normalizeOperatorScopeList(requested);
++  if (requested.length === 0 || normalized?.length !== requested.length) {
++    throw new Error(
++      "Invalid --scopes. Use a non-empty comma-separated list of known operator scopes.",
++    );
++  }
++  return normalized;
++}
