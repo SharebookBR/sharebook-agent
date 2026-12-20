@@ -14,6 +14,12 @@ Não esperar alguém tropeçar semanas depois pra descobrir que algo sobreviveu 
 4. **Auto-deploy (webhook GitHub → Coolify) enfileirando sozinho**, não só a aparência de "Connected"/"Running" na UI. Testar com um commit trivial e push real, e conferir `application_deployment_queues` recebendo o job sem intervenção manual. Ver "GitHub App source quebra silenciosa" abaixo — achado em 19/09/2026, depois de a caixa já estar rodando há mais de um mês.
 5. **Certificados Let's Encrypt válidos** (copiar `acme.json`, não deixar o Traefik reemitir — risco de rate limit).
 6. **Crontab e scripts de `/usr/local/bin/` migrados**, não só os containers.
+7. **Observabilidade do host refeita antes do corte:** restaurar com segurança
+   `/opt/sharebook-frontend-alloy/alloy.env` (0600), copiar a configuração e o
+   instalador versionados do Alloy, executar
+   `playbooks/engineering/analytics/scripts/deploy_alloy_host.sh` e provar no
+   Mimir os jobs `sharebook-vps` e `sharebook-containers`. O Alloy é único e
+   privilegiado para cAdvisor; não substituir por exporters avulsos na pressa.
 
 ## DNS na VPS HostGator — três camadas independentes
 

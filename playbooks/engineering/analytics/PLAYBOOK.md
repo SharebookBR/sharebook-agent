@@ -328,7 +328,8 @@ Todos em `playbooks/engineering/analytics/scripts/`. Preferir scripts existentes
 
 ## Assets
 
-- `assets/alloy-host.alloy` — configuração versionada (sem segredos) do único Grafana Alloy da VPS: coleta os logs `ssr_access`/`ssr_overloaded` do `sharebook-frontend` para o Loki e as métricas internas do Postgres para Prometheus/Mimir. Substituiu o shipper Python `ship_docker_logs_to_otlp.py`, que perdeu 135 de 148 503 sob rajada. Operação, consultas e segredos (`/opt/sharebook-frontend-alloy/alloy.env` no host) estão em [`../grafana-cloud-explorer.md`](../grafana-cloud-explorer.md).
+- `assets/alloy-host.alloy` — configuração versionada (sem segredos) do único Grafana Alloy da VPS: coleta os logs `ssr_access`/`ssr_overloaded` do `sharebook-frontend`, métricas internas do Postgres, métricas do host e de todos os containers para Grafana Cloud. O coletor usa privilégio deliberado para cAdvisor; a fronteira e a validação estão em [`../grafana-cloud-explorer.md`](../grafana-cloud-explorer.md).
+- `scripts/deploy_alloy_host.sh` — recria o Alloy único com os mounts exigidos para host/cAdvisor; é também a receita executável para uma VPS substituta. Segredos continuam apenas em `/opt/sharebook-frontend-alloy/alloy.env`.
 
 ---
 Para instalação de novos ambientes, consulte `sharebook-agent/playbooks/engineering/analytics/BOOTSTRAP.md`.

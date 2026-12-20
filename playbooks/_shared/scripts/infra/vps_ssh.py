@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import uuid
 from pathlib import Path
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -78,6 +79,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="Arquivo texto com um comando remoto por linha. Linhas vazias e comentários são ignorados.",
     )
     parser.add_argument(
+        "--upload",
+        action="append",
+        dest="uploads",
+        metavar="ARQUIVO_LOCAL:DESTINO_REMOTO",
+        help=(
+            "Envia um arquivo por SFTP com troca atômica no destino. "
+            "Pode ser informado várias vezes; preserva o modo do arquivo remoto existente."
+        ),
+    )
+    parser.add_argument(
         "--timeout",
         type=int,
         default=30,
@@ -106,6 +117,49 @@ def load_commands(args: argparse.Namespace) -> list[str]:
     return commands
 
 
+def load_uploads(args: argparse.Namespace) -> list[tuple[Path, str]]:
+    uploads: list[tuple[Path, str]] = []
+
+    for raw_upload in args.uploads or []:
+        if ":" not in raw_upload:
+            raise SystemExit(
+                "Formato inválido em --upload. Use ARQUIVO_LOCAL:DESTINO_REMOTO."
+            )
+
+        local_text, remote_path = raw_upload.split(":", 1)
+        local_path = Path(local_text)
+        if not local_path.is_file():
+            raise SystemExit(f"Arquivo local não encontrado: {local_path}")
+        if not remote_path.startswith("/"):
+            raise SystemExit("O destino de --upload deve ser um caminho absoluto no VPS.")
+
+        uploads.append((local_path, remote_path))
+
+    return uploads
+
+
+def upload_atomically(sftp: paramiko.SFTPClient, local_path: Path, remote_path: str) -> None:
+    try:
+        current_mode = sftp.stat(remote_path).st_mode & 0o777
+    except FileNotFoundError:
+        current_mode = 0o600
+
+    temp_path = f"{remote_path}.upload-{uuid.uuid4().hex}"
+    try:
+        sftp.put(str(local_path), temp_path)
+        sftp.chmod(temp_path, current_mode)
+        try:
+            sftp.posix_rename(temp_path, remote_path)
+        except OSError:
+            sftp.rename(temp_path, remote_path)
+    except Exception:
+        try:
+            sftp.remove(temp_path)
+        except OSError:
+            pass
+        raise
+
+
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
@@ -114,7 +168,10 @@ def main() -> int:
     if not env_path.exists():
         raise SystemExit(f"Arquivo .env não encontrado: {env_path}")
 
-    commands = load_commands(args)
+    commands = load_commands(args) if args.commands or args.script_file else []
+    uploads = load_uploads(args)
+    if not commands and not uploads:
+        raise SystemExit("Informe pelo menos um comando com --cmd, --script-file ou --upload.")
     user, host, port, password = parse_env(env_path, args.prefix)
 
     client = paramiko.SSHClient()
@@ -130,6 +187,12 @@ def main() -> int:
     )
 
     try:
+        if uploads:
+            with client.open_sftp() as sftp:
+                for local_path, remote_path in uploads:
+                    upload_atomically(sftp, local_path, remote_path)
+                    print(f"===== UPLOAD: {local_path.name} -> {remote_path} =====")
+
         for command in commands:
             print(f"===== CMD: {command} =====")
             stdin, stdout, stderr = client.exec_command(command, timeout=args.timeout)

@@ -57,7 +57,7 @@ O frontend usa `https://api.sharebook.com.br/api` também no bundle de produçã
 | Jobs | Não há container `Sharebook.Jobs`. O endpoint/serviço `JobExecutor` da API usa os repositórios EF do banco Sharebook, portanto usa `PostgresConnection`; o painel do importador usa adicionalmente `ImporterPostgresConnection` para seu banco isolado | `OperationsController`, `DatabaseConfiguration.cs`, `ImporterDashboardService.cs` |
 | Imagens | Capas em volume local: o único mount da API é `Images/Books` para `/app/wwwroot/Images/Books` | `docker inspect sharebook-api`, 2026-11-13 |
 | E-books | PDFs ficam no S3 de e-books e são servidos por URL pré-assinada; não ficam no volume de capas | `frontend.md`, script S3 compartilhado |
-| Observabilidade | Grafana Cloud é a fonte de verdade. Uma única instância de Alloy no host coleta os logs do frontend e as métricas internas do Postgres, poupando recursos da VPS. A API preserva métricas e logs estruturados por OTLP direto; migrá-los para Alloy não traz economia de processo e degradaria a fronteira de dados sem benefício comprovado. | `../engineering/decisoes.md`, `grafana-cloud-explorer.md`, `../engineering/analytics/assets/alloy-host.alloy` |
+| Observabilidade | Grafana Cloud é a fonte de verdade. Uma única instância de Alloy no host coleta logs do frontend, métricas internas do Postgres, host e todos os containers. Para cAdvisor ela roda em modo privilegiado, decisão explícita de 2026-12-20; a API preserva métricas e logs estruturados por OTLP direto. | `../engineering/decisoes.md`, `grafana-cloud-explorer.md`, `../engineering/analytics/assets/alloy-host.alloy` |
 | Erros | Rollbar recebe alertas; este runtime não tem leitura autenticada da conta | incidente 2026-11-12 |
 
 ## Caminho de uma página de livro

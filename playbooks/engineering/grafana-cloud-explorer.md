@@ -49,7 +49,11 @@ host. O container usa imagem por digest, rootfs somente leitura,
 `cap-drop=ALL`, `no-new-privileges`, tmpfs restrito e diretorio persistente de
 posicoes.
 
-O mesmo processo coleta os logs do frontend e as metricas internas do Postgres.
+O mesmo processo coleta os logs do frontend, as metricas internas do Postgres,
+as metricas do host e de todos os containers Docker. Para cumprir esta ultima
+parte, ele roda deliberadamente em modo `privileged` e recebe mounts do host
+somente leitura, alem do runtime Docker. Essa elevacao foi aprovada pelo Raffa
+em 2026-12-20; nao a replique por conveniencia em outro coletor.
 O exporter usa o papel `sharebook_metrics`, com `pg_monitor`, e envia ao
 Prometheus/Mimir a cada 30 s. O coletor `stat_statements` esta habilitado desde
 2026-12-19, depois da ativacao planejada de `pg_stat_statements` no Postgres.
@@ -92,6 +96,17 @@ risco ao Raffa em vez de decidir sozinho.
 Mudanca de variavel do Alloy (ex.: `ALLOY_SERVICE_NAME`) exige **recriar** o
 container: `docker restart` nao rele o arquivo de ambiente. Foi isso que deixou
 1h21 de logs de producao no rotulo de teste em 2026-11-13/14.
+
+### Reproducao em uma VPS nova
+
+Nao depender de memoria operacional. A configuracao sem segredo e o instalador
+estao versionados em `analytics/assets/alloy-host.alloy` e
+`analytics/scripts/deploy_alloy_host.sh`. Na migracao: restaurar `alloy.env`
+por canal seguro com modo `0600`, copiar esses dois arquivos para
+`/opt/sharebook-frontend-alloy/`, executar o instalador como root e validar no
+Mimir `up{job="sharebook-vps"}` e `up{job="sharebook-containers"}`. O
+container precisa continuar unico; nao criar node-exporter, cAdvisor ou um
+segundo Alloy como atalhos de migracao.
 
 Promtail chegou ao fim da vida em 2026-03-02; para novos coletores de log de
 Docker, usar Grafana Alloy.

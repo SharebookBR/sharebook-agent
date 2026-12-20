@@ -92,6 +92,96 @@ prometheus.relabel "sharebook_postgres_sanitize" {
   }
 }
 
+// Host metrics are collected by the existing Alloy process. The paths point to
+// read-only bind mounts of the VPS, not to the Alloy container's own namespace.
+// Keep the collector list deliberately small: this VPS is resource-constrained.
+prometheus.exporter.unix "host" {
+  procfs_path = "/host/proc"
+  // cAdvisor also reads the host cgroups at /sys, so the deployment binds the
+  // host path at that exact location (read-only).
+  sysfs_path  = "/sys"
+  rootfs_path = "/rootfs"
+
+  set_collectors = [
+    "cpu",
+    "diskstats",
+    "filesystem",
+    "loadavg",
+    "meminfo",
+    "netdev",
+    "vmstat",
+  ]
+}
+
+discovery.relabel "host" {
+  targets = prometheus.exporter.unix.host.targets
+
+  rule {
+    target_label = "service_name"
+    replacement  = "sharebook-vps"
+  }
+
+  rule {
+    target_label = "instance"
+    replacement  = "sharebook-vps"
+  }
+}
+
+prometheus.scrape "host" {
+  targets         = discovery.relabel.host.output
+  forward_to      = [prometheus.remote_write.grafana.receiver]
+  job_name        = "sharebook-vps"
+  scrape_interval = "30s"
+}
+
+// cAdvisor needs privileged access plus host runtime mounts when Alloy itself
+// runs in Docker. Do not add Docker labels or environment metadata: names are
+// enough for the operational table and bounded labels keep Mimir affordable.
+prometheus.exporter.cadvisor "containers" {
+  // Docker uses systemd cgroup v2 scopes on this VPS. Explicitly include its
+  // docker-*.scope hierarchy so CPU and memory are available for every
+  // container without opening collection to arbitrary host services.
+  docker_only                  = true
+  raw_cgroup_prefix_allowlist  = ["/system.slice/docker-"]
+  disable_root_cgroup_stats  = true
+  store_container_labels     = false
+  housekeeping_interval      = "30s"
+  max_housekeeping_interval  = "60s"
+  storage_duration           = "1m"
+  enabled_metrics            = ["cpu", "memory", "diskIO", "network", "oom_event"]
+}
+
+discovery.relabel "containers" {
+  targets = prometheus.exporter.cadvisor.containers.targets
+
+  rule {
+    target_label = "service_name"
+    replacement  = "sharebook-containers"
+  }
+
+  rule {
+    target_label = "instance"
+    replacement  = "sharebook-vps"
+  }
+}
+
+prometheus.relabel "containers_sanitize" {
+  forward_to = [prometheus.remote_write.grafana.receiver]
+
+  // IDs change on every recreation and image digests do not help the dashboard.
+  rule {
+    action = "labeldrop"
+    regex  = "id|image"
+  }
+}
+
+prometheus.scrape "containers" {
+  targets         = discovery.relabel.containers.output
+  forward_to      = [prometheus.relabel.containers_sanitize.receiver]
+  job_name        = "sharebook-containers"
+  scrape_interval = "30s"
+}
+
 prometheus.remote_write "grafana" {
   endpoint {
     url = sys.env("GRAFANA_CLOUD_PROM_REMOTE_WRITE_URL")
