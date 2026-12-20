@@ -170,6 +170,18 @@ Referências oficiais: [memória](https://docs.openclaw.ai/reference/memory-conf
 
 Referência oficial: [subagentes](https://docs.openclaw.ai/tools/subagents).
 
+### Canal ACP Dot ↔ Eco
+
+O canal colaborativo do Dot com o agente principal está documentado em
+[`acp-dot-collaboration.md`](./openclaw/acp-dot-collaboration.md). O material
+auxiliar deliberado desse fluxo fica em [`openclaw/patches/`](./openclaw/patches/):
+
+- [`acp-scoped-device-auth-2026.7.1.patch`](./openclaw/patches/acp-scoped-device-auth-2026.7.1.patch)
+- [`acp-setup-code-bootstrap-2026.7.1.patch`](./openclaw/patches/acp-setup-code-bootstrap-2026.7.1.patch)
+
+Esses arquivos são patches de cliente, não configuração nem mecanismo de Dream;
+preservar o setup code e os tokens fora do repositório.
+
 ## Automações e trabalho assíncrono
 
 - Na release estável `2026.7.1-2`, a CLI é `openclaw cron`. A documentação mais nova já chama o mesmo subsistema de `openclaw automations`; detectar pela ajuda da versão instalada em vez de presumir alias.

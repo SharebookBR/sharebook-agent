@@ -3,6 +3,34 @@
 Checkpoint oficial da consolidação de memória do projeto.
 
 ## Último dream
+- Data: `2026-12-20`
+- Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
+- Última memória absorvida: `sessions/2026-12-19-a-anatomia-do-poder-original.md`
+- Total de memórias lidas: `9 memórias episódicas novas desde o checkpoint de 2026-12-12`.
+
+### Consolidação produzida em 2026-12-20
+
+- O repositório foi sincronizado com `git fetch origin` e `git pull --ff-only origin master` antes de confiar no checkpoint. O caminho legado `skills/doctrine/harness-governance/SKILL.md` não existe; foram usados os artefatos canônicos em `playbooks/doctrine/harness-governance`, sem executar nem configurar mecanismos nativos de Dream do OpenClaw.
+- O relatório delimitou 9 memórias de 2026-12-13 a 2026-12-19. Os candidatos editoriais dos dois Originals já estavam consolidados em `playbooks/importers/escrever-livros`; não houve evidência de nova playbook, split, merge, arquivamento, poda, alteração em `AGENTS.md` ou mudança em `SOUL.md`. Candidatos operacionais isolados ficaram preservados para recorrência futura.
+- O Doctor abriu com 4 achados em `playbooks/runtime/openclaw`: `acp-dot-collaboration.md`, a pasta `patches` e os dois patches ACP. A investigação de conteúdo, referências e histórico classificou todos como artefatos deliberados; o playbook-base não tornava o vínculo observável. `playbooks/runtime/openclaw.md` foi documentado com o canal ACP e os dois patches. Nenhum artefato foi apagado.
+
+### Validação
+
+- `dream_report.py` executado na abertura com 9 memórias novas.
+- Doctor final limpo (`finding_count: 0`).
+- Suíte da governança aprovada com 32 testes e `git diff --check` limpo.
+- A memória episódica deste ciclo é `sessions/2026-12-20-dream-semanal-governanca.md`.
+
+### Open loops preservados
+
+- Continuam abertos os loops editoriais, de infraestrutura, memória dinâmica, telemetria Gmail/inbox placement, PDFs e validação em produção já listados nos ciclos anteriores: CLI de Originals e subtítulo/plan-set; fontes primárias e dados editoriais pendentes; degrau 3 de decisões e teste adversarial de descoberta; enxugamento do `AGENTS.md`; decisões pendentes por família; resposta comercial/operacional da HostGator; `memory_search`/`invalid_jwt`; PDFs intermediários antigos; validação em produção da temporada da Surpresa da Semana e acompanhamento da Home.
+- Comprar/enviar os 12 exemplares de *O Código Da Vinci* e publicar prestação de contas agregada depende de operação humana e dados privados.
+- Conferir estorno do pedido cancelado, enviar rastreio do exemplar substituto e reconferir o rastreio que apareceu inválido dependem de fatura, vendedor ou pessoa destinatária.
+- Traduzir, revisar, diagramar e publicar Drácula após QA editorial; triar Dorian Gray depois; e continuar respeitando duplicata por edição/tradução.
+- O Raffa não leu integralmente os manuscritos de *O Planeta Não É de Todos* e *A Anatomia do Poder*; seguem abertos a troca de PDF se houver frase falsa, verificação de fatos que ficaram só em enciclopédia e decisões editoriais futuras. A prancha 1 de *A Anatomia do Poder* permanece como exceção aprovada.
+- A entrega SMTP ao Gmail não tem telemetria de inbox placement; aceitação SMTP não prova chegada na caixa de entrada.
+
+## Último dream
 - Data: `2026-12-13`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
 - Última memória absorvida: `sessions/2026-12/2026-12-12-home-vitrines-checkpoint.md`
