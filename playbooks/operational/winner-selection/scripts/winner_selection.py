@@ -60,17 +60,27 @@ INTRO_NAME_RE = re.compile(
 INTRO_NAME_BROAD_RE = re.compile(
     r"(?i)\b(?:o\s+)?meu nome (?:é|e)\s+[^,.!\n]{1,80}"
 )
+INTRO_BARE_NAME_RE = re.compile(
+    r"(?i)\b(?:o\s+)?meu nome\s+"
+    r"[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
+    r"(?=\s*(?:[,.;!?\n]|e\s+(?:tenho|sou|estou|gosto|amo|queria|quero)\b))"
+)
 SOU_NAME_RE = re.compile(
     r"(?i)\bSou\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
     r"(?=\s*(?:,\s*(?:tenho|fui|estou|moro|gosto|amo|estudante)\b|"
     r"e\s+(?:tenho|fui|estou|moro|gosto|amo|sou)\b|tenho\b))"
 )
 SOU_ARTICLE_NAME_RE = re.compile(
-    r"(?i:\bsou\s+a\s+)[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
-    r"(?=\s*(?:[,.;!?\n]|\.{2,}|tenho\b|e\s+(?:tenho|sou|estou|gosto|amo)\b))"
+    r"(?i:\bsou\s+(?:o|a)\s+)[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
+    r"(?=\s*(?:[,.;!?\n]|\.{2,}|tenho\b|e\s+(?:tenho|sou|estou|gosto|amo|adoro)\b))"
 )
 ME_CHAMA_NAME_RE = re.compile(
-    r"(?i:\bme\s+chama[oo]\s+)[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
+    r"(?i:\b(?:pode\s+)?me\s+(?:chama[oo]\s*,?|chamar\s+de)\s+)"
+    r"[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
+    r"(?=\s*(?:[,.;!?\n]|e\s+(?:tenho|sou|estou|gosto|amo)\b))"
+)
+ME_CHAMO_NAME_RE = re.compile(
+    r"(?i:\bme\s+chamo\s*,?\s+)[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+[A-ZÀ-Ý][\wÀ-ÿ'’-]*){0,4}"
     r"(?=\s*(?:[,.;!?\n]|e\s+(?:tenho|sou|estou|gosto|amo)\b))"
 )
 CHAMO_NAME_RE = re.compile(
@@ -79,6 +89,10 @@ CHAMO_NAME_RE = re.compile(
 )
 SOU_LOWERCASE_NAME_RE = re.compile(
     r"\b[Ss]ou\s+[a-zà-ÿ'’-]{2,}(?:\s+[a-zà-ÿ'’-]{2,}){0,2}(?=\s*,)"
+)
+SOU_LOWERCASE_NAME_WITH_VERB_RE = re.compile(
+    r"\b[Ss]ou\s+[a-zà-ÿ'’-]{2,}(?:\s+[a-zà-ÿ'’-]{2,}){0,2}"
+    r"(?=\s+(?:tenho|sou|estou|moro|gosto|amo|adoro|queria|quero)\b)"
 )
 CALLED_NAME_RE = re.compile(
     r"(?i:\b(?:chamad[oa]s?|se chama)\s+)"
@@ -101,9 +115,28 @@ NAMED_LOCATION_RE = re.compile(
     r"(?!interior\b|zona\s+rural\b)[^,.()\n]{1,80}"
     r"(?:,\s*(?:no|na)\s+[^.()\n]{1,40})?"
 )
+RESIDENT_NAMED_LOCATION_RE = re.compile(
+    r"(?i)\b(?:morador|moradora|habitante)\s+de\s+"
+    r"[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|d[aeos]|e)){0,6}"
+    r"(?:\s+(?:AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO))?"
+)
 INTERIOR_NAMED_LOCATION_RE = re.compile(
-    r"(?i)\b(?:moro|resido|residente)\s+(?:em|no|na)\s+interior\s+de\s+"
+    r"(?i)\b(?:moro|resido|residente)\s+(?:em|no|na)\s+interior\s+d[eo]\s+"
     r"(?!(?:uma?\s+)?zona\s+rural\b)[^,.()\n]{1,80}"
+)
+ORIGIN_NAMED_LOCATION_RE = re.compile(
+    r"(?i)\b(?:sou|vim|venho)\s+de\s+"
+    r"[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|d[aeos]|e)){0,6}"
+    r"(?:,\s*(?:AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO|"
+    r"acre|alagoas|amapá|amazonas|bahia|ceará|distrito federal|espírito santo|goiás|maranhão|"
+    r"mato grosso|mato grosso do sul|minas gerais|pará|paraíba|paraná|pernambuco|piauí|rio de janeiro|"
+    r"rio grande do norte|rio grande do sul|rondônia|roraima|santa catarina|são paulo|sergipe|tocantins))?"
+)
+REGIONAL_ORIGIN_RE = re.compile(
+    r"(?i)\b(?:mineir[oa]|paulista|carioca|capixaba|gaúcha|gaucho|baian[oa]|pernambucan[oa]|"
+    r"cearense|paraibana|paraibano|paranaense|catarinense|amazonense|paraense|goiano|maranhense|"
+    r"piauiense|alagoan[oa]|sergipan[oa]|potiguar|capixaba|brasiliens[ea])\s+de\s+"
+    r"[A-ZÀ-Ý][\wÀ-ÿ'’-]*(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|d[aeos]|e)){0,6}"
 )
 INSTITUTION_ACRONYM_RE = re.compile(
     r"(?i:\b(?:universidade|faculdade|colégio|escola|instituição)\s+(?:d[aeo]\s+)?)"
@@ -196,11 +229,14 @@ def sanitize_request_text(text: str) -> str:
     sanitized = ADDRESS_LINE_RE.sub("[endereço removido]", sanitized)
     sanitized = INTRO_NAME_RE.sub("meu nome é [identidade removida]", sanitized)
     sanitized = INTRO_NAME_BROAD_RE.sub("meu nome é [identidade removida]", sanitized)
+    sanitized = INTRO_BARE_NAME_RE.sub("meu nome é [identidade removida]", sanitized)
     sanitized = SOU_NAME_RE.sub("Sou [identidade removida]", sanitized)
     sanitized = SOU_ARTICLE_NAME_RE.sub("sou [identidade removida]", sanitized)
     sanitized = ME_CHAMA_NAME_RE.sub("me chamo [identidade removida]", sanitized)
+    sanitized = ME_CHAMO_NAME_RE.sub("me chamo [identidade removida]", sanitized)
     sanitized = CHAMO_NAME_RE.sub("chamo [identidade removida]", sanitized)
     sanitized = SOU_LOWERCASE_NAME_RE.sub("Sou [identidade removida]", sanitized)
+    sanitized = SOU_LOWERCASE_NAME_WITH_VERB_RE.sub("Sou [identidade removida]", sanitized)
     sanitized = ARTISTIC_NAME_RE.sub("nome artístico [identidade removida]", sanitized)
     sanitized = CALLED_NAME_RE.sub("chamado [familiar removido]", sanitized)
     sanitized = FAMILY_DOTTED_NAME_RE.sub(r"\1 [familiar removido]", sanitized)
@@ -212,7 +248,10 @@ def sanitize_request_text(text: str) -> str:
     sanitized = INTERIOR_NAMED_LOCATION_RE.sub(
         "moro no interior de [localidade removida]", sanitized
     )
+    sanitized = ORIGIN_NAMED_LOCATION_RE.sub("sou de [localidade removida]", sanitized)
+    sanitized = REGIONAL_ORIGIN_RE.sub("[origem removida]", sanitized)
     sanitized = NAMED_LOCATION_RE.sub("moro em [localidade removida]", sanitized)
+    sanitized = RESIDENT_NAMED_LOCATION_RE.sub("morador de [localidade removida]", sanitized)
     sanitized = NAMED_CITY_STATE_RE.sub("em [localidade removida]", sanitized)
     sanitized = PARENTHESIZED_CITY_STATE_RE.sub("([localidade removida])", sanitized)
     sanitized = PLACE_AFTER_PREPOSITION_RE.sub("em [localidade removida]", sanitized)
@@ -458,6 +497,10 @@ def self_test() -> int:
             ["Cauã"],
         ),
         (
+            "Meu nome Rayrlashayanne tenho 20 anos e gosto de ler.",
+            ["Rayrlashayanne"],
+        ),
+        (
             "Meu nome é Leandro sempre gostei de ler livros.",
             ["Leandro"],
         ),
@@ -512,6 +555,34 @@ def self_test() -> int:
             ["Nome Exemplo"],
         ),
         (
+            "Sou de Barra do Corda, Maranhão e adoro livros.",
+            ["Barra do Corda", "Maranhão"],
+        ),
+        (
+            "Moro no interior do Pará e adoro livros.",
+            ["Pará"],
+        ),
+        (
+            "Sou mineira de Carmo da Cachoeira e amo literatura.",
+            ["mineira", "Carmo da Cachoeira"],
+        ),
+        (
+            "Olá, eu sou o Claudio Thierry e adoro livros.",
+            ["Claudio Thierry"],
+        ),
+        (
+            "Pode me chamar de Manu, tenho 21 anos e amo leitura.",
+            ["Manu"],
+        ),
+        (
+            "Me chamo, Vincios, e comecei a ler agora.",
+            ["Vincios"],
+        ),
+        (
+            "Sou morador de João Pessoa PB e gosto de literatura.",
+            ["João Pessoa", "PB"],
+        ),
+        (
             "Me desloco de Cidade Exemplo para Outra Cidade para estudar.",
             ["Cidade Exemplo", "Outra Cidade"],
         ),
@@ -542,6 +613,10 @@ def self_test() -> int:
         (
             "Sou pessoa exemplo, adoro ler e escrever histórias.",
             ["pessoa exemplo"],
+        ),
+        (
+            "Sou carol queria muito esse livro.",
+            ["carol"],
         ),
         (
             "Vou em Cidade Exemplo para doar no bairro da pessoa conhecida, Outro Lugar.",
