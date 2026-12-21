@@ -20,6 +20,11 @@ Comprar um livro usado para cada ganhador e mandar para o endereço dele, um ped
 - **Aviso de CEP diferente:** "O CEP … utilizado para consulta de frete é diferente…" é inofensivo.
 - **Comparar com o frete do destino:** antes de escolher o anúncio, trocar o "Enviar para" pelo CEP do ganhador e ordenar por "Menor preço com frete". Só parte dos anúncios exibe o frete; comparar o total, não o preço do livro.
 - **Endereço salvo errado:** se "Adicionar endereço" não abrir o formulário, editar o endereço salvo do ganhador; o CEP da rua preenche rua e bairro.
+- **Navegador: Chrome do Raffa (Claude in Chrome), nunca o painel embutido do app.** O embutido não tem as senhas salvas e vive deslogado. No checkout a Estante pede login de novo; o Chrome preenche sozinho, mas quem clica em "Entrar" é o Raffa (o agente não envia senha).
+- **A ordenação "Menor preço com frete" só existe na página do livro (`/livro/...`), não na lista de busca.** Na busca, escolher o agrupamento mais barato (ex.: "Capa Filme", "A partir de R$ 10") e abrir a página dele; lá, ordenar por frete com o CEP do destino já aplicado. Extrair preço + frete por script (JS na página) em vez de rolar a tela.
+- **Endereço pré-selecionado no checkout é o do ganhador anterior.** A conta acumula os endereços do lote. Depois de salvar o novo, conferir por screenshot que o rádio marcado é o do ganhador atual antes de passar o volante ao Raffa.
+- **Pop-ups de promoção (Natal Literário, WhatsApp) cobrem o botão Comprar.** Fechar no X antes de clicar.
+- **Frete para o Nordeste fica em ~R$ 20–22 em quase todos os vendedores**; a diferença entre anúncios é o preço do livro. Não gastar tempo caçando vendedor da mesma cidade.
 - **Pedido cancelado pelo vendedor:** refazer a compra para o mesmo ganhador e avisar o Raffa para conferir o estorno.
 - **Garimpo na lista:** se o script não conseguir ler os anúncios, pedir ajuda ao Raffa. Ele acha o anúncio barato rolando a tela em segundos, e o agente cuida do endereço e do checkout.
 
