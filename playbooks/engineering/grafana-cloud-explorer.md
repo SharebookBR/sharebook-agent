@@ -30,6 +30,11 @@ do stdout. Reabrir essa escolha apenas com beneficio concreto e paridade validad
 ## Capacidade atual
 
 - A API `sharebook-api` exporta metricas OpenTelemetry via OTLP direto para Grafana Cloud.
+- A API exporta metricas HTTP de servidor, runtime e Kestrel; metricas de
+  chamadas HTTP de saida (`System.Net.Http`/`http_client_*`) ficam
+  deliberadamente fora do pipeline. Elas nao alimentam o painel de engenharia e
+  geravam cardinalidade alta no plano Free. Nao reativa-las sem medir impacto e
+  justificar um consumidor operacional concreto.
 - A API `sharebook-api` envia logs Serilog via OTLP para Grafana Cloud Logs/Loki quando `GrafanaLogs__Endpoint` e `GrafanaLogs__Headers` estao configuradas no ambiente da aplicacao.
 - O frontend `sharebook-frontend` envia `ssr_access` e `ssr_overloaded` por um
   container Grafana Alloy dedicado. O seletor de producao e
