@@ -3,6 +3,25 @@
 Checkpoint oficial da consolidação de memória do projeto.
 
 ## Último dream
+- Data: `2026-12-21`
+- Tipo: `dream semanal agendado (Claude Code), sem Raffa presente; safra vazia`
+- Última memória absorvida: `sessions/2026-12-20-dream-semanal-governanca.md`
+- Total de memórias lidas: `1 (apenas o Dream anterior)`.
+
+### Consolidação produzida em 2026-12-21
+
+- Repositório sincronizado antes da leitura. O prompt agendado citava `memory/` e `skills/`, que não existem mais; foram usados `sessions/` e `playbooks/`.
+- A safra continha só a memória do Dream de 2026-12-20. Sem evidência nova: nenhuma playbook criada, alterada, dividida, fundida ou arquivada; `AGENTS.md` e `SOUL.md` intactos. Os cinco candidatos duráveis anteriores seguem aguardando recorrência.
+- Doctor de abertura e fechamento limpo.
+
+### Orientações para o próximo ciclo
+
+- Dois commits sem memória episódica (`winner-selection`: redação de pistas de identidade; `grafana-cloud-explorer`: cardinalidade de métricas HTTP) entram como contexto.
+- `dream_report.py` falha no Windows com `UnicodeEncodeError` (cp1252, caractere U+2194); usar `PYTHONIOENCODING=utf-8` ou corrigir o script com teste.
+- Atualizar o payload do agendamento `weekly-dream` para `sessions/` e `playbooks/`.
+- Os open loops do checkpoint de 2026-12-20 continuam válidos.
+
+## Último dream
 - Data: `2026-12-20`
 - Tipo: `dream semanal automatizado customizado via OpenClaw cron, sem Raffa presente`
 - Última memória absorvida: `sessions/2026-12-19-a-anatomia-do-poder-original.md`
