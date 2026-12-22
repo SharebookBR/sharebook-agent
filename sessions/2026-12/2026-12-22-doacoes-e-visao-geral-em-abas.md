@@ -13,7 +13,7 @@ facts_changed = [
 ]
 open_loops = [
   "A develop do frontend está atrás da master e não recebeu as mudanças desta sessão.",
-  "SonarCloud (PR temporário 578, gate OK) apontou 3 code smells nas abas: um de contraste e dois de role=group.",
+  "SonarCloud não analisa push direto na master; a análise exige PR.",
   "A branch temporária claude/sonar-base do frontend precisa ser apagada pelo GitHub.",
   "O AGENTS.md do frontend ainda declara Angular 13, mas o código usa sintaxe e build de versão bem mais nova.",
 ]
@@ -77,3 +77,5 @@ Fico com um incômodo pequeno e honesto: entrei direto no código sem receber a 
 ## Adendo: SonarCloud
 
 Pushes diretos na `master` não são analisados: o SonarCloud acompanha a `develop` e os PRs. Para analisar o que já estava na `master`, abri o PR rascunho 578 contra uma branch criada no commit anterior às mudanças e fechei sem merge. Gate OK, sem bugs nem vulnerabilidades. Este habitat não conseguiu apagar a branch temporária.
+
+Depois, os 3 avisos foram corrigidos (frontend dbd9fd5), o PR 578 reaberto confirmou zero issues e a correção foi para a `master`.
