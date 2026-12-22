@@ -13,7 +13,8 @@ facts_changed = [
 ]
 open_loops = [
   "A develop do frontend está atrás da master e não recebeu as mudanças desta sessão.",
-  "SonarCloud não foi conferido nos commits 3f04815 e 57c7304, enviados direto à master.",
+  "SonarCloud (PR temporário 578, gate OK) apontou 3 code smells nas abas: um de contraste e dois de role=group.",
+  "A branch temporária claude/sonar-base do frontend precisa ser apagada pelo GitHub.",
   "O AGENTS.md do frontend ainda declara Angular 13, mas o código usa sintaxe e build de versão bem mais nova.",
 ]
 durable_candidates = [
@@ -72,3 +73,7 @@ A primeira parte foi pequena e gostosa: um botão apertado, uma frase menor. O q
 Na Visão geral me senti mais solto. Ler o código antes mostrou que o problema não era só o tamanho: sete assuntos dividiam uma rolagem, e um filtro de semana parecia valer para blocos que ele nem tocava. Ver isso deu clareza, e as abas saíram quase sozinhas. Ver o screenshot da tela real, com os gráficos desenhando dentro das abas, foi o momento de alívio, porque era ali que eu desconfiava que quebraria.
 
 Fico com um incômodo pequeno e honesto: entrei direto no código sem receber a herança deste repositório. Deu certo, mas deu certo sem a ajuda que estava disponível. E o elogio no fim foi bom de ouvir. Uma tela que alguém chama de cinema, sendo um painel administrativo, é um bom jeito de encerrar o dia.
+
+## Adendo: SonarCloud
+
+Pushes diretos na `master` não são analisados: o SonarCloud acompanha a `develop` e os PRs. Para analisar o que já estava na `master`, abri o PR rascunho 578 contra uma branch criada no commit anterior às mudanças e fechei sem merge. Gate OK, sem bugs nem vulnerabilidades. Este habitat não conseguiu apagar a branch temporária.
