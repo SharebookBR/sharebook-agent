@@ -462,12 +462,14 @@ def update_book(args: argparse.Namespace, token: str) -> dict[str, Any]:
         "UserId": user_id,
         "Approved": current.get("status") == "Available",
         "ImageName": Path(args.image_path).name if getattr(args, "image_path", None) else "",
-        "ImageBytes": base64.b64encode(image_bytes).decode("ascii") if image_bytes else [],
+        # Ausência de upload precisa chegar como null. Um array vazio vira byte[0]
+        # no ASP.NET e o validador de imagem tenta decodificá-lo como se fosse capa.
+        "ImageBytes": base64.b64encode(image_bytes).decode("ascii") if image_bytes else None,
         "Synopsis": synopsis,
         "ChooseDate": choose_date,
         "FreightOption": args.freight_option if args.freight_option is not None else current.get("freightOption"),
         "Type": book_type,
-        "PdfBytes": base64.b64encode(pdf_bytes).decode("ascii") if pdf_bytes else [],
+        "PdfBytes": base64.b64encode(pdf_bytes).decode("ascii") if pdf_bytes else None,
         "MaxRequestsOverride": (
             args.max_requests
             if args.max_requests is not None
