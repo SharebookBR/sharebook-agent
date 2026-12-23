@@ -274,6 +274,7 @@ O Sharebook assume conscientemente o risco operacional de casos incertos para fo
 - Categoria final: sempre folha
 - Sinopse: 3 parágrafos
 - Idioma padrão: português
+- **Coerência de idioma:** quando o miolo publicado estiver em idioma diferente do português, título e sinopse do cadastro devem estar no mesmo idioma do miolo. Não usar título ou sinopse em português para um PDF em inglês (ou em qualquer outro idioma); a pessoa leitora deve perceber o idioma antes de abrir o livro.
 - Plano incompleto → volta para `waiting_editorial`
 - Capa: preferir fonte (capa original do PDF/editora). Se a primeira página for só folha de rosto acadêmica sem valor de capa, seguir `playbooks/product-ux/cover-direction/PLAYBOOK.md`: com geração nativa, criar 3 capas distintas e escolher criticamente a melhor; sem essa capacidade, usar `playbooks/product-ux/cover-direction/scripts/cover_generate.py` como fallback local. Gerar via API OpenAI cobrada **apenas com confirmação explícita do Raffa**.
 - Miolo PDF de tradução Project Gutenberg: seguir `../sharebook-pdf-typesetting/PLAYBOOK.md`. O baseline é 512 x 640 pt, proporção 4:5, Liberation Serif 12/17.2, margens 72/60 pt e conforto de leitura acima de reduzir páginas.
