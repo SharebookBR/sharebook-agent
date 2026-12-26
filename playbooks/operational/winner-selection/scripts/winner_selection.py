@@ -201,6 +201,14 @@ PUBLISHED_WORKS_RE = re.compile(
 SIGNATURE_RE = re.compile(
     r"(?im)(^\s*(?:Com carinho(?: e gratidão)?|Atenciosamente)[,]?\s*\n)\s*[^\n]+$"
 )
+ATT_SIGNATURE_RE = re.compile(
+    r"(?i)\b(?:att\.?|atenciosamente)\s*[:,-]?\s*"
+    r"[^\n]{1,150}\s*$"
+)
+WORKPLACE_RE = re.compile(
+    r"(?i)(?:empresa|trabalho)\s+(?:onde\s+)?(?:trabalho|atuo)\s*"
+    r"\([^\n)]{2,100}\)"
+)
 TRAILING_BARE_NAME_RE = re.compile(
     r"(?m)(?:\n|\A)\s*[A-ZÀ-Ý][\wÀ-ÿ'’-]*"
     r"(?:\s+(?:[A-ZÀ-Ý][\wÀ-ÿ'’-]*|d[aeos]|e)){1,5}\s*\Z"
@@ -268,6 +276,8 @@ def sanitize_request_text(text: str) -> str:
     sanitized = REGIONAL_IDENTITY_RE.sub("jovem escritora [localidade removida]", sanitized)
     sanitized = PUBLISHED_WORKS_RE.sub("[obras publicadas removidas].", sanitized)
     sanitized = SIGNATURE_RE.sub(r"\1[assinatura removida]", sanitized)
+    sanitized = ATT_SIGNATURE_RE.sub("\n[assinatura removida]", sanitized)
+    sanitized = WORKPLACE_RE.sub("[instituição removida]", sanitized)
     sanitized = TRAILING_BARE_NAME_RE.sub("\n[assinatura removida]", sanitized)
     sanitized = re.sub(r"[ \t]+\n", "\n", sanitized)
     sanitized = re.sub(r"\n{3,}", "\n\n", sanitized)
@@ -621,6 +631,14 @@ def self_test() -> int:
         (
             "Vou em Cidade Exemplo para doar no bairro da pessoa conhecida, Outro Lugar.",
             ["Cidade Exemplo", "pessoa conhecida", "Outro Lugar"],
+        ),
+        (
+            "Att. Nome Sobrenome",
+            ["Nome", "Sobrenome"],
+        ),
+        (
+            "uma iniciativa de leitura na empresa onde trabalho (Empresa Exemplo)",
+            ["Empresa Exemplo"],
         ),
     ]
     for sample, forbidden in samples:
