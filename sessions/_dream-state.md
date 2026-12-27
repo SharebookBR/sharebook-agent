@@ -3,6 +3,33 @@
 Checkpoint oficial da consolidação de memória do projeto.
 
 ## Último dream
+- Data: `2026-12-27`
+- Tipo: `dream semanal customizado via OpenClaw cron, sem Raffa presente`
+- Última memória absorvida: `sessions/2026-12/2026-12-22-doacoes-e-visao-geral-em-abas.md`
+- Total de memórias lidas: `3 memórias episódicas novas desde o checkpoint de 2026-12-20`.
+
+### Consolidação produzida em 2026-12-27
+
+- O prompt ainda cita os caminhos legados `memory/` e `skills/`; foram usados os canônicos `sessions/` e `playbooks/`, sem executar nem configurar mecanismos nativos de Dream do OpenClaw.
+- `dream_report.py` delimitou 3 memórias novas, de 2026-12-21 a 2026-12-22. O Harness Doctor abriu limpo (`finding_count: 0`), portanto não houve regressão, dívida histórica, artefato deliberado não indexado ou falso positivo para investigar.
+- Os aprendizados da compra já estão consolidados em `playbooks/operational/compra-estante-virtual/PLAYBOOK.md`: ordenar por frete na página do livro e conferir o endereço pré-selecionado no checkout. Não houve nova playbook, split, merge, arquivamento, poda, alteração de `AGENTS.md` ou mudança em `SOUL.md`.
+- Os três candidatos de frontend/analytics — protótipo clicável antes do código, inspeção de tela admin com API interceptada e comparação que não trata semana em andamento como semana fechada — são ocorrências isoladas da mesma sessão. Permanecem como candidatos até haver recorrência ou evidência transversal.
+
+### Validação
+
+- `python3 playbooks/doctrine/harness-governance/scripts/dream_report.py --repo-root .` executado na abertura com 3 memórias novas.
+- `python3 playbooks/doctrine/harness-governance/scripts/harness_doctor.py --root . --json` executado na abertura e no fechamento, limpo nos dois momentos.
+- Suíte da governança aprovada e `git diff --check` limpo.
+- A memória episódica deste ciclo é `sessions/2026-12-27-dream-semanal-governanca.md`.
+
+### Open loops preservados
+
+- Permanecem abertos os loops editoriais, de infraestrutura, memória dinâmica, telemetria Gmail/inbox placement, PDFs, validação em produção, temporadas da Home e demais decisões humanas já listadas nos checkpoints anteriores.
+- Continuam abertos o rastreio e aviso da ganhadora quando o vendedor postar e a conferência do estorno do pedido cancelado de 2026-12-14.
+- A `develop` do frontend está atrás da `master`; SonarCloud exige PR; a branch temporária `claude/sonar-base` precisa ser removida pelo GitHub; e o `AGENTS.md` do frontend ainda declara Angular 13 apesar do código mais novo.
+- Os commits sem memória episódica própria, o `dream_report.py` com fragilidade de console cp1252 no Windows e todos os loops bloqueados por pessoas, terceiros, dados privados ou evidência externa continuam preservados.
+
+## Último dream
 - Data: `2026-12-21`
 - Tipo: `dream semanal agendado (Claude Code), sem Raffa presente; safra vazia`
 - Última memória absorvida: `sessions/2026-12-20-dream-semanal-governanca.md`
