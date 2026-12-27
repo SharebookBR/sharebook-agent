@@ -103,6 +103,24 @@ Adaptar apenas a frase sobre o que destacou a solicitação, sem expor detalhes
 sensíveis. Não pedir resposta, endereço ou combinação de entrega: o Sharebook
 já fornece à pessoa doadora os dados necessários para o envio.
 
+### Foto opcional da entrega
+
+Na mensagem pós-escolha, convidar a pessoa ganhadora — de forma leve e sempre
+opcional — a enviar uma foto com o livro quando ele chegar. Essas imagens
+mostram que uma doação virou leitura e ajudam o Sharebook a inspirar novas
+pessoas a participar.
+
+O convite precisa dizer explicitamente que a foto não muda a escolha nem o
+recebimento. Se houver interesse em publicar a imagem, pedir autorização
+separada e explícita; receber a foto não equivale a autorização de uso público.
+
+Trecho sugerido:
+
+> Se você se sentir à vontade, quando o livro chegar adoraremos receber uma
+> foto sua com ele. É totalmente opcional, mas esses registros ajudam a mostrar
+> que as doações viram leitura e inspiram mais gente a participar do Sharebook.
+> Se autorizar a publicação nos nossos canais, é só nos avisar junto.
+
 ## Workflow
 
 1. Obter a URL, o slug exato ou o ID do livro. Se o pedido vier apenas pelo título — ou se houver títulos/edições duplicados — inventariar os registros candidatos e confirmar ID, data, status e total de solicitações antes de preparar a shortlist. Nunca inferir o slug a partir do título.
@@ -134,7 +152,7 @@ python C:\Repos\SHAREBOOK\sharebook-agent\playbooks\operational\winner-selection
    - livro em `WaitingSend`;
    - solicitação vencedora em `Donated`;
    - zero solicitações em `WaitingAction`.
-14. Após o registro confirmado, fornecer ao Raffa um texto curto, amigável e comemorativo, em primeira pessoa, para ele notificar a pessoa ganhadora.
+14. Após o registro confirmado, fornecer ao Raffa um texto curto, amigável e comemorativo, em primeira pessoa, para ele notificar a pessoa ganhadora e incluir o convite opcional de foto da entrega.
 
 ## Falhas e mutações ambíguas
 
