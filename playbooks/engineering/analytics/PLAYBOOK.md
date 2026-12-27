@@ -196,6 +196,20 @@ o dashboard atual usa o nome do evento e as dimensões já registradas `book_slu
 `book_title`, portanto a coleta não depende de configuração manual na propriedade GA4.
 Não somar eventos de vitrines diferentes para inferir CTR de uma delas.
 
+### Posição da vitrine sem depender da Admin API
+
+Desde 27/12/2026, os eventos novos usam `shelf_<vitrine>_p<posição>_impression`
+e `shelf_<vitrine>_p<posição>_click` (por exemplo,
+`shelf_dangerous_love_p2_click`). A posição fica no próprio nome do evento para
+ser consultável pela Data API mesmo enquanto a Google Analytics Admin API estiver
+desativada. O dashboard reconhece tanto este formato quanto o legado
+`*_shelf_book_*`; linhas legadas exibem posição `—`.
+
+Não voltar a emitir os dois formatos em paralelo: dobraria impressões e cliques.
+Registrar `position` como dimensão personalizada continua desejável quando a
+Admin API puder ser habilitada, mas ela só valerá para eventos futuros e não é
+pré-requisito para este fallback.
+
 **Busca tem um único ponto de disparo:** `search-results.component.ts`, depois que a API responde e a lista de resultados disponíveis é formada. Os disparos no header desktop e no bottom sheet mobile foram removidos em 25/06/2026 porque duplicavam a mesma busca. Portanto, `eventCount(search)` representa buscas concluídas, sem precisar dividir o total por dois.
 
 `results_count` é enviado, mas ainda não foi registrado como custom metric no GA4. Enquanto isso não acontecer, a Data API não consegue separar buscas com e sem resultado; não inferir zero-resultados pelo termo ou pelo `pagePath`.
