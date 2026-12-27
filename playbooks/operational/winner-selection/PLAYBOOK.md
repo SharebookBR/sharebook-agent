@@ -1,19 +1,21 @@
 ---
 name: winner-selection
-description: Triar anonimamente solicitações de livros físicos, montar shortlist auditável, apoiar a decisão manual da pessoa doadora e registrar a pessoa ganhadora pela API oficial do Sharebook. Use quando Raffa pedir ajuda para escolher uma pessoa ganhadora de uma doação.
+description: Triar solicitações de livros físicos como a pessoa doadora as vê no Sharebook, montar shortlist auditável, apoiar a decisão manual e registrar a pessoa ganhadora pela API oficial. Use quando Raffa pedir ajuda para escolher uma pessoa ganhadora de uma doação.
 ---
 
 # Sharebook Winner Selection
 
-Escolha humana assistida por critérios, com anonimato até a decisão final. Este é um fluxo de operação de doações: conduz uma decisão já existente no produto, sem redefinir sua interface ou identidade.
+Escolha humana assistida por critérios, espelhando a superfície de solicitações que o próprio Sharebook apresenta à pessoa doadora. Este é um fluxo de operação de doações: conduz uma decisão já existente no produto, sem redefinir sua interface ou identidade.
 
 ## Invariantes
 
-- **Anonimato é essência do fluxo.** Antes da escolha, nunca mostrar nome, apelido, `userId`, endereço, contato, localidade específica ou outro identificador do solicitante.
-- A regra também vale para identificadores escritos dentro do texto livre. Usar o script deste playbook para preparar os dados; nunca imprimir a resposta bruta de `RequestersList`.
-- Na conversa com o doador, identificar cada candidato somente pelo apelido anônimo
-  `RequesterNickName` já gerado pelo Sharebook (ex.: `Interessado 12`). Esse é o nome
-  humano do fluxo; não substituir por código opaco na apresentação, shortlist ou decisão.
+- **A tela de doações é a fronteira de apresentação.** Antes da escolha, mostrar o pedido
+  original completo e o apelido que a pessoa doadora já vê no Sharebook. Não reescrever,
+  resumir, normalizar ou aplicar uma segunda anonimização ao texto livre.
+- Não buscar nem expor dados fora dessa superfície: `userId`, contato, endereço, dados de
+  perfil ou qualquer outro campo que a pessoa doadora não veja na solicitação.
+- Usar o apelido apresentado pelo Sharebook (ex.: `Interessado 12`) na shortlist e na
+  conversa. O código opaco é apenas identificador técnico interno para registrar a escolha.
 - O código opaco gerado pelo script é apenas um identificador técnico interno para
   registrar a escolha com segurança. Nunca exibi-lo ao doador quando houver apelido
   anônimo válido.
@@ -125,17 +127,17 @@ Trecho sugerido:
 
 1. Obter a URL, o slug exato ou o ID do livro. Se o pedido vier apenas pelo título — ou se houver títulos/edições duplicados — inventariar os registros candidatos e confirmar ID, data, status e total de solicitações antes de preparar a shortlist. Nunca inferir o slug a partir do título.
 2. Discutir e congelar critérios, pesos, tamanho desejado da shortlist e desempates.
-3. Preparar solicitações anonimizadas:
+3. Preparar as solicitações como aparecem na tela de doações:
 
 ```powershell
 python C:\Repos\SHAREBOOK\sharebook-agent\playbooks\operational\winner-selection\scripts\winner_selection.py prepare --slug "<SLUG>"
 ```
 
-4. Conferir se a saída não contém identificadores residuais antes de apresentá-la. Se encontrar um, interromper a avaliação e corrigir o sanitizador.
-5. Excluir solicitações canceladas. Pontuar cada solicitação somente pelo texto anonimizado e pelas métricas permitidas.
+4. Conferir se a saída contém somente os campos que a pessoa doadora vê no Sharebook e manter o `selectionCode` fora da conversa.
+5. Excluir solicitações canceladas. Pontuar cada solicitação somente pelo texto original e pelas métricas permitidas.
 6. Registrar uma evidência textual curta para cada nota. Não completar lacunas com suposições.
 7. Ordenar pelo total. Se houver empate no corte, ampliar a shortlist; não eliminar arbitrariamente para fabricar um número exato.
-8. Entregar ao doador somente apelido anônimo do Sharebook, texto anonimizado, notas,
+8. Entregar à pessoa doadora o apelido exibido pelo Sharebook, o texto original, notas,
    total, evidências e incertezas relevantes. Manter o `selectionCode` fora da conversa.
 9. Ajudar a comparar finalistas sem revelar identidade. Recalcular apenas se um critério mudar por princípio, nunca para justificar preferência posterior.
 10. Após o Raffa declarar o apelido anônimo vencedor, tratar a declaração como autorização para registrar. Para qualquer outra pessoa doadora, pedir autorização explícita antes da mutação.

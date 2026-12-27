@@ -227,61 +227,9 @@ def safe_requester_nickname(value: Any, selection_code: str) -> str:
     return f"Solicitação {selection_code}"
 
 
-def sanitize_request_text(text: str) -> str:
-    sanitized = text or ""
-    sanitized = EMAIL_RE.sub("[e-mail removido]", sanitized)
-    sanitized = URL_RE.sub("[link removido]", sanitized)
-    sanitized = CEP_RE.sub("[CEP removido]", sanitized)
-    sanitized = PHONE_RE.sub("[telefone removido]", sanitized)
-    sanitized = DATE_RE.sub("[data removida]", sanitized)
-    sanitized = ADDRESS_LINE_RE.sub("[endereço removido]", sanitized)
-    sanitized = INTRO_NAME_RE.sub("meu nome é [identidade removida]", sanitized)
-    sanitized = INTRO_NAME_BROAD_RE.sub("meu nome é [identidade removida]", sanitized)
-    sanitized = INTRO_BARE_NAME_RE.sub("meu nome é [identidade removida]", sanitized)
-    sanitized = SOU_NAME_RE.sub("Sou [identidade removida]", sanitized)
-    sanitized = SOU_ARTICLE_NAME_RE.sub("sou [identidade removida]", sanitized)
-    sanitized = ME_CHAMA_NAME_RE.sub("me chamo [identidade removida]", sanitized)
-    sanitized = ME_CHAMO_NAME_RE.sub("me chamo [identidade removida]", sanitized)
-    sanitized = CHAMO_NAME_RE.sub("chamo [identidade removida]", sanitized)
-    sanitized = SOU_LOWERCASE_NAME_RE.sub("Sou [identidade removida]", sanitized)
-    sanitized = SOU_LOWERCASE_NAME_WITH_VERB_RE.sub("Sou [identidade removida]", sanitized)
-    sanitized = ARTISTIC_NAME_RE.sub("nome artístico [identidade removida]", sanitized)
-    sanitized = CALLED_NAME_RE.sub("chamado [familiar removido]", sanitized)
-    sanitized = FAMILY_DOTTED_NAME_RE.sub(r"\1 [familiar removido]", sanitized)
-    sanitized = PARA_NAME_RE.sub("pra [identidade removida]", sanitized)
-    sanitized = ODD_ME_NAME_RE.sub("me [identidade removida]", sanitized)
-    sanitized = INSTITUTION_ACRONYM_RE.sub("[instituição removida]", sanitized)
-    sanitized = INSTITUTION_CAMPUS_RE.sub("[instituição removida]", sanitized)
-    sanitized = ACRONYM_CAMPUS_RE.sub("[instituição removida]", sanitized)
-    sanitized = INTERIOR_NAMED_LOCATION_RE.sub(
-        "moro no interior de [localidade removida]", sanitized
-    )
-    sanitized = ORIGIN_NAMED_LOCATION_RE.sub("sou de [localidade removida]", sanitized)
-    sanitized = REGIONAL_ORIGIN_RE.sub("[origem removida]", sanitized)
-    sanitized = NAMED_LOCATION_RE.sub("moro em [localidade removida]", sanitized)
-    sanitized = RESIDENT_NAMED_LOCATION_RE.sub("morador de [localidade removida]", sanitized)
-    sanitized = NAMED_CITY_STATE_RE.sub("em [localidade removida]", sanitized)
-    sanitized = PARENTHESIZED_CITY_STATE_RE.sub("([localidade removida])", sanitized)
-    sanitized = PLACE_AFTER_PREPOSITION_RE.sub("em [localidade removida]", sanitized)
-    sanitized = NEIGHBORHOOD_RE.sub("bairro [localidade removida]", sanitized)
-    sanitized = PLACE_AFTER_REDACTED_NEIGHBORHOOD_RE.sub(
-        r"\1[localidade removida]", sanitized
-    )
-    sanitized = BRAZILIAN_STATE_AFTER_REMOVED_LOCATION_RE.sub(r"\1[localidade removida]", sanitized)
-    sanitized = SOU_UNSUPPORTED_NAME_RE.sub("sou [identidade removida]", sanitized)
-    sanitized = CHILD_NAME_RE.sub("[familiar removido]", sanitized)
-    sanitized = FAMILY_DESCRIPTION_NAME_RE.sub("[familiar removido]", sanitized)
-    sanitized = TRAVEL_LOCATION_RE.sub("me desloco entre [localidades removidas]", sanitized)
-    sanitized = FAMILY_NAME_RE.sub("[familiar removido] ", sanitized)
-    sanitized = REGIONAL_IDENTITY_RE.sub("jovem escritora [localidade removida]", sanitized)
-    sanitized = PUBLISHED_WORKS_RE.sub("[obras publicadas removidas].", sanitized)
-    sanitized = SIGNATURE_RE.sub(r"\1[assinatura removida]", sanitized)
-    sanitized = ATT_SIGNATURE_RE.sub("\n[assinatura removida]", sanitized)
-    sanitized = WORKPLACE_RE.sub("[instituição removida]", sanitized)
-    sanitized = TRAILING_BARE_NAME_RE.sub("\n[assinatura removida]", sanitized)
-    sanitized = re.sub(r"[ \t]+\n", "\n", sanitized)
-    sanitized = re.sub(r"\n{3,}", "\n\n", sanitized)
-    return sanitized.strip()
+def display_request_text(text: str) -> str:
+    """Mirror the request text already shown to the donor in the Sharebook UI."""
+    return text or ""
 
 
 def authenticated_json(
@@ -337,7 +285,7 @@ def prepare(slug: str, include_closed: bool) -> int:
                     request.get("requesterNickName"), selection_code
                 ),
                 "selectionCode": selection_code,
-                "requestText": sanitize_request_text(text),
+                "requestText": display_request_text(text),
                 "hasDonated": int(request.get("totalBooksDonated") or 0) > 0,
                 "booksReceived": int(request.get("totalBooksWon") or 0),
             }
@@ -468,183 +416,9 @@ def choose(slug: str, code: str, note: str, confirm: bool) -> int:
 
 
 def self_test() -> int:
-    samples = [
-        (
-            "Meu nome é Maria Silva, tenho 20 anos. Moro em Campinas. "
-            "E-mail maria@example.com. CEP 13000-000. Rua das Flores, 10.",
-            ["Maria Silva", "Campinas", "maria@example.com", "13000-000", "Rua das Flores"],
-        ),
-        (
-            "Meu nome é Joana e 18 anos e sou leitora.\n\nCom carinho,\nJoana Souza",
-            ["Joana", "Joana Souza"],
-        ),
-        (
-            "Agradeço pela oportunidade.\nAtenciosamente,\nPaulo da Silva\nRua das Flores, 10.",
-            ["Paulo da Silva", "Rua das Flores"],
-        ),
-        (
-            "Olá, me Carlos. Meus filhos são Alice de 10 e Bento de 8 anos.",
-            ["Carlos", "Alice", "Bento"],
-        ),
-        (
-            "Residente no Rio Grande do Sul e moro em Porto Alegre.",
-            ["Rio Grande do Sul", "Porto Alegre"],
-        ),
-        (
-            "Tenho um filhinho ainda criança chamado George, e quero ensiná-lo a ler.",
-            ["George"],
-        ),
-        (
-            "Sou Igor tenho um filho e gosto de ler para ele.",
-            ["Igor"],
-        ),
-        (
-            "Entrei pelo Enem na universidade de UFRN.",
-            ["UFRN"],
-        ),
-        (
-            "Meu nome e Cauã, e gosto de ler.",
-            ["Cauã"],
-        ),
-        (
-            "Meu nome Rayrlashayanne tenho 20 anos e gosto de ler.",
-            ["Rayrlashayanne"],
-        ),
-        (
-            "Meu nome é Leandro sempre gostei de ler livros.",
-            ["Leandro"],
-        ),
-        (
-            "Meu nome é Ana, moro no interior de Recife e amo poesia.",
-            ["Ana", "Recife"],
-        ),
-        (
-            "Sou Marya Luiza e estou começando na leitura.",
-            ["Marya", "Luiza"],
-        ),
-        (
-            "Sou Pedro Henrique Peixoto Souza, estudante de filosofia.",
-            ["Pedro", "Henrique", "Peixoto", "Souza"],
-        ),
-        (
-            "sou a Cler....tenho 35 anos e tenho 2 filhas.",
-            ["Cler"],
-        ),
-        (
-            "Oiii me chamao Gabriela e sou uma nova escritora na área.",
-            ["Gabriela"],
-        ),
-        (
-            "É pra minha filha.Luna.Ela tem 14 anos.",
-            ["Luna"],
-        ),
-        (
-            "Por isso acho que esse livro será bem-vindo e merecido pra Luna.",
-            ["Luna"],
-        ),
-        (
-            "Sou uma jovem escritora pernambucana de 15 anos. "
-            "Obras publicadas: Título A. Títulos conhecidos: Título B. "
-            "A saga escrita por Rick é referência.",
-            ["pernambucana", "Título A", "Título B"],
-        ),
-        (
-            "Sou Nome Exemplo, conheci o projeto e gosto de ler.",
-            ["Nome Exemplo"],
-        ),
-        (
-            "Estudo no IFZZ campus Cidade Exemplo e gosto de suspense.",
-            ["IFZZ", "Cidade Exemplo"],
-        ),
-        (
-            "Moro em [localidade removida], Pernambuco e adoro livros.",
-            ["Pernambuco"],
-        ),
-        (
-            "Meu filho querido, o Nome Exemplo, também gosta de ler.",
-            ["Nome Exemplo"],
-        ),
-        (
-            "Sou de Barra do Corda, Maranhão e adoro livros.",
-            ["Barra do Corda", "Maranhão"],
-        ),
-        (
-            "Moro no interior do Pará e adoro livros.",
-            ["Pará"],
-        ),
-        (
-            "Sou mineira de Carmo da Cachoeira e amo literatura.",
-            ["mineira", "Carmo da Cachoeira"],
-        ),
-        (
-            "Olá, eu sou o Claudio Thierry e adoro livros.",
-            ["Claudio Thierry"],
-        ),
-        (
-            "Pode me chamar de Manu, tenho 21 anos e amo leitura.",
-            ["Manu"],
-        ),
-        (
-            "Me chamo, Vincios, e comecei a ler agora.",
-            ["Vincios"],
-        ),
-        (
-            "Sou morador de João Pessoa PB e gosto de literatura.",
-            ["João Pessoa", "PB"],
-        ),
-        (
-            "Me desloco de Cidade Exemplo para Outra Cidade para estudar.",
-            ["Cidade Exemplo", "Outra Cidade"],
-        ),
-        (
-            "Agradeço pela atenção.\nNome Exemplo Sobrenome",
-            ["Nome Exemplo Sobrenome"],
-        ),
-        (
-            "Meu nome é Pessoa Exemplo e gosto de fantasia.",
-            ["Pessoa Exemplo"],
-        ),
-        (
-            "Estudo na UXYZ campus Cidade Exemplo e leio fantasia.",
-            ["UXYZ", "Cidade Exemplo"],
-        ),
-        (
-            "Estudo na UXYZ campus ABC (Cidade Exemplo RS) e leio fantasia.",
-            ["UXYZ", "ABC", "Cidade Exemplo", "RS"],
-        ),
-        (
-            "Moro em Cidade Exemplo RS e gosto de suspense desde 06.06.1998.",
-            ["Cidade Exemplo", "RS", "06.06.1998"],
-        ),
-        (
-            "E chamo NomeTeste, tenho 16 anos e gosto de fantasia.",
-            ["NomeTeste"],
-        ),
-        (
-            "Sou pessoa exemplo, adoro ler e escrever histórias.",
-            ["pessoa exemplo"],
-        ),
-        (
-            "Sou carol queria muito esse livro.",
-            ["carol"],
-        ),
-        (
-            "Vou em Cidade Exemplo para doar no bairro da pessoa conhecida, Outro Lugar.",
-            ["Cidade Exemplo", "pessoa conhecida", "Outro Lugar"],
-        ),
-        (
-            "Att. Nome Sobrenome",
-            ["Nome", "Sobrenome"],
-        ),
-        (
-            "uma iniciativa de leitura na empresa onde trabalho (Empresa Exemplo)",
-            ["Empresa Exemplo"],
-        ),
-    ]
-    for sample, forbidden in samples:
-        sanitized = sanitize_request_text(sample)
-        if any(value in sanitized for value in forbidden):
-            raise SystemExit(f"Falha no sanitizador: {sanitized}")
+    sample = "Pedido original, sem edição — inclusive quebras\n\nde linha."
+    if display_request_text(sample) != sample:
+        raise SystemExit("O texto apresentado não corresponde ao pedido original.")
     if opaque_code("book", "user") != opaque_code("book", "user"):
         raise SystemExit("Código opaco não é determinístico.")
     if opaque_code("book", "user") == opaque_code("book", "other"):
@@ -659,7 +433,7 @@ def self_test() -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Prepara solicitações anônimas e registra ganhador pela API do Sharebook."
+        description="Prepara solicitações da tela de doações e registra ganhador pela API do Sharebook."
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
