@@ -362,6 +362,6 @@ Padrão recorrente encontrado de forma independente em pelo menos quatro sessõe
 - `sharebook-agent/playbooks/engineering/tag-manager/PLAYBOOK.md` — tags do catálogo, vocabulário controlado, backfill, refinamento e verificação E2E.
 - `sharebook-agent/playbooks/engineering/postgres-ro/PLAYBOOK.md` — SQL seguro, Postgres RO/RW controlado, exploração de dados e dashboard técnico.
 - `sharebook-agent/playbooks/importers/ebook-importer/PLAYBOOK.md` — scripts de fila, preparo editorial local, materialização, inspeção e publicação excepcional.
-- `sharebook-agent/playbooks/operational/winner-selection/PLAYBOOK.md` — seleção humana e anônima de pessoa ganhadora, shortlist auditável e registro pela API oficial.
+- `sharebook-agent/playbooks/operational/winner-selection/PLAYBOOK.md` — seleção humana de pessoa ganhadora espelhando a tela de doações (apelidos anônimos, texto original), shortlist auditável e registro pela API oficial.
 - `sharebook-agent/playbooks/operational/compra-estante-virtual/PLAYBOOK.md` — compra em lote de livros usados na Estante Virtual para entrega comunitária; Raffa paga cada pedido.
 - `sharebook-agent/playbooks/operational/book-lifecycle/PLAYBOOK.md` — aprovar, rejeitar, cancelar e acompanhar transições do ciclo de vida de livros e doações.

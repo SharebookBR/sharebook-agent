@@ -5,7 +5,7 @@ Operações de negócio sobre livros e doações que já existem: aprovar, rejei
 ## Playbooks
 
 - `./book-lifecycle/PLAYBOOK.md` — Aprovação, rejeição, cancelamento e transições seguras do ciclo de vida de livros e doações.
-- `./winner-selection/PLAYBOOK.md` — Triagem anônima, shortlist e escolha manual de pessoa ganhadora.
+- `./winner-selection/PLAYBOOK.md` — Triagem das solicitações como a tela de doações as mostra (apelidos anônimos, texto original), shortlist e escolha manual de pessoa ganhadora.
 - `./compra-estante-virtual/PLAYBOOK.md` — Comprar livros usados na Estante Virtual para ganhadores de entrega comunitária, um pedido por vez (Raffa paga).
 
 ## Uso
