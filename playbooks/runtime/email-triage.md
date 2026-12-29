@@ -25,6 +25,13 @@ Playbook para leitura ad hoc e para monitores recorrentes de Gmail. O objetivo �
 
 ## Monitor recorrente
 
+### Leitura do playbook e feedback
+
+- No início de **cada execução** do monitor, leia este arquivo canônico (`/data/workspace/sharebook-agent/playbooks/runtime/email-triage.md`) antes de consultar o Gmail. Aplique as regras atuais; não confie apenas no prompt salvo no job, que pode estar desatualizado.
+- Se o arquivo não puder ser lido, não faça a triagem por memória: conclua com uma nota curta sobre o bloqueio e preserve o scratch para a próxima tentativa.
+- Feedback do Raffa sobre um alerta (útil, ruído, duplicado, classificação ou horário) é evidência para refinar o playbook. Primeiro identifique a regra/caso que falhou; depois ajuste a regra de forma incremental e mantenha o prompt recorrente alinhado. Não altere histórico nem reclassifique mensagens antigas automaticamente.
+- Ao receber feedback, confirme qual comportamento futuro será ajustado. Preserve os limites de leitura somente leitura, privacidade, deduplicação e quiet hours, salvo pedido explícito para mudar algum deles.
+
 ### Configuração
 
 - Um único job; verificar inventário antes de criar para evitar duplicata.
@@ -42,6 +49,19 @@ Tratar como potencialmente importante quando a mensagem:
 - é uma comunicação pessoal ou de trabalho claramente dirigida ao usuário e relevante.
 
 Normalmente ignorar marketing, promoções, newsletters, redes sociais, notificações automáticas sem ação necessária e digests (incluindo resumos de fóruns/redes). Classificar pela mensagem e contexto, não só pelo domínio do remetente. Na dúvida sobre um caso ambíguo, não ampliar o escopo: sinalizar brevemente ou perguntar ao usuário, em vez de gerar um alerta por rotina.
+
+**Exceção do Raffa (2026-12-29):** notificações rotineiras do Sharebook sobre novas solicitações de livros ou decisões de doação não devem gerar alerta só porque pedem uma ação ou exibem um prazo. O fluxo é acompanhado no app; tratar como não urgente por padrão. Só alertar se o próprio e-mail indicar urgência excepcional/imediata, ou se o Raffa pedir explicitamente esse tipo de aviso.
+
+**Exclusão do Raffa (2026-12-29):** ele não tem interesse em mensagens do SGN. Ignore notificações do SGN na triagem e não gere alertas sobre elas, salvo pedido explícito posterior.
+
+**Prioridade do Raffa (2026-12-29):** emails da Estante Virtual são relevantes. Se trouxerem código de rastreio de uma compra comunitária, não pare no resumo: siga `playbooks/operational/book-lifecycle/PLAYBOOK.md` para validar pedido, livro e destinatário e informar o código pela API oficial do Sharebook. Há autorização permanente do Raffa para essa ação específica quando a correspondência estiver inequívoca. Se houver ambiguidade, falta de código ou o fluxo oficial não estiver disponível, não improvise; peça orientação e explique o bloqueio.
+
+### Postura proativa em mensagens importantes
+
+- Não pare em encaminhar o alerta. Leia a mensagem relevante e, quando necessário, confira o contexto mínimo em fontes autorizadas para entender o impacto.
+- Entregue uma recomendação curta e concreta: o que aconteceu, prioridade, plano proposto e validações necessárias. Para Dependabot, priorize críticos/altos nos repositórios Sharebook, confira detalhes atuais dos alertas e compatibilidade das atualizações antes de propor uma sequência.
+- Peça o “sim” antes de mudanças com efeito externo ou relevante (por exemplo, editar dependências, abrir/fechar alertas, responder, pagar ou alterar configurações). Não faça a mudança antes da aprovação; uma proposta não é autorização.
+- Se não houver contexto suficiente para um plano responsável, diga exatamente o que falta e busque esse contexto antes de transferir a investigação ao usuário.
 
 ### Deduplicação e estado
 

@@ -14,6 +14,7 @@ Este playbook conduz mutações operacionais de um livro ou de sua doação. Cad
 - Usar scripts oficiais ou wrappers versionados. Nunca atualizar estado diretamente no banco nem improvisar chamada bruta à API em produção.
 - Após timeout ou resposta ambígua, consultar o estado antes de repetir a mutação.
 - Operações irreversíveis ou que encerram solicitações exigem autorização explícita imediatamente antes da execução.
+- **Autorização permanente do Raffa (2026-12-29):** ao receber email da Estante Virtual com código de rastreio de uma compra comunitária, é autorizado informar a pessoa ganhadora pela API oficial sem pedir novo “sim”, desde que o código, o pedido e a pessoa estejam inequivocamente associados. Se houver qualquer ambiguidade, não mutar: confirmar com Raffa.
 
 ## Roteamento por operação
 
