@@ -15,10 +15,13 @@ Escolha humana assistida por critérios, espelhando a superfície de solicitaç�
 - Não buscar nem expor dados fora dessa superfície: `userId`, contato, endereço, dados de
   perfil ou qualquer outro campo que a pessoa doadora não veja na solicitação.
 - Usar o apelido apresentado pelo Sharebook (ex.: `Interessado 12`) na shortlist e na
-  conversa. O código opaco é apenas identificador técnico interno para registrar a escolha.
+  conversa.
 - O código opaco gerado pelo script é apenas um identificador técnico interno para
   registrar a escolha com segurança. Nunca exibi-lo ao doador quando houver apelido
   anônimo válido.
+- O texto original pode conter dado pessoal escrito pela própria pessoa solicitante. Ele
+  serve à decisão na conversa e não vai para memória, commit nem arquivo versionado
+  (este repo é público).
 - Verificar fatos sobre o livro e o autor quando isso afetar a nota de conexão. Nunca pesquisar a pessoa candidata.
 - Escrita bonita não ganha ponto extra. Texto dramático não prova veracidade. Não usar detector de IA como evidência.
 - A pontuação faz triagem; a decisão final é manual e pertence ao doador.

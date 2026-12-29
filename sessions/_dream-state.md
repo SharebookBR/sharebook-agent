@@ -3,6 +3,25 @@
 Checkpoint oficial da consolidação de memória do projeto.
 
 ## Último dream
+- Data: `2026-12-28`
+- Tipo: `dream semanal agendado (Claude Code), sem Raffa presente`
+- Última memória absorvida: `sessions/2026-12/2026-12-27-paciente-silenciosa-e-pedidos-originais.md`
+- Total de memórias lidas: `2 (a sessão de escolha de ganhador e o Dream do OpenClaw de 2026-12-27)`.
+
+### Consolidação produzida em 2026-12-28
+
+- Rotas alinhadas à nova fronteira da escolha de ganhador (espelhar a tela de doações) em `AGENTS.md`, `operational/INDEX.md` e `book-lifecycle`.
+- `winner-selection`: bullets duplicados unidos; texto original de solicitação não vai para arquivo versionado.
+- Sem playbook nova, split, merge, poda ou mudança em `SOUL.md`. Doctor limpo na abertura e no fechamento.
+- Memória do ciclo: `sessions/2026-12/2026-12-28-dream.md`.
+
+### Orientações para o próximo ciclo
+
+- Fazer `git pull` antes de ler o checkpoint: há dois agendadores de Dream (Claude Code e OpenClaw).
+- Loops novos: código de sanitização sem uso em `winner_selection.py`; skills do OpenClaw citadas fora do repo; prompt da task com caminhos `memory/` e `skills/`.
+- Loops dos checkpoints anteriores preservados.
+
+## Último dream
 - Data: `2026-12-27`
 - Tipo: `dream semanal customizado via OpenClaw cron, sem Raffa presente`
 - Última memória absorvida: `sessions/2026-12/2026-12-22-doacoes-e-visao-geral-em-abas.md`

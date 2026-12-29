@@ -49,7 +49,7 @@ Os endpoints existem no produto, mas o wrapper versionado atual ainda não expõ
 
 ## Escolha de pessoa ganhadora
 
-Quando o livro estiver aguardando decisão da pessoa doadora, este playbook só faz o roteamento. O anonimato, a qualidade mínima da shortlist, a autorização em duas etapas e a mutação de escolha estão em `../winner-selection/PLAYBOOK.md`.
+Quando o livro estiver aguardando decisão da pessoa doadora, este playbook só faz o roteamento. A fronteira de apresentação, a qualidade mínima da shortlist, a autorização e a mutação de escolha estão em `../winner-selection/PLAYBOOK.md`.
 
 ## Limites
 
