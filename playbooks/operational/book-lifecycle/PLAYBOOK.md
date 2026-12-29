@@ -39,14 +39,15 @@ python C:\Repos\SHAREBOOK\sharebook-agent\playbooks\_shared\scripts\production\s
 4. Para livro físico ou digital com abertura futura, usar `--release-date YYYY-MM-DD` junto da aprovação. Confirmar `Scheduled` e a data no retorno; sem data futura, confirmar `Available`.
 5. Validar a transição pelo payload ou uma consulta oficial. Só então comunicar a conclusão.
 
-## Rejeição, cancelamento, envio e entrega
+## Rejeição, cancelamento, rastreio e entrega
 
 Os endpoints existem no produto, mas o wrapper versionado atual ainda não expõe todos esses comandos. Antes de operar:
 
 1. Abrir o script compartilhado e confirmar se há subcomando seguro para a ação pedida.
-2. Se não houver, não usar `curl` nem uma mutação ad hoc. Criar ou estender o wrapper com validação proporcional, testar sem efeitos colaterais e só então executar com autorização explícita.
-3. Registrar a razão fornecida para rejeição ou cancelamento na superfície oficial; não inventar justificativa.
-4. Depois de qualquer transição, consultar o estado final e conferir as consequências esperadas para solicitações e notificações.
+2. Para informar código de rastreio, usar `sharebook_prod_book.py track --id "<ID>" --tracking-number "<CODIGO>"`. O wrapper exige estado `WaitingSend` sem código prévio, faz uma única tentativa de escrita, relê o estado e confirma `Sent` + código exato. Repetir o mesmo comando após sucesso é idempotente; em resposta ambígua, reler o estado antes de qualquer nova tentativa. A API também notifica a pessoa ganhadora.
+3. Para qualquer ação sem subcomando seguro, não usar `curl` nem uma mutação ad hoc. Criar ou estender o wrapper com validação proporcional, testar sem efeitos colaterais e só então executar com autorização explícita.
+4. Registrar a razão fornecida para rejeição ou cancelamento na superfície oficial; não inventar justificativa.
+5. Depois de qualquer transição, consultar o estado final e conferir as consequências esperadas para solicitações e notificações.
 
 ## Escolha de pessoa ganhadora
 

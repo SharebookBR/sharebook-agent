@@ -87,6 +87,7 @@ def request_json(
     body: dict[str, Any] | None = None,
     headers: dict[str, str] | None = None,
     allow_http_error_json: bool = False,
+    retry_transient: bool = True,
 ) -> Any:
     encoded = None
     final_headers = {"Content-Type": "application/json"}
@@ -110,7 +111,7 @@ def request_json(
                     pass
             raise ApiHttpError(exc.code, url, detail) from exc
         except (urllib.error.URLError, TimeoutError, socket.timeout) as exc:
-            if attempt >= 2 or not _is_transient_network_error(exc):
+            if not retry_transient or attempt >= 2 or not _is_transient_network_error(exc):
                 raise
             time.sleep(2 * (attempt + 1))
 

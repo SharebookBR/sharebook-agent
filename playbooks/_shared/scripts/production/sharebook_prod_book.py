@@ -304,6 +304,59 @@ def reject_book(token: str, book_id: str, reason: str) -> Any:
     )
 
 
+def inform_tracking_number(token: str, book_id: str, tracking_number: str) -> dict[str, Any]:
+    """Registra o rastreio pela API, sem repetir uma mutação de resultado ambíguo."""
+    normalized = tracking_number.strip()
+    if not re.fullmatch(r"[A-Za-z0-9-]{5,100}", normalized):
+        raise SystemExit("Codigo de rastreio invalido: use 5 a 100 letras, numeros ou hifens.")
+
+    before = get_book_by_id(token, book_id)
+    if not before:
+        raise SystemExit(f"Livro nao encontrado. ID: {book_id}")
+
+    current_number = str(before.get("trackingNumber") or "").strip()
+    current_status = before.get("status")
+    if current_number == normalized and current_status == "Sent":
+        return {"book": before, "already_registered": True}
+    if current_number:
+        raise SystemExit("O livro ja tem outro codigo de rastreio; nenhuma alteracao foi feita.")
+    if current_status != "WaitingSend":
+        raise SystemExit(
+            f"Estado inesperado do livro ({current_status!r}); esperado 'WaitingSend'. Nenhuma alteracao foi feita."
+        )
+
+    try:
+        request_json(
+            f"{API_BASE}/Book/InformTrackingNumber/{book_id}",
+            method="POST",
+            body={"TrackingNumber": normalized},
+            headers=auth_headers(token),
+            retry_transient=False,
+        )
+    except Exception as exc:
+        # A resposta pode ter se perdido depois de a API persistir e notificar.
+        after_ambiguous = get_book_by_id(token, book_id)
+        if (
+            after_ambiguous
+            and after_ambiguous.get("status") == "Sent"
+            and str(after_ambiguous.get("trackingNumber") or "").strip() == normalized
+        ):
+            return {"book": after_ambiguous, "already_registered": False, "response_ambiguous": True}
+        raise SystemExit(
+            "A API nao confirmou o rastreio; o estado foi relido e nao corresponde ao codigo. "
+            "Nao repita automaticamente. Consulte o estado antes de tentar de novo."
+        ) from exc
+
+    after = get_book_by_id(token, book_id)
+    if (
+        not after
+        or after.get("status") != "Sent"
+        or str(after.get("trackingNumber") or "").strip() != normalized
+    ):
+        raise SystemExit("A API respondeu, mas a verificacao do estado final falhou. Nao repita automaticamente.")
+    return {"book": after, "already_registered": False}
+
+
 def backfill_book_thumbnails(
     token: str,
     overwrite: bool = False,
@@ -605,6 +658,13 @@ def build_parser() -> argparse.ArgumentParser:
     reject_parser.add_argument("--id", required=True)
     reject_parser.add_argument("--reason", required=True)
 
+    tracking_parser = sub.add_parser(
+        "track",
+        help="Registrar codigo de rastreio e notificar a pessoa ganhadora pela API.",
+    )
+    tracking_parser.add_argument("--id", required=True)
+    tracking_parser.add_argument("--tracking-number", required=True)
+
     backfill_parser = sub.add_parser(
         "backfill-thumbnails",
         help="Gerar thumbnails WebP ausentes para as capas existentes.",
@@ -730,6 +790,8 @@ def main() -> int:
             )
         if args.command == "reject":
             return reject_book(token, args.id, args.reason)
+        if args.command == "track":
+            return inform_tracking_number(token, args.id, args.tracking_number)
         if args.command == "backfill-thumbnails":
             return backfill_book_thumbnails(token, args.overwrite, args.batch_size)
         if args.command == "create":
