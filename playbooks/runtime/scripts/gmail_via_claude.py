@@ -38,7 +38,8 @@ def main() -> int:
     tools = [PREFIX + name for name in READ + (ORGANIZE if organize else [])]
     cmd = [
         "claude", "-p",
-        "--model", "sonnet",
+        # Modelo leve: aqui só se busca e devolve e-mail; quem classifica é o agente.
+        "--model", os.environ.get("GMAIL_CLAUDE_MODEL", "haiku"),
         "--no-session-persistence",
         "--permission-mode", "manual",
         "--tools", "ToolSearch",
@@ -79,7 +80,9 @@ def main() -> int:
     if result and result.get("result"):
         print(result["result"])
     used = ", ".join(sorted(set(calls.values()))) or "nenhuma"
-    print(f"[gmail: {ok} chamada(s) ok, {len(errors)} com erro; ferramentas: {used}]")
+    cost = (result or {}).get("total_cost_usd") or 0
+    print(f"[gmail: {ok} chamada(s) ok, {len(errors)} com erro; ferramentas: {used}; "
+          f"custo equivalente: US$ {cost:.4f}]")
 
     if proc.returncode or not result or result.get("is_error"):
         print(f"FALHA: claude saiu com {proc.returncode}. {proc.stderr[-500:]}", file=sys.stderr)
