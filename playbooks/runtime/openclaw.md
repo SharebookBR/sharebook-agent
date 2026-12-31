@@ -259,6 +259,8 @@ Quando o Telegram mostra `⚠️ deepseek (deepseek-v4-pro) returned a billing e
   - Ordem: `openai/gpt-6.2-sol` → `anthropic/claude-sonnet-5-6` (runtime `claude-cli`) → `deepseek/deepseek-v4-pro`.
   - Só pelo Claude Code oficial do container, com login feito pelo Raffa. Não copiar token para o OpenClaw, não usar API key e não ligar créditos de uso.
   - Requisito do OpenClaw 2026.12.22: Claude Code 2.1.299 ou mais novo no container (`claude update`). Versão antiga ou falta de login fazem o Claude falhar em menos de 1 s, e o DeepSeek assume.
+  - Validado em 2026-12-31 com Claude Code 2.1.358. Para refazer o login, no terminal do container: `HOME=/data claude auth login --claudeai`.
+  - O fallback gruda na sessão: conversa que caiu no DeepSeek continua tentando ele primeiro. Testar sempre em sessão nova; no chat, `/new`.
   - As crons têm `--fallbacks deepseek/deepseek-v4-pro` próprio, para não gastar a cota do Claude. Cron nova precisa do mesmo.
   - A cota é a mesma do Claude Code do Raffa. Se a tarefa já usou ferramentas quando o Sol cair, o OpenClaw pula o Claude e vai ao DeepSeek.
 - **`nvidia/*` aparece no catálogo mas não tem auth configurada** (`Missing auth`, confirmado em probe). Precisaria de conta/key nova na NVIDIA NIM antes de ser opção real — não assumir que "aparece na lista" significa "funciona".
