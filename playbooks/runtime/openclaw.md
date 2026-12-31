@@ -65,6 +65,8 @@ Referências: [wrapper Coolify](https://github.com/coollabsio/openclaw), [Docker
 ## Configuração e persistência
 
 - Preferir `openclaw config get|set|unset` para mudanças simples.
+- **Não confundir ferramenta RPC ausente com CLI indisponível.** Neste deployment, se a sessão não expuser uma ferramenta de escrita de config, verificar o caminho SSH documentado para a HostGator (`VPS_HOSTGATOR_SSH`), localizar o container OpenClaw atual via `docker ps` e usar a CLI suportada dentro dele (`docker exec <container> openclaw config ...`). A identidade root dentro do container, sozinha, não prova acesso ao host; o helper SSH é a ponte para o host Docker.
+- Para alterações persistentes via CLI: conferir primeiro o valor atual; rodar `config set`/`config patch --dry-run`; só então gravar; validar com `openclaw config validate`, reler o valor com `config get` e conferir o estado efetivo do subsistema. Em listas, lembrar que `config set` substitui o array inteiro: preservar os itens existentes ao acrescentar outros. Não editar `openclaw.json` diretamente quando a CLI puder fazer a escrita validada.
 - Antes de editar campo incerto, consultar `openclaw config schema` ou `config.schema.lookup`; a validação atual é estrita.
 - Rodar `openclaw config validate` depois de qualquer mudança. Usar `openclaw doctor --fix` somente após ler os achados e entender a migração proposta.
 - A configuração usa hot reload `hybrid` por padrão. `config set` prova persistência, não aplicação; validar o valor efetivo e o estado do subsistema.

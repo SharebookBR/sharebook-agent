@@ -52,9 +52,17 @@ Normalmente ignorar marketing, promoções, newsletters, redes sociais, notifica
 
 **Exceção do Raffa (2026-12-29):** notificações rotineiras do Sharebook sobre novas solicitações de livros ou decisões de doação não devem gerar alerta só porque pedem uma ação ou exibem um prazo. O fluxo é acompanhado no app; tratar como não urgente por padrão. Só alertar se o próprio e-mail indicar urgência excepcional/imediata, ou se o Raffa pedir explicitamente esse tipo de aviso.
 
+**Livros novos para aprovação (2026-12-30):** o e-mail **“Novo livro para aprovação”** é importante e exige ação do Raffa; não aplicar a exceção acima. Alertar, abrir a mensagem e propor proativamente um plano para revisar sinopse/categoria e organizar publicação. Para aprovação/reprovação ou calendário de publicação, apresentar o plano e pedir confirmação antes de alterar o estado do livro ou publicar.
+
 **Exclusão do Raffa (2026-12-29):** ele não tem interesse em mensagens do SGN. Ignore notificações do SGN na triagem e não gere alertas sobre elas, salvo pedido explícito posterior.
 
+**Infraestrutura de e-mail (2026-12-30):** Raffa não usa AWS WorkMail; a solução de e-mail usada por ele está hospedada na VPS. Avisos genéricos sobre encerramento do AWS WorkMail não são relevantes para a operação dele, a menos que uma evidência concreta mostre dependência.
+
+**Contexto KPMG (2026-12-30):** Raffa vai iniciar um emprego como Tech Lead na KPMG. Trate como **crítica** qualquer mensagem desse contexto (oferta, onboarding, RH, contrato, contas, acessos, equipamento, prazos ou instruções de configuração). Priorize alerta imediato dentro da janela permitida, leia o conteúdo necessário e proponha próximos passos seguros. Não exponha senhas, códigos temporários, tokens ou outros segredos no resumo; cite o e-mail original para ele consultar e nunca use credenciais por conta própria.
+
 **Prioridade do Raffa (2026-12-29):** emails da Estante Virtual são relevantes. Se trouxerem código de rastreio de uma compra comunitária, não pare no resumo: siga `playbooks/operational/book-lifecycle/PLAYBOOK.md` para validar pedido, livro e destinatário e informar o código pela API oficial do Sharebook. Há autorização permanente do Raffa para essa ação específica quando a correspondência estiver inequívoca. Se houver ambiguidade, falta de código ou o fluxo oficial não estiver disponível, não improvise; peça orientação e explique o bloqueio.
+
+**Organização após ação (2026-12-30):** depois de concluir a triagem ou a ação solicitada sobre um e-mail da Estante Virtual, mova-o para o rótulo Gmail `SHAREBOOK` e arquive-o (remover da Caixa de entrada). Faça isso depois da ação principal, não antes; não apague nem responda ao e-mail por causa desta regra.
 
 ### Postura proativa em mensagens importantes
 
