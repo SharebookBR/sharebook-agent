@@ -2,6 +2,8 @@
 
 > **Conferido no servidor em 2026-11-13; limites SSR e coletor de logs atualizados pelo Dream de 2026-11-14 a partir de `backlog/done/protecao-sobrecarga-ssr.md` (rodadas 5 e 6).** Esta é uma fotografia operacional; versões, containers e capacidades de observabilidade devem ser rechecados antes de uma intervenção.
 
+> **Mudanças de 2026-12-31:** OpenClaw com limite de 3,5 GB de RAM; browser sidecar e `sharebook-frontend-dev` parados por decisão do Raffa. Detalhes em `../runtime/openclaw.md` e `coolify-vps.md`.
+
 Este documento explica como as peças se encaixam. Para operá-las, ver `coolify-vps.md`, `../engineering/backend.md`, `../engineering/frontend.md` e `../engineering/grafana-cloud-explorer.md`.
 
 ## Mapa

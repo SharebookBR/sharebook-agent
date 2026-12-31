@@ -208,7 +208,7 @@ O OpenClaw divide a máquina com a produção. Em 2026-12-31, dois `ng serve` si
 
 - **Não rodar `ng serve` nem hot reload nesta VPS.** Decisão do Raffa em 2026-12-31: perigoso demais com 8 GB divididos com a produção. Reavaliar só quando houver uma VPS de 16 GB, e com o ok dele. A conta não fecha: o gateway chega a 1,7 GB e um `ng serve` ocupa 1,8 GB, exatamente o limite de 3,5 GB do container.
 - **Outro processo pesado**: medir `MemAvailable` e `SwapFree` em `/proc/meminfo` antes e depois, e desligar ao terminar. HTTP 200 não prova folga.
-- **Reusar o Chromium aberto** em vez de lançar outro pelo Playwright.
+- **Não lançar Chromium por conta própria**: o browser sidecar fica desligado (ver abaixo) e o local consome o limite do container.
 - **Limites do container** (2 CPUs, 3,5 GB de RAM e 512 MB de swap; browser com 1 CPU e 1 GB) vivem em `/usr/local/bin/limitar-coolify.sh`, no host. Depois de recriar o container, rodar o script: a cron só reaplica a cada 6 horas.
 
 ### Browser sidecar: desligado por padrão
@@ -270,7 +270,8 @@ Quando o Telegram mostra `⚠️ deepseek (deepseek-v4-pro) returned a billing e
   - Requisito do OpenClaw 2026.12.22: Claude Code 2.1.299 ou mais novo no container (`claude update`). Versão antiga ou falta de login fazem o Claude falhar em menos de 1 s, e o DeepSeek assume.
   - Validado em 2026-12-31 com Claude Code 2.1.358. Para refazer o login, no terminal do container: `HOME=/data claude auth login --claudeai`.
   - O fallback gruda na sessão: conversa que caiu no DeepSeek continua tentando ele primeiro. Testar sempre em sessão nova; no chat, `/new`.
-  - As crons têm `--fallbacks deepseek/deepseek-v4-pro` próprio, para não gastar a cota do Claude. Cron nova precisa do mesmo.
+  - As crons têm `--fallbacks deepseek/deepseek-v4-pro` próprio, para não gastar a cota do Claude. Cron nova precisa do mesmo. **Exceção em aberto:** desde 2026-12-31 a `Email importante` lê o Gmail por `gmail_via_claude.py` (Claude Haiku), a cada 30 minutos, e isso usa a cota. Confirmar com o Raffa se fica assim.
+  - O login no Claude Code do container também dá acesso aos conectores da conta claude.ai, como o Gmail. Manter allowlist explícita de ferramentas em qualquer script que chame `claude -p`.
   - A cota é a mesma do Claude Code do Raffa. Se a tarefa já usou ferramentas quando o Sol cair, o OpenClaw pula o Claude e vai ao DeepSeek.
 - **`nvidia/*` aparece no catálogo mas não tem auth configurada** (`Missing auth`, confirmado em probe). Precisaria de conta/key nova na NVIDIA NIM antes de ser opção real — não assumir que "aparece na lista" significa "funciona".
 
