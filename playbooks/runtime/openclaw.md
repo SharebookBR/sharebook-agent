@@ -213,7 +213,11 @@ O OpenClaw divide a máquina com a produção. Em 2026-12-31, dois `ng serve` si
 
 ### Gateway não sobe: "state database is busy", role `agent-embedded`
 
-O init hook `/data/openclaw-init/disable-nginx-basic-auth.sh` roda `openclaw config unset` em segundo plano e pode disputar o lock do banco com o gateway. Se perder, o gateway sai com status 1 e o entrypoint não tenta de novo: o container fica de pé e `/healthz` responde 503. `docker restart` do container resolve quando o gateway ganha a corrida; em 2026-12-31 ele perdeu duas vezes e ganhou na terceira. Não apagar lock nem banco.
+Causa em 2026-12-31: o init hook `/data/openclaw-init/disable-nginx-basic-auth.sh` rodava `openclaw config unset` em segundo plano durante o boot e disputava o lock do banco com o gateway. Quem perde sai com status 1, e o entrypoint não tenta de novo: o container fica de pé e `/healthz` responde 503.
+
+Corrigido no mesmo dia: o hook espera o gateway responder em `/healthz`, só chama a CLI se algum bypass de autenticação estiver ligado e mantém o basic auth se não conseguir confirmar que estão desligados. **Regra: nenhum init hook pode chamar a CLI `openclaw` antes de o gateway responder.** As mensagens dele saem no `docker logs` com `[sharebook-init]`.
+
+Se voltar a acontecer, rastrear quem segura o lock antes de insistir em restart; não apagar lock nem banco. Antes de reiniciar, conferir também crons em andamento (`openclaw cron list --json`, campo `runningAtMs`): `openclaw sessions --status-only` não mostra status para elas.
 
 ## Diagnóstico de sessões silenciosas / falhas de modelo
 
