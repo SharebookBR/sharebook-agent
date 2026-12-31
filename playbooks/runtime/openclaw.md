@@ -255,7 +255,12 @@ Quando o Telegram mostra `⚠️ deepseek (deepseek-v4-pro) returned a billing e
 ### Regras duras sobre billing (Raffa, 2026-10-15)
 
 - **Nunca propor trocar OAuth da assinatura ChatGPT Plus por API key paga por token**, mesmo como fix pra esgotamento de cota — ele considera isso fora de questão ("é um crime pra mim"), mesmo que a key já exista sem uso no ambiente (`OPENAI_API_KEY`). Única saída dentro da cota: modelo mais leve da mesma família OAuth (ex: `gpt-5.4-mini`, `gpt-5.6-luna`).
-- **`claude-cli/*` como provider do OpenClaw não é escolha de custo, é proibição de ToS**: desde 2026-04-04 a Anthropic baniu formalmente login/OAuth de assinatura Claude (Free/Pro/Max) em ferramentas de terceiros, citando o OpenClaw nominalmente. Nunca configurar isso como fallback/default, nem para teste — só API key direta da Anthropic (billing por token) seria permitido, e isso cai na mesma regra acima.
+- **Assinatura Claude como fallback: permitida pelo Raffa em 2026-12-31, com risco aceito.** Substitui a proibição de 2026-10-15, baseada no bloqueio de abril. Fontes relidas em 2026-12-31: a Anthropic diz que `claude -p` e apps de terceiros consomem os limites do plano, e que o usuário pode entrar com a própria assinatura no Claude Code não modificado. Ela prefere API key para terceiros, libera a assinatura "a seu critério", pode cobrar de créditos de uso e pode punir quem desvia tráfego. Rechecar as páginas antes de ampliar o uso.
+  - Ordem: `openai/gpt-6.2-sol` → `anthropic/claude-sonnet-5-6` (runtime `claude-cli`) → `deepseek/deepseek-v4-pro`.
+  - Só pelo Claude Code oficial do container, com login feito pelo Raffa. Não copiar token para o OpenClaw, não usar API key e não ligar créditos de uso.
+  - Requisito do OpenClaw 2026.12.22: Claude Code 2.1.299 ou mais novo no container (`claude update`). Versão antiga ou falta de login fazem o Claude falhar em menos de 1 s, e o DeepSeek assume.
+  - As crons têm `--fallbacks deepseek/deepseek-v4-pro` próprio, para não gastar a cota do Claude. Cron nova precisa do mesmo.
+  - A cota é a mesma do Claude Code do Raffa. Se a tarefa já usou ferramentas quando o Sol cair, o OpenClaw pula o Claude e vai ao DeepSeek.
 - **`nvidia/*` aparece no catálogo mas não tem auth configurada** (`Missing auth`, confirmado em probe). Precisaria de conta/key nova na NVIDIA NIM antes de ser opção real — não assumir que "aparece na lista" significa "funciona".
 
 ## Diagnóstico rápido
