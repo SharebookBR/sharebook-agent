@@ -324,6 +324,8 @@ Validar container alvo ausente, status `exited:*`, domínio indisponível e
 produção 200. Em 2026-11-14, isso retirou `sharebook-frontend-dev` após uma
 varredura automática de arquivos sensíveis; a produção permaneceu saudável.
 
+Por padrão a action **apaga o container** (`docker rm -f`) e roda a limpeza do Docker. Para só parar, passar `dockerCleanup: false, removeContainers: false` no `handle`. Foi assim que `sharebook-frontend-dev` foi desativado em 2026-12-31, por decisão do Raffa: `dev.sharebook.com.br` responde 503 e isso é esperado. O auto-deploy da aplicação segue ligado, então um push em `develop` pode religá-la.
+
 ## Higiene recorrente de banco
 - Analisar slow queries em produção deve virar rotina, não só reação quando alguém já está reclamando.
 - Sem observabilidade mínima, discussão de performance vira opinião com fantasia de diagnóstico.
