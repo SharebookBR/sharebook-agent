@@ -206,9 +206,9 @@ Referência oficial: [automações](https://docs.openclaw.ai/cli/cron).
 
 O OpenClaw divide a máquina com a produção. Em 2026-12-31, dois `ng serve` simultâneos derrubaram o site (`sessions/2026-12/2026-12-31-queda-producao-dois-ng-serve-openclaw.md`).
 
-- **Um `ng serve` por vez.** Para trocar porta, host ou flag, derrubar o anterior e confirmar com `pgrep -af "ng serve"` antes de subir o novo.
-- **Medir antes e depois**: `MemAvailable` e `SwapFree` em `/proc/meminfo`. Um `ng serve` do frontend ocupa cerca de 1,8 GB; se não sobrar pelo menos 1 GB, não subir. HTTP 200 não prova folga.
-- **Reusar o Chromium aberto** em vez de lançar outro pelo Playwright, e desligar o dev server ao terminar.
+- **Não rodar `ng serve` nem hot reload nesta VPS.** Decisão do Raffa em 2026-12-31: perigoso demais com 8 GB divididos com a produção. Reavaliar só quando houver uma VPS de 16 GB, e com o ok dele. A conta não fecha: o gateway chega a 1,7 GB e um `ng serve` ocupa 1,8 GB, exatamente o limite de 3,5 GB do container.
+- **Outro processo pesado**: medir `MemAvailable` e `SwapFree` em `/proc/meminfo` antes e depois, e desligar ao terminar. HTTP 200 não prova folga.
+- **Reusar o Chromium aberto** em vez de lançar outro pelo Playwright.
 - **Limites do container** (2 CPUs, 3,5 GB de RAM e 512 MB de swap; browser com 1 CPU e 1 GB) vivem em `/usr/local/bin/limitar-coolify.sh`, no host. Depois de recriar o container, rodar o script: a cron só reaplica a cada 6 horas.
 
 ### Gateway não sobe: "state database is busy", role `agent-embedded`

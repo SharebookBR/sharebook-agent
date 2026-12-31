@@ -8,8 +8,8 @@ skills_used = ["playbooks/runtime/windows-local.md", "playbooks/infra/arquitetur
 skills_missed = []
 skills_updated = ["playbooks/runtime/openclaw.md", "playbooks/infra/coolify-vps.md"]
 facts_changed = ["Fallbacks do OpenClaw: Sol 6.2, depois Claude Sonnet 5.6 via claude-cli, depois DeepSeek; as quatro crons usam só DeepSeek como fallback.", "A proibição de 2026-10-15 ao claude-cli foi substituída por decisão do Raffa, com risco aceito.", "OpenClaw e browser foram parados às 16:06 BRT e religados às 16:16 com limites; o gateway ficou pronto às 16:20:58 BRT.", "dev.sharebook.com.br aponta, desde 15:52 BRT, para a porta 4214 do container OpenClaw via rota dinâmica do Traefik; sem dev server nessa porta, responde 502.", "limitar-coolify.sh agora limita também memória e CPU: OpenClaw com 2 CPUs, 3,5 GB de RAM e 512 MB de swap; browser com 1 CPU, 1 GB e sem swap.", "Um ng serve do frontend com HMR ocupa cerca de 1,7 a 1,8 GB de RSS."]
-open_loops = ["Observar o limite de 1 GB do browser: cerca de 0,8 GB já é memória não recuperável em repouso.", "Decidir o destino da rota sharebook-angular-preview.yaml no Traefik: manter para preview sob demanda ou remover e devolver dev ao container antigo.", "Confirmar se o e-mail que falhou na tentativa 1 às 16:06 BRT foi entregue nas tentativas seguintes.", "Avaliar rodar o hot reload fora da VPS de produção."]
-durable_candidates = ["Nunca manter dois ng serve na VPS: derrubar o anterior antes de subir o próximo.", "Antes de processo pesado na VPS, medir MemAvailable e swap no host; processo de dev só entra se sobrar folga.", "Site respondendo 200 logo depois de subir um processo pesado não prova que a VPS aguenta; medir memória, não só HTTP.", "Workload experimental na VPS de produção precisa de limite de memória no container.", "docker pause não devolve RAM; para aliviar memória, usar stop."]
+open_loops = ["Observar o limite de 1 GB do browser: cerca de 0,8 GB já é memória não recuperável em repouso.", "Decidir o destino da rota sharebook-angular-preview.yaml no Traefik: manter para preview sob demanda ou remover e devolver dev ao container antigo.", "Confirmar se o e-mail que falhou na tentativa 1 às 16:06 BRT foi entregue nas tentativas seguintes."]
+durable_candidates = ["Não rodar ng serve nem hot reload na VPS de 8 GB; reavaliar só com 16 GB e ok do Raffa.", "Antes de processo pesado na VPS, medir MemAvailable e swap no host; processo de dev só entra se sobrar folga.", "Site respondendo 200 logo depois de subir um processo pesado não prova que a VPS aguenta; medir memória, não só HTTP.", "Workload experimental na VPS de produção precisa de limite de memória no container.", "docker pause não devolve RAM; para aliviar memória, usar stop."]
 supersedes = ["sessions/2026-12/2026-12-31-openai-models-and-vps-warmup.md, no ponto do modelo padrão: depois dela o Raffa informou ter colocado o Sol 6.2 como padrão."]
 evidence = ["journalctl -k: OOM kills às 15:57:08, 15:58:29, 16:02:24 e 16:06:17 BRT.", "ps no host durante o incidente: ng serve 4214 com 1,83 GB, ng serve 4213 com 1,69 GB e gateway com 1,32 GB de RSS.", "Sentinel /api/memory/history e /api/load/history, buckets de 5 min.", "Log do OpenClaw: main-thread stall recovery, elapsedMs=791101, signal=SIGKILL.", "Rollout da sessão Codex de 2026-12-31 (thread 01a2cd4d), eventos 18:44 a 19:06 UTC.", "/data/coolify/proxy/dynamic/sharebook-angular-preview.yaml criado às 15:52 BRT.", "Validação pós-parada: home, /livros e /api/category com 200 abaixo de 0,5 s em três rodadas."]
 +++
@@ -24,14 +24,13 @@ Você estava no meio de um trabalho quando tudo parou. Esta seção é o que voc
 
 **Regras a partir de agora:**
 
-1. **Um `ng serve` por vez.** Vai trocar porta, host ou flag? Derrube o anterior, confirme com `pgrep -af "ng serve"` e só então suba o novo.
-2. **Meça antes de subir.** Olhe `MemAvailable` e `SwapFree` em `/proc/meminfo`. Um `ng serve` deste frontend precisa de uns 1,8 GB. Se não sobrar pelo menos 1 GB depois dele, não suba e avise o Raffa.
-3. **Meça de novo depois.** HTTP 200 não basta: às 15:52:58 `www` respondia 200 e, 22 segundos depois, o Gateway já estava travado.
-4. **Teste no browser também custa memória.** Use o Chromium que já está aberto antes de lançar outro pelo Playwright.
-5. **Desligue ao terminar.** Dev server é sob demanda, não residente.
-6. **Você divide a máquina com a produção.** Um erro seu de memória derruba site, API, banco e e-mail.
+1. **Não rode `ng serve` nem hot reload nesta VPS.** Decisão do Raffa, tomada depois do incidente. Só volta à mesa com uma VPS de 16 GB e com o ok dele.
+2. **Para qualquer outro processo pesado, meça antes e depois.** Olhe `MemAvailable` e `SwapFree` em `/proc/meminfo`. HTTP 200 não basta: às 15:52:58 `www` respondia 200 e, 22 segundos depois, o Gateway já estava travado.
+3. **Teste no browser também custa memória.** Use o Chromium que já está aberto antes de lançar outro pelo Playwright.
+4. **Desligue ao terminar.**
+5. **Você divide a máquina com a produção.** Um erro seu de memória derruba site, API, banco e e-mail.
 
-**Seu container agora tem limite:** 2 CPUs, 3,5 GB de RAM e 512 MB de swap. O browser tem 1 CPU e 1 GB. Cabe o Gateway e um `ng serve`, com pouca folga. Se passar disso, o kernel mata processos dentro do seu container, e isso pode incluir o próprio Gateway.
+**Seu container agora tem limite:** 2 CPUs, 3,5 GB de RAM e 512 MB de swap. O browser tem 1 CPU e 1 GB. Se passar disso, o kernel mata processos dentro do seu container, e isso pode incluir o próprio Gateway.
 
 **Como está o que você deixou:**
 
@@ -39,7 +38,7 @@ Você estava no meio de um trabalho quando tudo parou. Esta seção é o que voc
 - A turn foi abortada às 16:06 BRT, durante o teste de HMR em `https://dev.sharebook.com.br`.
 - Esse teste acrescentava uma linha provisória ao stylesheet global do worktree `sharebook-frontend-closed-donation`. Conferi: o worktree está limpo, não sobrou nada.
 - A branch `fix/request-closed-donation` está alinhada com o remoto. A correção de Meus Pedidos está salva.
-- Os dois `ng serve` não existem mais. O script `/data/workspace/var/sharebook-preview/start.sh` continua lá: **não rode sem seguir as regras acima.**
+- Os dois `ng serve` não existem mais. O script `/data/workspace/var/sharebook-preview/start.sh` continua lá: **não rode.**
 - Sua rota no Traefik continua ativa e aponta para uma porta sem ninguém: `dev.sharebook.com.br` responde 502. O container antigo de dev segue de pé. Não mexa nisso antes de combinar com o Raffa.
 - Visto do host, o Git marca seus worktrees como `prunable`, porque o caminho `/data/workspace` só existe dentro do container. **É falso positivo: não rode `git worktree prune` a partir do host.**
 - Há trabalho sem commit em `sharebook-backend` (`EngineeringTelemetryTests.cs`) e em `sharebook-ebook-importer` (`translation_runner.py`, o teste dele e uma sinopse). Não toquei em nada.
@@ -106,7 +105,7 @@ docker update --cpus="2" --memory="3584m" --memory-swap="4g" openclaw-uj0tkohotw
 docker update --cpus="1" --memory="1g" --memory-swap="1g" browser-uj0tkohotwrp4epy0leaz28z
 ```
 
-A conta: Gateway (1,3 GB) mais um `ng serve` (1,8 GB) cabem em 3,5 GB, com pouca folga. Um segundo estoura dentro do container, sem derrubar a produção. A linha do `coolify-realtime`, que não existe mais, saiu do script. Backup do original em `/root/limitar-coolify.sh.bak-20261231`.
+A conta inicial era Gateway (1,3 GB) mais um `ng serve` (1,8 GB) dentro de 3,5 GB. Medido depois, o Gateway chegou a 1,7 GB e a folga sumiu, o que reforça a decisão de não usar hot reload aqui. Um segundo estoura dentro do container, sem derrubar a produção. A linha do `coolify-realtime`, que não existe mais, saiu do script. Backup do original em `/root/limitar-coolify.sh.bak-20261231`.
 
 - **Memória antes da mudança.** Decisão do Raffa: registrar primeiro, para o agente do OpenClaw ler assim que voltar.
 
@@ -114,7 +113,7 @@ A conta: Gateway (1,3 GB) mais um `ng serve` (1,8 GB) cabem em 3,5 GB, com pouca
 
 ## Contexto relevante
 
-- O Raffa vê muito valor no hot reload conduzido pelo OpenClaw: "um ganho de produtividade incrível". O objetivo continua válido; o que falhou foi o orçamento de memória.
+- O Raffa vê muito valor no hot reload conduzido pelo OpenClaw: "um ganho de produtividade incrível". Mesmo assim, decidiu não usar nesta VPS: "muito perigoso". Fica para quando houver uma de 16 GB.
 - O Raffa autorizou o reaproveitamento de `dev.sharebook.com.br`, que estava sem uso. A troca de rota não foi o erro.
 - `limitar-coolify.sh` roda no boot e a cada 6 horas. Container recriado pode ficar até 6 horas sem limite. Foi o caso do `coolify-sentinel`, que morreu e voltou durante o incidente.
 - A VPS já opera com swap ocupado em repouso. A folga real é menor do que o total de RAM sugere.
