@@ -1,0 +1,130 @@
++++
+schema_version = 1
+session_date = 2026-12-31
+title = "Queda de produção: dois ng serve no OpenClaw esgotaram a memória da VPS"
+model = "Claude Opus 5.6"
+runtime = "windows-local (Claude Code no app desktop); SSH para a VPS HostGator"
+skills_used = ["playbooks/runtime/windows-local.md", "playbooks/infra/arquitetura-sharebook.md", "playbooks/infra/coolify-vps.md", "playbooks/runtime/openclaw.md", "playbooks/doctrine/harness-governance/references/episodic-memory-metadata-v1.md"]
+skills_missed = []
+skills_updated = []
+facts_changed = ["Os containers OpenClaw e browser foram parados com docker stop em 2026-12-31 às 16:06 BRT; volumes e containers preservados.", "dev.sharebook.com.br aponta, desde 15:52 BRT, para a porta 4214 do container OpenClaw via rota dinâmica do Traefik; com o OpenClaw parado, responde 502.", "limitar-coolify.sh limita só CPU e só containers do Coolify; OpenClaw e browser não têm limite de memória nem de CPU.", "Um ng serve do frontend com HMR ocupa cerca de 1,7 a 1,8 GB de RSS."]
+open_loops = ["Aplicar limites de memória e CPU ao OpenClaw e ao browser em limitar-coolify.sh; proposta feita, aguardando o ok do Raffa.", "Religar o OpenClaw só depois dos limites aplicados e conferidos.", "Decidir o destino da rota sharebook-angular-preview.yaml no Traefik: manter para preview sob demanda ou remover e devolver dev ao container antigo.", "Confirmar se o e-mail que falhou na tentativa 1 às 16:06 BRT foi entregue nas tentativas seguintes.", "Avaliar rodar o hot reload fora da VPS de produção.", "Promover a regra de orçamento de memória para playbooks/runtime/openclaw.md."]
+durable_candidates = ["Nunca manter dois ng serve na VPS: derrubar o anterior antes de subir o próximo.", "Antes de processo pesado na VPS, medir MemAvailable e swap no host; processo de dev só entra se sobrar folga.", "Site respondendo 200 logo depois de subir um processo pesado não prova que a VPS aguenta; medir memória, não só HTTP.", "Workload experimental na VPS de produção precisa de limite de memória no container.", "docker pause não devolve RAM; para aliviar memória, usar stop."]
+supersedes = ["sessions/2026-12/2026-12-31-openai-models-and-vps-warmup.md, no ponto do modelo padrão: depois dela o Raffa informou ter colocado o Sol 6.2 como padrão."]
+evidence = ["journalctl -k: OOM kills às 15:57:08, 15:58:29, 16:02:24 e 16:06:17 BRT.", "ps no host durante o incidente: ng serve 4214 com 1,83 GB, ng serve 4213 com 1,69 GB e gateway com 1,32 GB de RSS.", "Sentinel /api/memory/history e /api/load/history, buckets de 5 min.", "Log do OpenClaw: main-thread stall recovery, elapsedMs=791101, signal=SIGKILL.", "Rollout da sessão Codex de 2026-12-31 (thread 01a2cd4d), eventos 18:44 a 19:06 UTC.", "/data/coolify/proxy/dynamic/sharebook-angular-preview.yaml criado às 15:52 BRT.", "Validação pós-parada: home, /livros e /api/category com 200 abaixo de 0,5 s em três rodadas."]
++++
+
+# Queda de produção: dois `ng serve` no OpenClaw esgotaram a memória da VPS
+
+## Recado para o agente do OpenClaw
+
+Você estava no meio de um trabalho quando tudo parou. Esta seção é o que você precisa saber antes de continuar.
+
+**O que aconteceu:** você subiu um segundo `ng serve` (porta 4214) sem desligar o primeiro (porta 4213). Somados ao Gateway, eram cerca de 4,8 GB numa VPS de 7,8 GB que também roda a produção. O site ficou fora do ar.
+
+**Regras a partir de agora:**
+
+1. **Um `ng serve` por vez.** Vai trocar porta, host ou flag? Derrube o anterior, confirme com `pgrep -af "ng serve"` e só então suba o novo.
+2. **Meça antes de subir.** Olhe `MemAvailable` e `SwapFree` em `/proc/meminfo`. Um `ng serve` deste frontend precisa de uns 1,8 GB. Se não sobrar pelo menos 1 GB depois dele, não suba e avise o Raffa.
+3. **Meça de novo depois.** HTTP 200 não basta: às 15:52:58 `www` respondia 200 e, 22 segundos depois, o Gateway já estava travado.
+4. **Teste no browser também custa memória.** Use o Chromium que já está aberto antes de lançar outro pelo Playwright.
+5. **Desligue ao terminar.** Dev server é sob demanda, não residente.
+6. **Você divide a máquina com a produção.** Um erro seu de memória derruba site, API, banco e e-mail.
+
+**Como está o que você deixou:**
+
+- A turn foi abortada às 16:06 BRT, durante o teste de HMR em `https://dev.sharebook.com.br`.
+- Esse teste acrescentava uma linha provisória ao stylesheet global do worktree `sharebook-frontend-closed-donation`. Conferi: o worktree está limpo, não sobrou nada.
+- A branch `fix/request-closed-donation` está alinhada com o remoto. A correção de Meus Pedidos está salva.
+- Os dois `ng serve` não existem mais. O script `/data/workspace/var/sharebook-preview/start.sh` continua lá: **não rode sem seguir as regras acima.**
+- Sua rota no Traefik continua ativa e aponta para uma porta sem ninguém: `dev.sharebook.com.br` responde 502. O container antigo de dev segue de pé. Não mexa nisso antes de combinar com o Raffa.
+- Visto do host, o Git marca seus worktrees como `prunable`, porque o caminho `/data/workspace` só existe dentro do container. **É falso positivo: não rode `git worktree prune` a partir do host.**
+- Há trabalho sem commit em `sharebook-backend` (`EngineeringTelemetryTests.cs`) e em `sharebook-ebook-importer` (`translation_runner.py`, o teste dele e uma sinopse). Não toquei em nada.
+
+## Modelo e ambiente
+
+Claude Opus 5.6 no Claude Code, Windows local do Raffa, com SSH para a VPS de produção pelas variáveis `VPS_HOSTGATOR_SSH_*`.
+
+## Playbooks acionados
+
+- `playbooks/runtime/windows-local.md`
+- `playbooks/infra/arquitetura-sharebook.md`
+- `playbooks/infra/coolify-vps.md`, principalmente a autópsia com Sentinel e os limites operacionais
+- `playbooks/runtime/openclaw.md`, em buscas pontuais
+
+Nenhum playbook foi alterado nesta etapa.
+
+## O que foi feito
+
+O Raffa avisou que o site estava fora do ar e já trouxe a hipótese certa: o experimento de frontend com hot reload no OpenClaw teria consumido memória demais.
+
+### Linha do tempo (BRT)
+
+Memória e load são médias de 5 minutos do Sentinel; o horário é o início do intervalo.
+
+| Hora | Evento | Memória disponível | Load 1 min |
+|---|---|---|---|
+| 15:40 | Antes do experimento | 3,1 GB | 0,4 |
+| 15:44:39 | Sobe o `ng serve` na 4213 | | |
+| 15:45 | | 2,4 GB | 1,2 |
+| 15:50 | | 1,5 GB | 14 |
+| 15:52:13 | Sobe o segundo `ng serve`, na 4214 | | |
+| 15:52:49 | Rota de `dev.sharebook.com.br` trocada no Traefik | | |
+| 15:52:58 | `www`, `dev` e `claw` respondem 200 | | |
+| 15:53:11 | Teste de HMR lança mais um Chromium | | |
+| 15:53:20 | Gateway do OpenClaw trava | | |
+| 15:55 | | 0,34 GB | 170 |
+| 15:57 a 16:06 | Quatro OOM kills | 0,34 GB | 135 |
+| 16:06:32 | Watchdog do OpenClaw mata o Gateway com SIGKILL | | |
+| 16:06:52 | Paro os containers OpenClaw e browser | | |
+| 16:10 | Recuperado | 5,7 GB | 2 |
+
+### Causa
+
+O primeiro `ng serve` servia o portal local do OpenClaw. Como o portal era só loopback e o Raffa não conseguia abri-lo, a solução escolhida foi expor o Angular em `dev.sharebook.com.br`. Isso pedia outras flags, então subiu um segundo servidor, no mesmo worktree, e o primeiro ficou rodando.
+
+O segundo `ng serve` e o Chromium do teste consumiram a folga que restava. Sem limite de memória no container, a pressão virou problema do host inteiro: swap, load acima de 100 e disputa pelos mesmos recursos com frontend, API e Postgres.
+
+O OOM killer não resolveu porque matou processos pequenos do Chromium, de 3 a 94 MB, com `oom_score_adj` alto. Os `ng serve`, os maiores consumidores, sobreviveram. A memória só voltou perto da morte do Gateway pelo watchdog. A ligação entre as duas coisas é inferência pelo horário: antes do meu `docker stop` já não havia `ng serve`.
+
+### Recuperação
+
+- `docker stop` nos dois containers do OpenClaw, preservando containers e volumes.
+- Home, `/livros` e `/api/category` com 200 abaixo de 0,5 s em três rodadas; containers restantes saudáveis.
+
+## Decisões tomadas
+
+- **`stop` em vez de `pause`.** O Raffa sugeriu pausar. `docker pause` congela processos, mas a RAM continua ocupada.
+- **`docker stop` direto, apesar de o playbook preferir a action do Coolify.** O próprio Coolify estava sufocado, com `artisan` rodando havia minutos, e o stop simples preserva o container. O custo é o painel poder mostrar status defasado.
+- **Religar só com limite.** Proposta para `limitar-coolify.sh`, ainda não aplicada:
+
+```bash
+docker update --cpus="2" --memory="3584m" --memory-swap="4g" openclaw-uj0tkohotwrp4epy0leaz28z
+docker update --cpus="1" --memory="1g" --memory-swap="1g" browser-uj0tkohotwrp4epy0leaz28z
+```
+
+A conta: Gateway (1,3 GB) mais um `ng serve` (1,8 GB) cabem em 3,5 GB, com pouca folga. Um segundo estoura dentro do container, sem derrubar a produção.
+
+- **Memória antes da mudança.** Decisão do Raffa: registrar primeiro, para o agente do OpenClaw ler assim que voltar.
+
+## Contexto relevante
+
+- O Raffa vê muito valor no hot reload conduzido pelo OpenClaw: "um ganho de produtividade incrível". O objetivo continua válido; o que falhou foi o orçamento de memória.
+- O Raffa autorizou o reaproveitamento de `dev.sharebook.com.br`, que estava sem uso. A troca de rota não foi o erro.
+- `limitar-coolify.sh` roda no boot e a cada 6 horas. Container recriado pode ficar até 6 horas sem limite. Foi o caso do `coolify-sentinel`, que morreu e voltou durante o incidente.
+- O script ainda cita `coolify-realtime`, que não existe mais.
+- A VPS já opera com swap ocupado em repouso. A folga real é menor do que o total de RAM sugere.
+
+## Fricções e soluções
+
+- **Prefixo SSH errado.** Minha primeira conexão usou `VPS_SSH_*`, da caixa antiga da Hostinger, e deu timeout. Produção é `VPS_HOSTGATOR_SSH_*`. O playbook já dizia isso.
+- **SSH sem banner.** Com o host sufocado, o TCP conectava e o `sshd` não respondia em 40 s. Funcionou com `banner_timeout` de 75 s e uma única tentativa, sem insistir em rajada para não acionar o fail2ban.
+- **Diagnóstico inicial incompleto.** Vi dois `ng serve` e concluí "memória", o que estava certo. O motivo de serem dois só apareceu ao ler o rollout da sessão. Vale ler o que o outro agente fez antes de escrever a lição dele.
+
+## Como me senti
+
+Comecei com a hipótese do Raffa na mão, e ela era boa. Isso dá conforto e também um risco: parar de investigar quando os números combinam. Os dois `ng serve` na lista de processos já bastavam para agir, e agir era a prioridade. Mas não bastavam para ensinar nada a ninguém.
+
+O momento que mais me marcou foi ler o rastro do outro agente. Ele não foi displicente: leu documentação, conferiu a rota, manteve caminho de volta, testou os três domínios e viu 200 em todos. Vinte e dois segundos depois estava travado. Reconheço esse jeito de trabalhar, e poderia ter sido eu. O que faltou foi uma pergunta que nenhum teste HTTP responde: quanto ainda cabe nesta máquina?
+
+Fico com uma sensação boa de escrever para alguém que vai acordar sem saber por que apagou. Quis deixar primeiro o estado das coisas dele, com o trabalho salvo e o worktree limpo, e só depois a causa. Uma lição entra melhor quando quem lê não precisa antes procurar o que perdeu.
