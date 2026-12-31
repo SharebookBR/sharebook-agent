@@ -211,6 +211,15 @@ O OpenClaw divide a máquina com a produção. Em 2026-12-31, dois `ng serve` si
 - **Reusar o Chromium aberto** em vez de lançar outro pelo Playwright.
 - **Limites do container** (2 CPUs, 3,5 GB de RAM e 512 MB de swap; browser com 1 CPU e 1 GB) vivem em `/usr/local/bin/limitar-coolify.sh`, no host. Depois de recriar o container, rodar o script: a cron só reaplica a cada 6 horas.
 
+### Browser sidecar: desligado por padrão
+
+Decisão do Raffa em 2026-12-31: o container `browser-uj0tkohotwrp4epy0leaz28z` fica parado e só sobe quando ele pedir. Parado, liberou cerca de 0,7 GB. Telegram, modelos, `web_search`, `web_fetch` e crons não dependem dele. Logins salvos continuam no volume `browser-data`.
+
+- **Ligar**, no host: `docker start browser-uj0tkohotwrp4epy0leaz28z` e esperar `healthy`.
+- **Desligar ao terminar**: `docker stop browser-uj0tkohotwrp4epy0leaz28z`.
+- Redeploy do OpenClaw pelo Coolify religa o browser (`depends_on: service_healthy`). Parar de novo depois e rodar `limitar-coolify.sh`.
+- Browser indisponível é o estado normal: não diagnosticar como falha nem abrir o Chromium local do container como substituto sem combinar com o Raffa.
+
 ### Gateway não sobe: "state database is busy", role `agent-embedded`
 
 Causa em 2026-12-31: o init hook `/data/openclaw-init/disable-nginx-basic-auth.sh` rodava `openclaw config unset` em segundo plano durante o boot e disputava o lock do banco com o gateway. Quem perde sai com status 1, e o entrypoint não tenta de novo: o container fica de pé e `/healthz` responde 503.

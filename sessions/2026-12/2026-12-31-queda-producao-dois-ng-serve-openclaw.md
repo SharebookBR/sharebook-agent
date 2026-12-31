@@ -7,8 +7,8 @@ runtime = "windows-local (Claude Code no app desktop); SSH para a VPS HostGator"
 skills_used = ["playbooks/runtime/windows-local.md", "playbooks/infra/arquitetura-sharebook.md", "playbooks/infra/coolify-vps.md", "playbooks/runtime/openclaw.md", "playbooks/doctrine/harness-governance/references/episodic-memory-metadata-v1.md"]
 skills_missed = []
 skills_updated = ["playbooks/runtime/openclaw.md", "playbooks/infra/coolify-vps.md"]
-facts_changed = ["Fallbacks do OpenClaw: Sol 6.2, depois Claude Sonnet 5.6 via claude-cli, depois DeepSeek; as quatro crons usam só DeepSeek como fallback.", "A proibição de 2026-10-15 ao claude-cli foi substituída por decisão do Raffa, com risco aceito.", "OpenClaw e browser foram parados às 16:06 BRT e religados às 16:16 com limites; o gateway ficou pronto às 16:20:58 BRT.", "dev.sharebook.com.br foi desativado em 2026-12-31: rota do preview removida do Traefik e sharebook-frontend-dev parado no Coolify; o endereço responde 503.", "limitar-coolify.sh agora limita também memória e CPU: OpenClaw com 2 CPUs, 3,5 GB de RAM e 512 MB de swap; browser com 1 CPU, 1 GB e sem swap.", "Um ng serve do frontend com HMR ocupa cerca de 1,7 a 1,8 GB de RSS."]
-open_loops = ["Observar o limite de 1 GB do browser: cerca de 0,8 GB já é memória não recuperável em repouso.", "Confirmar se o e-mail que falhou na tentativa 1 às 16:06 BRT foi entregue nas tentativas seguintes."]
+facts_changed = ["O browser sidecar do OpenClaw fica desligado por padrão desde 2026-12-31; ligar só a pedido do Raffa.", "Fallbacks do OpenClaw: Sol 6.2, depois Claude Sonnet 5.6 via claude-cli, depois DeepSeek; as quatro crons usam só DeepSeek como fallback.", "A proibição de 2026-10-15 ao claude-cli foi substituída por decisão do Raffa, com risco aceito.", "OpenClaw e browser foram parados às 16:06 BRT e religados às 16:16 com limites; o gateway ficou pronto às 16:20:58 BRT.", "dev.sharebook.com.br foi desativado em 2026-12-31: rota do preview removida do Traefik e sharebook-frontend-dev parado no Coolify; o endereço responde 503.", "limitar-coolify.sh agora limita também memória e CPU: OpenClaw com 2 CPUs, 3,5 GB de RAM e 512 MB de swap; browser com 1 CPU, 1 GB e sem swap.", "Um ng serve do frontend com HMR ocupa cerca de 1,7 a 1,8 GB de RSS."]
+open_loops = ["Confirmar se o e-mail que falhou na tentativa 1 às 16:06 BRT foi entregue nas tentativas seguintes."]
 durable_candidates = ["Não rodar ng serve nem hot reload na VPS de 8 GB; reavaliar só com 16 GB e ok do Raffa.", "Antes de processo pesado na VPS, medir MemAvailable e swap no host; processo de dev só entra se sobrar folga.", "Site respondendo 200 logo depois de subir um processo pesado não prova que a VPS aguenta; medir memória, não só HTTP.", "Workload experimental na VPS de produção precisa de limite de memória no container.", "docker pause não devolve RAM; para aliviar memória, usar stop."]
 supersedes = ["sessions/2026-12/2026-12-31-openai-models-and-vps-warmup.md, no ponto do modelo padrão: depois dela o Raffa informou ter colocado o Sol 6.2 como padrão."]
 evidence = ["journalctl -k: OOM kills às 15:57:08, 15:58:29, 16:02:24 e 16:06:17 BRT.", "ps no host durante o incidente: ng serve 4214 com 1,83 GB, ng serve 4213 com 1,69 GB e gateway com 1,32 GB de RSS.", "Sentinel /api/memory/history e /api/load/history, buckets de 5 min.", "Log do OpenClaw: main-thread stall recovery, elapsedMs=791101, signal=SIGKILL.", "Rollout da sessão Codex de 2026-12-31 (thread 01a2cd4d), eventos 18:44 a 19:06 UTC.", "/data/coolify/proxy/dynamic/sharebook-angular-preview.yaml criado às 15:52 BRT.", "Validação pós-parada: home, /livros e /api/category com 200 abaixo de 0,5 s em três rodadas."]
@@ -26,7 +26,7 @@ Você estava no meio de um trabalho quando tudo parou. Esta seção é o que voc
 
 1. **Não rode `ng serve` nem hot reload nesta VPS.** Decisão do Raffa, tomada depois do incidente. Só volta à mesa com uma VPS de 16 GB e com o ok dele.
 2. **Para qualquer outro processo pesado, meça antes e depois.** Olhe `MemAvailable` e `SwapFree` em `/proc/meminfo`. HTTP 200 não basta: às 15:52:58 `www` respondia 200 e, 22 segundos depois, o Gateway já estava travado.
-3. **Teste no browser também custa memória.** Use o Chromium que já está aberto antes de lançar outro pelo Playwright.
+3. **Teste no browser também custa memória.** O browser sidecar agora fica desligado: se precisar dele, peça ao Raffa, e não abra o Chromium local no lugar.
 4. **Desligue ao terminar.**
 5. **Você divide a máquina com a produção.** Um erro seu de memória derruba site, API, banco e e-mail.
 
@@ -111,6 +111,7 @@ A conta inicial era Gateway (1,3 GB) mais um `ng serve` (1,8 GB) dentro de 3,5 G
 
 - **Assinatura Claude como fallback.** Pedido do Raffa no mesmo dia, com o Sol 6.2 em cooldown. Regras e fontes em `playbooks/runtime/openclaw.md`, seção de billing. Validado às 16:45 BRT: login pela assinatura, Sol em cooldown e Claude Sonnet 5.6 respondendo em 4 s.
 
+- **Browser sidecar desligado por padrão.** Não é usado pelas crons e ocupava cerca de 0,7 GB. Como ligar: `playbooks/runtime/openclaw.md`.
 - **Dev desativado.** Nada foi apagado: a rota está em `/root/sharebook-angular-preview.yaml.desativada-20261231`, no host, e o container ficou parado, com a imagem preservada. O auto-deploy dessa aplicação também foi desligado no Coolify.
 
 ## Contexto relevante
