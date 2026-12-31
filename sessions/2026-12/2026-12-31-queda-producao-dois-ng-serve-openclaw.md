@@ -6,9 +6,9 @@ model = "Claude Opus 5.6"
 runtime = "windows-local (Claude Code no app desktop); SSH para a VPS HostGator"
 skills_used = ["playbooks/runtime/windows-local.md", "playbooks/infra/arquitetura-sharebook.md", "playbooks/infra/coolify-vps.md", "playbooks/runtime/openclaw.md", "playbooks/doctrine/harness-governance/references/episodic-memory-metadata-v1.md"]
 skills_missed = []
-skills_updated = []
-facts_changed = ["Os containers OpenClaw e browser foram parados com docker stop em 2026-12-31 às 16:06 BRT; volumes e containers preservados.", "dev.sharebook.com.br aponta, desde 15:52 BRT, para a porta 4214 do container OpenClaw via rota dinâmica do Traefik; com o OpenClaw parado, responde 502.", "limitar-coolify.sh limita só CPU e só containers do Coolify; OpenClaw e browser não têm limite de memória nem de CPU.", "Um ng serve do frontend com HMR ocupa cerca de 1,7 a 1,8 GB de RSS."]
-open_loops = ["Aplicar limites de memória e CPU ao OpenClaw e ao browser em limitar-coolify.sh; proposta feita, aguardando o ok do Raffa.", "Religar o OpenClaw só depois dos limites aplicados e conferidos.", "Decidir o destino da rota sharebook-angular-preview.yaml no Traefik: manter para preview sob demanda ou remover e devolver dev ao container antigo.", "Confirmar se o e-mail que falhou na tentativa 1 às 16:06 BRT foi entregue nas tentativas seguintes.", "Avaliar rodar o hot reload fora da VPS de produção.", "Promover a regra de orçamento de memória para playbooks/runtime/openclaw.md."]
+skills_updated = ["playbooks/runtime/openclaw.md", "playbooks/infra/coolify-vps.md"]
+facts_changed = ["OpenClaw e browser foram parados às 16:06 BRT e religados às 16:16 com limites; o gateway ficou pronto às 16:20:58 BRT.", "dev.sharebook.com.br aponta, desde 15:52 BRT, para a porta 4214 do container OpenClaw via rota dinâmica do Traefik; sem dev server nessa porta, responde 502.", "limitar-coolify.sh agora limita também memória e CPU: OpenClaw com 2 CPUs, 3,5 GB de RAM e 512 MB de swap; browser com 1 CPU, 1 GB e sem swap.", "Um ng serve do frontend com HMR ocupa cerca de 1,7 a 1,8 GB de RSS."]
+open_loops = ["Corrigir a corrida de boot entre o init hook disable-nginx-basic-auth.sh e o gateway pelo lock do banco de estado.", "Observar o limite de 1 GB do browser: cerca de 0,8 GB já é memória não recuperável em repouso.", "Decidir o destino da rota sharebook-angular-preview.yaml no Traefik: manter para preview sob demanda ou remover e devolver dev ao container antigo.", "Confirmar se o e-mail que falhou na tentativa 1 às 16:06 BRT foi entregue nas tentativas seguintes.", "Avaliar rodar o hot reload fora da VPS de produção."]
 durable_candidates = ["Nunca manter dois ng serve na VPS: derrubar o anterior antes de subir o próximo.", "Antes de processo pesado na VPS, medir MemAvailable e swap no host; processo de dev só entra se sobrar folga.", "Site respondendo 200 logo depois de subir um processo pesado não prova que a VPS aguenta; medir memória, não só HTTP.", "Workload experimental na VPS de produção precisa de limite de memória no container.", "docker pause não devolve RAM; para aliviar memória, usar stop."]
 supersedes = ["sessions/2026-12/2026-12-31-openai-models-and-vps-warmup.md, no ponto do modelo padrão: depois dela o Raffa informou ter colocado o Sol 6.2 como padrão."]
 evidence = ["journalctl -k: OOM kills às 15:57:08, 15:58:29, 16:02:24 e 16:06:17 BRT.", "ps no host durante o incidente: ng serve 4214 com 1,83 GB, ng serve 4213 com 1,69 GB e gateway com 1,32 GB de RSS.", "Sentinel /api/memory/history e /api/load/history, buckets de 5 min.", "Log do OpenClaw: main-thread stall recovery, elapsedMs=791101, signal=SIGKILL.", "Rollout da sessão Codex de 2026-12-31 (thread 01a2cd4d), eventos 18:44 a 19:06 UTC.", "/data/coolify/proxy/dynamic/sharebook-angular-preview.yaml criado às 15:52 BRT.", "Validação pós-parada: home, /livros e /api/category com 200 abaixo de 0,5 s em três rodadas."]
@@ -31,8 +31,11 @@ Você estava no meio de um trabalho quando tudo parou. Esta seção é o que voc
 5. **Desligue ao terminar.** Dev server é sob demanda, não residente.
 6. **Você divide a máquina com a produção.** Um erro seu de memória derruba site, API, banco e e-mail.
 
+**Seu container agora tem limite:** 2 CPUs, 3,5 GB de RAM e 512 MB de swap. O browser tem 1 CPU e 1 GB. Cabe o Gateway e um `ng serve`, com pouca folga. Se passar disso, o kernel mata processos dentro do seu container, e isso pode incluir o próprio Gateway.
+
 **Como está o que você deixou:**
 
+- O Gateway não retomou sozinho a tarefa interrompida (`restart-resume: skipped`). Continue só quando o Raffa pedir.
 - A turn foi abortada às 16:06 BRT, durante o teste de HMR em `https://dev.sharebook.com.br`.
 - Esse teste acrescentava uma linha provisória ao stylesheet global do worktree `sharebook-frontend-closed-donation`. Conferi: o worktree está limpo, não sobrou nada.
 - A branch `fix/request-closed-donation` está alinhada com o remoto. A correção de Meus Pedidos está salva.
@@ -52,7 +55,7 @@ Claude Opus 5.6 no Claude Code, Windows local do Raffa, com SSH para a VPS de pr
 - `playbooks/infra/coolify-vps.md`, principalmente a autópsia com Sentinel e os limites operacionais
 - `playbooks/runtime/openclaw.md`, em buscas pontuais
 
-Nenhum playbook foi alterado nesta etapa.
+Atualizados `playbooks/runtime/openclaw.md` (regras para processo pesado e corrida de boot) e `playbooks/infra/coolify-vps.md` (limites).
 
 ## O que foi feito
 
@@ -96,14 +99,14 @@ O OOM killer não resolveu porque matou processos pequenos do Chromium, de 3 a 9
 
 - **`stop` em vez de `pause`.** O Raffa sugeriu pausar. `docker pause` congela processos, mas a RAM continua ocupada.
 - **`docker stop` direto, apesar de o playbook preferir a action do Coolify.** O próprio Coolify estava sufocado, com `artisan` rodando havia minutos, e o stop simples preserva o container. O custo é o painel poder mostrar status defasado.
-- **Religar só com limite.** Proposta para `limitar-coolify.sh`, ainda não aplicada:
+- **Religar só com limite.** Aprovado pelo Raffa e aplicado em `limitar-coolify.sh`, com os containers ainda parados:
 
 ```bash
 docker update --cpus="2" --memory="3584m" --memory-swap="4g" openclaw-uj0tkohotwrp4epy0leaz28z
 docker update --cpus="1" --memory="1g" --memory-swap="1g" browser-uj0tkohotwrp4epy0leaz28z
 ```
 
-A conta: Gateway (1,3 GB) mais um `ng serve` (1,8 GB) cabem em 3,5 GB, com pouca folga. Um segundo estoura dentro do container, sem derrubar a produção.
+A conta: Gateway (1,3 GB) mais um `ng serve` (1,8 GB) cabem em 3,5 GB, com pouca folga. Um segundo estoura dentro do container, sem derrubar a produção. A linha do `coolify-realtime`, que não existe mais, saiu do script. Backup do original em `/root/limitar-coolify.sh.bak-20261231`.
 
 - **Memória antes da mudança.** Decisão do Raffa: registrar primeiro, para o agente do OpenClaw ler assim que voltar.
 
@@ -112,7 +115,6 @@ A conta: Gateway (1,3 GB) mais um `ng serve` (1,8 GB) cabem em 3,5 GB, com pouca
 - O Raffa vê muito valor no hot reload conduzido pelo OpenClaw: "um ganho de produtividade incrível". O objetivo continua válido; o que falhou foi o orçamento de memória.
 - O Raffa autorizou o reaproveitamento de `dev.sharebook.com.br`, que estava sem uso. A troca de rota não foi o erro.
 - `limitar-coolify.sh` roda no boot e a cada 6 horas. Container recriado pode ficar até 6 horas sem limite. Foi o caso do `coolify-sentinel`, que morreu e voltou durante o incidente.
-- O script ainda cita `coolify-realtime`, que não existe mais.
 - A VPS já opera com swap ocupado em repouso. A folga real é menor do que o total de RAM sugere.
 
 ## Fricções e soluções
@@ -120,6 +122,8 @@ A conta: Gateway (1,3 GB) mais um `ng serve` (1,8 GB) cabem em 3,5 GB, com pouca
 - **Prefixo SSH errado.** Minha primeira conexão usou `VPS_SSH_*`, da caixa antiga da Hostinger, e deu timeout. Produção é `VPS_HOSTGATOR_SSH_*`. O playbook já dizia isso.
 - **SSH sem banner.** Com o host sufocado, o TCP conectava e o `sshd` não respondia em 40 s. Funcionou com `banner_timeout` de 75 s e uma única tentativa, sem insistir em rajada para não acionar o fail2ban.
 - **Diagnóstico inicial incompleto.** Vi dois `ng serve` e concluí "memória", o que estava certo. O motivo de serem dois só apareceu ao ler o rollout da sessão. Vale ler o que o outro agente fez antes de escrever a lição dele.
+
+- **O gateway não subiu nas duas primeiras tentativas.** Saía com "state database is busy", holder `agent-embedded`. Rastreando a árvore de processos no terceiro boot, apareceu o init hook `disable-nginx-basic-auth.sh`, que roda `openclaw config unset` em segundo plano na mesma hora. Na terceira o gateway ganhou a corrida. O hook não foi corrigido, então pode se repetir em qualquer restart. Os dois bypasses de autenticação que ele remove foram conferidos: estão desligados.
 
 ## Como me senti
 

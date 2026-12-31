@@ -421,6 +421,8 @@ Mesma classe do backup que reportava `success` gerando arquivo de 1 KB: verde qu
 - Existe script de boot/cron em `/usr/local/bin/limitar-coolify.sh`.
 - Sempre conferir esse script antes de alterar CPU, porque qualquer mudança manual pode sumir no reboot.
 - Se um limite for alterado ao vivo com `docker update`, persistir a mudança também no script.
+- Desde 2026-12-31 o script também limita memória e CPU do OpenClaw e do browser, para um experimento não derrubar a produção.
+- Container recriado perde o limite até a próxima cron (a cada 6 horas). Depois de recriar, rodar o script na hora.
 
 ## Fluxo recomendado para tuning
 1. Coletar baseline com `docker stats`, `curl` e logs.

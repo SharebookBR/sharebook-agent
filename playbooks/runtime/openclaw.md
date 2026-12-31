@@ -202,6 +202,19 @@ Referência oficial: [automações](https://docs.openclaw.ai/cli/cron).
 - Arquivos editáveis devem pertencer ao usuário do processo. Checado em 2026-09-17: o processo `openclaw-gateway` roda como `root`, e `/data/workspace` e `/data/.openclaw` pertenciam a `root:root` (não `node:node` como o texto histórico dizia). Confirmar ownership real via `ps aux` e `ls -ld` antes de assumir qualquer um dos dois; não rodar `chown -R` sem essa confirmação.
 - Se `git add`, rename ou escrita falhar depois de uma operação root, checar ownership antes de culpar Git.
 
+## Processo pesado e dev server na VPS
+
+O OpenClaw divide a máquina com a produção. Em 2026-12-31, dois `ng serve` simultâneos derrubaram o site (`sessions/2026-12/2026-12-31-queda-producao-dois-ng-serve-openclaw.md`).
+
+- **Um `ng serve` por vez.** Para trocar porta, host ou flag, derrubar o anterior e confirmar com `pgrep -af "ng serve"` antes de subir o novo.
+- **Medir antes e depois**: `MemAvailable` e `SwapFree` em `/proc/meminfo`. Um `ng serve` do frontend ocupa cerca de 1,8 GB; se não sobrar pelo menos 1 GB, não subir. HTTP 200 não prova folga.
+- **Reusar o Chromium aberto** em vez de lançar outro pelo Playwright, e desligar o dev server ao terminar.
+- **Limites do container** (2 CPUs, 3,5 GB de RAM e 512 MB de swap; browser com 1 CPU e 1 GB) vivem em `/usr/local/bin/limitar-coolify.sh`, no host. Depois de recriar o container, rodar o script: a cron só reaplica a cada 6 horas.
+
+### Gateway não sobe: "state database is busy", role `agent-embedded`
+
+O init hook `/data/openclaw-init/disable-nginx-basic-auth.sh` roda `openclaw config unset` em segundo plano e pode disputar o lock do banco com o gateway. Se perder, o gateway sai com status 1 e o entrypoint não tenta de novo: o container fica de pé e `/healthz` responde 503. `docker restart` do container resolve quando o gateway ganha a corrida; em 2026-12-31 ele perdeu duas vezes e ganhou na terceira. Não apagar lock nem banco.
+
 ## Diagnóstico de sessões silenciosas / falhas de modelo
 
 Quando sessões completarem sem output real, sem tool calls e com `usage: {}`, suspeitar de auth/provider antes de chamar de rate limit.
