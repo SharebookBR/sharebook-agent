@@ -1,0 +1,8 @@
+# Preparação da retrô mensal do Sharebook
+
+O preparo acontece antes de convidar Raffa a começar. A retrô é conversa sobre produto, operação e parceria, não prestação de contas nem um lembrete genérico.
+
+1. Tome o mês civil anterior no fuso America/Sao_Paulo. Na raiz do harness, inventarie as memórias por data de sessão, tanto em `sessions/YYYY-MM/YYYY-MM-*.md` quanto nos caminhos planos legados `sessions/YYYY-MM-*.md`. Cruze arquivos locais com `git ls-files -- sessions`; se um arquivo versionado não estiver materializado, use `git show HEAD:<path>`. Leia todas em lotes, inclusive quando houver várias no mesmo dia; não substitua o inventário por uma busca semântica ou pelo último Dream.
+2. Use o frontmatter para mapear o mês e a prosa para entender entrega, atrito e contexto. Cruze registros posteriores antes de tratar um loop como pendente. Não conte o mesmo episódio duas vezes nem trate dado reportado como verificado. Se a cobertura for parcial, diga quantas leu e o que faltou.
+3. Antes de convidar, envie uma síntese curta com o que ganhou vida, o que pesou, o aprendizado mais forte e uma candidata a poda ou aposta, sustentados por casos concretos. Separe observações de propostas. Inclua uma pergunta adversarial ancorada em um episódio: onde rigor, cuidado, autonomia ou continuidade não apareceram no comportamento?
+4. Na conversa, avance uma pergunta por vez. Ao fechar, diferencie o que foi decidido do que só foi sugerido e combine o que merece virar ação, playbook ou memória. O preparo agendado é somente leitura; não execute as propostas nem mude arquivos em nome da retrô.

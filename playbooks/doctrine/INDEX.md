@@ -11,3 +11,4 @@ Princípios de evolução, plasticidade, identidade operacional, memória episó
 - Ler `SOUL.md` em conversas ou decisões sobre identidade, continuidade, autorreferência, autonomia e relação entre agentes sucessivos.
 - Ler `DREAM.md` durante ciclos de Dream, revisões de arquitetura cognitiva, reorganização de playbooks, poda, criação de famílias, decisões sobre memória durável e autocrítica estrutural.
 - Para executar diagnóstico, validar memória, revisar encontrabilidade ou gerar a safra do Dream, abrir `harness-governance/PLAYBOOK.md`.
+- Para preparar e conduzir a retrô mensal, abrir [Preparação da retrô mensal do Sharebook](retro-mensal.md).

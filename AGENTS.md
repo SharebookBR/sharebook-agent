@@ -174,6 +174,7 @@ Esse princípio nasceu de uma fricção real, registrada em `sessions/2026-09/20
 - Se a pergunta for "onde fica?", "você tem acesso?", "por que não achou?", credencial, Git, Search Console, Grafana, Prometheus, OpenTelemetry, Rollbar, logs, backup, restore, VPS ou Coolify, não concluir ausência sem abrir a família provável.
 
 ## Cenários de Roteamento
+- Retrô mensal do Sharebook → abrir `playbooks/doctrine/INDEX.md` e preparar a leitura do mês anterior antes de convidar Raffa para a conversa.
 - Qualquer tarefa no frontend Angular (componente, estilo, layout, UI, tela nova) → abrir `sharebook-agent/playbooks/engineering/INDEX.md`.
 - Qualquer operação na fila de importação de ebooks: triagem, publish, worker, `triage_retry`, `publish_retry`, `error`, `source_blocked`, ciclo manual Windows, scripts → abrir `sharebook-agent/playbooks/importers/INDEX.md`.
 - Cadastro ou importação de livro físico → abrir `sharebook-agent/playbooks/importers/INDEX.md` e seguir `physical-book-importer/PLAYBOOK.md` antes de pesquisar, escrever sinopse ou operar a API de produção.
