@@ -76,6 +76,14 @@ Normalmente ignorar marketing, promoções, newsletters, redes sociais, notifica
 
 **Notificações de livros do Sharebook (2027-01-01):** no monitor, alerte apenas quando um livro novo precisa de aprovação do Raffa (evento **“Novo livro para aprovação”**). Confirme que a mensagem pede revisão/aprovação antes de alertar. **“Seu livro está na vitrine!”** confirma que a aprovação já ocorreu; não é um pedido de aprovação. Não inclua no alerta nem no resumo pedidos de livros, escolha de quem recebe, lembretes de prazo ou avisos de cancelamento de doações, mesmo se houver prazo vencido. Consulte esses eventos apenas se o Raffa pedir.
 
+**Confira o estado atual antes de alertar (2027-01-01):** o e-mail de aprovação pode estar desatualizado (livro já removido ou decidido, ou teste de outro agente). Busque o título na listagem administrativa, somente leitura:
+
+```bash
+python3 playbooks/_shared/scripts/production/sharebook_prod_book.py search-admin --criteria "TÍTULO"
+```
+
+Alerte só se o livro existir com `status` = `WaitingApproval`. Se não existir, se já tiver outro status ou se o título começar com `[TESTE]`, não alerte nem inclua no resumo. Se a consulta falhar, alerte e diga que não conseguiu confirmar o estado.
+
 **Quando houver pedido de aprovação:** abra a mensagem, alerte e proponha um plano para revisar sinopse/categoria e organizar a publicação. Peça confirmação antes de aprovar, reprovar, publicar ou ajustar o calendário.
 
 **Exclusão do Raffa (2026-12-29):** ele não tem interesse em mensagens do SGN. Ignore notificações do SGN na triagem e não gere alertas sobre elas, salvo pedido explícito posterior.
