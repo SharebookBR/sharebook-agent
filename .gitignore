@@ -163,3 +163,7 @@ colinha.txt
 
 # sinopses temporárias geradas por sessão
 playbooks/_shared/scripts/production/tmp_*.txt
+
+# Diário operacional privado do Gmail (ao lado do playbook).
+/playbooks/runtime/email-triage.diario.md
+/playbooks/runtime/email-triage.diario.md.lock

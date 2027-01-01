@@ -50,7 +50,7 @@ python3 -I /data/workspace/sharebook-agent/playbooks/runtime/scripts/gmail_via_c
 
 - Acesse o Gmail conforme **Como acessar o Gmail no OpenClaw**, acima.
 - No início de **cada execução** do monitor, leia este arquivo canônico (`/data/workspace/sharebook-agent/playbooks/runtime/email-triage.md`) antes de consultar o Gmail. Aplique as regras atuais; não confie apenas no prompt salvo no job, que pode estar desatualizado.
-- Se o arquivo não puder ser lido, não faça a triagem por memória: conclua com uma nota curta sobre o bloqueio e preserve o scratch para a próxima tentativa.
+- Se o arquivo não puder ser lido, não faça a triagem por memória: conclua com uma nota curta sobre o bloqueio e preserve o diário para a próxima tentativa.
 - Feedback do Raffa sobre um alerta (útil, ruído, duplicado, classificação ou horário) é evidência para refinar o playbook. Primeiro identifique a regra/caso que falhou; depois ajuste a regra de forma incremental e mantenha o prompt recorrente alinhado. Não altere histórico nem reclassifique mensagens antigas automaticamente.
 - Ao receber feedback, confirme qual comportamento futuro será ajustado. Preserve os limites de leitura somente leitura, privacidade, deduplicação e quiet hours, salvo pedido explícito para mudar algum deles.
 
@@ -103,13 +103,13 @@ Alerte só se o livro existir com `status` = `WaitingApproval`. Se não existir,
 - Peça o “sim” antes de mudanças com efeito externo ou relevante (por exemplo, editar dependências, abrir/fechar alertas, responder, pagar ou alterar configurações). Não faça a mudança antes da aprovação; uma proposta não é autorização.
 - Se não houver contexto suficiente para um plano responsável, diga exatamente o que falta e busque esse contexto antes de transferir a investigação ao usuário.
 
-### Deduplicação e estado
+### Diário operacional
+- O monitor não cria memória episódica. O encaminhamento automático ao Eco ainda não está ativo; preserve as ações de Estante Virtual já autorizadas até a ativação desse fluxo. O arquivo local e privado `email-triage.diario.md` fica ao lado deste playbook; não versionar seu conteúdo. O script `playbooks/runtime/scripts/email_triage_diary.py` é a fonte do filtro; o scratch anterior é apenas legado migrado.
+- No início, leia o diário e rode `python3 playbooks/runtime/scripts/email_triage_diary.py vistos`, da raiz do harness. Antes de abrir o conteúdo dos e-mails, exclua os IDs listados em `vistos`. Use o ID da mensagem, não o ID da conversa nem o estado lido/não lido. Mantenha janela de 48h, paginação limitada e nunca registre itens que não conseguiu classificar.
+- Depois de classificação bem-sucedida, passe uma lista JSON em stdin para `python3 playbooks/runtime/scripts/email_triage_diary.py registrar`. Cada item leva `id` e `decisao` (`ignorar` ou `alertar` enquanto não houver encaminhamento interno). Para o mesmo assunto em múltiplos e-mails, inclua `caso` e `estado` estáveis, em ASCII minúsculo, sem nome, identificador de conta, assunto bruto, corpo, link, endereço ou código de rastreio. Exemplo: `rollbar:3029` com estado `novo-503`; uma fatura e uma cobrança recusada têm estados distintos, mas só use a mesma chave quando forem inequivocamente o mesmo caso. Não invente uma mudança de estado com base em lembrete ou resumo; só use transição comprovada e atual. Marque `"aberto":true` para alertas comuns cuja ação segue em aberto.
+- Use apenas a saída `novos` para compor o alerta. Se repetir ID ou caso e estado, não alerte. Rode `registrar` com `[]` numa triagem concluída sem novidades para permitir a limpeza. Erro no Gmail ou no diário: preserve o estado; não reinvente um checkpoint nem envie alertas de triagem sem deduplicação. Na primeira rodada bem-sucedida do dia, casos encerrados há cinco dias completos expiram; casos abertos mantêm uma linha, sem renovar a data por duplicata.
+- O diário registra que o alerta foi preparado, não que o Telegram confirmou a entrega. Use os recibos do scheduler se for necessário investigar a entrega. Sem novidade, registre `no_change` quando disponível e responda exatamente `NO_REPLY`.
 
-- Persistir IDs das mensagens já processadas no scratch da automação; não confiar apenas numa janela temporal nem no estado `unread`.
-- Buscar janela suficiente para recuperar e-mails recebidos durante quiet hours ou atrasos (ex.: até 48h), mas abrir só IDs ainda não processados.
-- Guardar IDs após uma leitura/classificação concluída; não os descartar por falha de envio ou de execução. Manter uma lista limitada (ex.: 200 IDs recentes) e preservar o checkpoint quando Gmail falhar.
-- Uma verificação sem mensagens importantes fica silenciosa (`no_change`). Não mandar “nenhuma novidade” a cada ciclo.
-- Limitar resultados processados por execução; se houver mais, deixar a próxima execução continuar sem perder IDs.
 
 ### Entrega correta no OpenClaw
 
@@ -122,7 +122,7 @@ Alerte só se o livro existir com `status` = `WaitingApproval`. Se não existir,
 ## Exemplo de prompt para job recorrente
 
 ```text
-Verifique o Gmail para encontrar mensagens recentes. Use o scratch desta automação para deduplicar por ID; busque uma janela que cubra atrasos e leia apenas IDs novos, com limite por execução. Considere importantes mensagens que peçam ação/resposta, tenham prazo, envolvam segurança/conta/pagamento ou sejam claramente pessoais e relevantes. Aplique as exclusões deste playbook: entre as notificações de livros do Sharebook, alerte apenas para pedidos de aprovação. Ignore newsletters, promoções, redes sociais e digests. Não marque como lida, arquive, mova, responda nem altere mensagens. Guarde IDs processados no scratch. Se houver mensagens importantes, conclua com um resumo curto contendo remetente, assunto, motivo e prazo, sem reproduzir conteúdo sensível. Se não houver nada importante, permaneça em silêncio e registre no_change. Em caso de falha do Gmail, conclua com uma nota curta e preserve o estado.
+Verifique o Gmail para encontrar mensagens recentes. Abra o diário operacional e use o script de deduplicação antes de classificar; busque uma janela que cubra atrasos e leia apenas IDs novos, com limite por execução. Considere importantes mensagens que peçam ação/resposta, tenham prazo, envolvam segurança/conta/pagamento ou sejam claramente pessoais e relevantes. Aplique as exclusões deste playbook: entre as notificações de livros do Sharebook, alerte apenas para pedidos de aprovação. Ignore newsletters, promoções, redes sociais e digests. Não marque como lida, arquive, mova, responda nem altere mensagens. Registre no diário apenas os itens concluídos e só alerte os devolvidos em novos. Se houver mensagens importantes, conclua com um resumo curto contendo remetente, assunto, motivo e prazo, sem reproduzir conteúdo sensível. Se não houver nada importante, permaneça em silêncio e registre no_change. Em caso de falha do Gmail, conclua com uma nota curta e preserve o estado.
 ```
 
 ## Verificação de resultado
