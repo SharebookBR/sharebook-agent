@@ -72,9 +72,9 @@ Tratar como potencialmente importante quando a mensagem:
 
 Normalmente ignorar marketing, promoções, newsletters, redes sociais, notificações automáticas sem ação necessária e digests (incluindo resumos de fóruns/redes). Classificar pela mensagem e contexto, não só pelo domínio do remetente. Na dúvida sobre um caso ambíguo, não ampliar o escopo: sinalizar brevemente ou perguntar ao usuário, em vez de gerar um alerta por rotina.
 
-**Exceção do Raffa (2026-12-29):** notificações rotineiras do Sharebook sobre novas solicitações de livros ou decisões de doação não devem gerar alerta só porque pedem uma ação ou exibem um prazo. O fluxo é acompanhado no app; tratar como não urgente por padrão. Só alertar se o próprio e-mail indicar urgência excepcional/imediata, ou se o Raffa pedir explicitamente esse tipo de aviso.
+**Notificações de livros do Sharebook (2027-01-01):** no monitor, alerte apenas quando um livro novo precisa de aprovação do Raffa (evento **“Novo livro para aprovação”**). Confirme que a mensagem pede revisão/aprovação antes de alertar. **“Seu livro está na vitrine!”** confirma que a aprovação já ocorreu; não é um pedido de aprovação. Não inclua no alerta nem no resumo pedidos de livros, escolha de quem recebe, lembretes de prazo ou avisos de cancelamento de doações, mesmo se houver prazo vencido. Consulte esses eventos apenas se o Raffa pedir.
 
-**Livros novos para aprovação (2026-12-30):** o e-mail **“Novo livro para aprovação”** é importante e exige ação do Raffa; não aplicar a exceção acima. Alertar, abrir a mensagem e propor proativamente um plano para revisar sinopse/categoria e organizar publicação. Para aprovação/reprovação ou calendário de publicação, apresentar o plano e pedir confirmação antes de alterar o estado do livro ou publicar.
+**Quando houver pedido de aprovação:** abra a mensagem, alerte e proponha um plano para revisar sinopse/categoria e organizar a publicação. Peça confirmação antes de aprovar, reprovar, publicar ou ajustar o calendário.
 
 **Exclusão do Raffa (2026-12-29):** ele não tem interesse em mensagens do SGN. Ignore notificações do SGN na triagem e não gere alertas sobre elas, salvo pedido explícito posterior.
 
@@ -112,7 +112,7 @@ Normalmente ignorar marketing, promoções, newsletters, redes sociais, notifica
 ## Exemplo de prompt para job recorrente
 
 ```text
-Verifique o Gmail para encontrar mensagens recentes. Use o scratch desta automação para deduplicar por ID; busque uma janela que cubra atrasos e leia apenas IDs novos, com limite por execução. Considere importantes mensagens que peçam ação/resposta, tenham prazo, envolvam segurança/conta/pagamento ou sejam claramente pessoais e relevantes. Ignore newsletters, promoções, redes sociais e digests. Não marque como lida, arquive, mova, responda nem altere mensagens. Guarde IDs processados no scratch. Se houver mensagens importantes, conclua com um resumo curto contendo remetente, assunto, motivo e prazo, sem reproduzir conteúdo sensível. Se não houver nada importante, permaneça em silêncio e registre no_change. Em caso de falha do Gmail, conclua com uma nota curta e preserve o estado.
+Verifique o Gmail para encontrar mensagens recentes. Use o scratch desta automação para deduplicar por ID; busque uma janela que cubra atrasos e leia apenas IDs novos, com limite por execução. Considere importantes mensagens que peçam ação/resposta, tenham prazo, envolvam segurança/conta/pagamento ou sejam claramente pessoais e relevantes. Aplique as exclusões deste playbook: entre as notificações de livros do Sharebook, alerte apenas para pedidos de aprovação. Ignore newsletters, promoções, redes sociais e digests. Não marque como lida, arquive, mova, responda nem altere mensagens. Guarde IDs processados no scratch. Se houver mensagens importantes, conclua com um resumo curto contendo remetente, assunto, motivo e prazo, sem reproduzir conteúdo sensível. Se não houver nada importante, permaneça em silêncio e registre no_change. Em caso de falha do Gmail, conclua com uma nota curta e preserve o estado.
 ```
 
 ## Verificação de resultado
