@@ -72,6 +72,8 @@ Tratar como potencialmente importante quando a mensagem:
 
 Normalmente ignorar marketing, promoções, newsletters, redes sociais, notificações automáticas sem ação necessária e digests (incluindo resumos de fóruns/redes). Classificar pela mensagem e contexto, não só pelo domínio do remetente. Na dúvida sobre um caso ambíguo, não ampliar o escopo: sinalizar brevemente ou perguntar ao usuário, em vez de gerar um alerta por rotina.
 
+**Compromissos já encerrados (2027-01-01):** não alerte nem inclua no resumo convites ou lembretes se o evento já terminou no momento da triagem. Compare o horário de término no fuso do evento, não a data de chegada do e-mail. Se houver remarcação futura ou outra ação ainda pendente, avalie só a informação nova, não o compromisso passado.
+
 **Notificações de livros do Sharebook (2027-01-01):** no monitor, alerte apenas quando um livro novo precisa de aprovação do Raffa (evento **“Novo livro para aprovação”**). Confirme que a mensagem pede revisão/aprovação antes de alertar. **“Seu livro está na vitrine!”** confirma que a aprovação já ocorreu; não é um pedido de aprovação. Não inclua no alerta nem no resumo pedidos de livros, escolha de quem recebe, lembretes de prazo ou avisos de cancelamento de doações, mesmo se houver prazo vencido. Consulte esses eventos apenas se o Raffa pedir.
 
 **Quando houver pedido de aprovação:** abra a mensagem, alerte e proponha um plano para revisar sinopse/categoria e organizar a publicação. Peça confirmação antes de aprovar, reprovar, publicar ou ajustar o calendário.
