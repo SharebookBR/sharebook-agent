@@ -6,7 +6,7 @@ Regras específicas de habitat, ambiente de execução, ferramentas disponíveis
 - `./windows-local.md` — Ambiente local Windows: paths, PowerShell, shell, encoding, Python, banco, Git e armadilhas.
 - `./openclaw.md` — Container OpenClaw na VPS, sessão hospedada pelo Gateway/agente OpenClaw: volume persistente, memória, sessões, automações, ferramentas, `.env`, GitHub token e operação remota. Inclui diagnóstico de erro de billing/modelo no Telegram, cooldown de provider, fallback OpenAI/DeepSeek, sessão fixada em `/model`, catálogo de modelos GPT-5.6/GPT-6 e regras de billing (nunca trocar assinatura por API key, proibição de ToS do `claude-cli`).
 - `./email-triage.md` — Leitura ad hoc e monitoramento de e-mail no OpenClaw: fronteira de acesso entre runtimes, triagem de importância, quiet hours, deduplicação por ID, leitura somente e entrega pelo scheduler.
-- `./email-triage.encaminhamento.md` — protocolo de encaminhamento ao Eco; ativação pendente no job real.
+- `./email-triage.encaminhamento.md` — protocolo fixo de encaminhamento ao Eco e responsabilidades de execução.
 - `./acp-dot-collaboration.md` — Canal direto Dot ↔ Eco por ACP/WSS: bootstrap de dispositivo por setup code de curta duração, pareamento revogável, escopos/admin por upgrade, sessão colaborativa e round-trip com follow-up.
 - `./claude-code-openclaw.md` — Claude Code rodando dentro do mesmo container OpenClaw, mas fora do harness/loop de tools do Gateway: paths compartilhados, limitações, ferramentas e diferenças de permissão. Terceiro habitat, nascido em 2026-09-17.
 - `./claude-code-host-vps.md` — Claude Code rodando diretamente no host VPS, fora do container OpenClaw: root, Docker, logs, restart e inspeção controlada dos bancos SQLite dos containers.
